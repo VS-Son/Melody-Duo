@@ -1,0 +1,89 @@
+# Normalize line endings for text files
+* text=auto
+
+# Code / text
+*.cs        text diff=csharp eol=lf
+*.shader    text eol=lf
+*.hlsl      text eol=lf
+*.cginc     text eol=lf
+*.compute   text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+*.txt       text
+*.xml       text
+*.asmdef    text eol=lf
+*.uss       text eol=lf
+*.uxml      text eol=lf
+*.ps1       text eol=crlf
+*.bat       text eol=crlf
+*.sh        text eol=lf
+
+# Unity YAML — use Unity's Smart Merge (configure once, see README)
+*.unity        text eol=lf merge=unityyamlmerge
+*.prefab       text eol=lf merge=unityyamlmerge
+*.asset        text eol=lf merge=unityyamlmerge
+*.mat          text eol=lf merge=unityyamlmerge
+*.anim         text eol=lf merge=unityyamlmerge
+*.controller   text eol=lf merge=unityyamlmerge
+*.overrideController text eol=lf merge=unityyamlmerge
+*.physicMaterial     text eol=lf merge=unityyamlmerge
+*.physicsMaterial2D  text eol=lf merge=unityyamlmerge
+*.playable     text eol=lf merge=unityyamlmerge
+*.mask         text eol=lf merge=unityyamlmerge
+*.brush        text eol=lf merge=unityyamlmerge
+*.flare        text eol=lf merge=unityyamlmerge
+*.fontsettings text eol=lf merge=unityyamlmerge
+*.guiskin      text eol=lf merge=unityyamlmerge
+*.giparams     text eol=lf merge=unityyamlmerge
+*.renderTexture text eol=lf merge=unityyamlmerge
+*.spriteatlas  text eol=lf merge=unityyamlmerge
+*.terrainlayer text eol=lf merge=unityyamlmerge
+*.mixer        text eol=lf merge=unityyamlmerge
+*.shadervariants text eol=lf merge=unityyamlmerge
+*.preset       text eol=lf merge=unityyamlmerge
+*.meta         text eol=lf -diff
+
+# Binary assets (not merged, not diffed)
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.psd  binary
+*.tga  binary
+*.tif  binary
+*.exr  binary
+*.hdr  binary
+*.gif  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.aif  binary
+*.aiff binary
+*.flac binary
+*.mid  binary
+*.midi binary
+*.mp4  binary
+*.mov  binary
+*.webm binary
+*.fbx  binary
+*.obj  binary
+*.blend binary
+*.ttf  binary
+*.otf  binary
+*.dll  binary
+*.so   binary
+*.a    binary
+*.aar  binary
+*.jar  binary
+*.pdf  binary
+*.zip  binary
+
+# ---- Git LFS (disabled) ----
+# Enable if the repo grows large (lots of audio/art). GitHub free LFS quota is
+# 1 GB storage + 1 GB bandwidth/month. To enable: `git lfs install`, then
+# uncomment the lines you need (and replace the matching "binary" lines above).
+# *.png  filter=lfs diff=lfs merge=lfs -text
+# *.psd  filter=lfs diff=lfs merge=lfs -text
+# *.wav  filter=lfs diff=lfs merge=lfs -text
+# *.mp3  filter=lfs diff=lfs merge=lfs -text
+# *.ogg  filter=lfs diff=lfs merge=lfs -text
+# *.fbx  filter=lfs diff=lfs merge=lfs -text
