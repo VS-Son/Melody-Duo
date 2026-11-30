@@ -158,3 +158,7 @@ GoogleService-Info.plist
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Codex run logs and art-check reports (regenerated)
+ArtSource/UI/_Specs/*.log
+ArtSource/UI/_Specs/*.check.json
