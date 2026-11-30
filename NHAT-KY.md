@@ -11,7 +11,10 @@
 
 - Theo yêu cầu, hai thẻ nhạc trên Home quay lại bản cũ v1 (`tile_card_blue/pink`, xoay +9°/−9°). Ảnh thẻ v2 (`tile_slab_*`) vẫn giữ trong `Home/` nhưng không dùng. Đã chụp lại 5 máy, bố cục đúng.
 
-**Còn dở:** như mục trước (các màn còn lại, code điều khiển, tên logo, commit).
+- Người dùng chỉnh tay trong scene `Main` (chưa lưu): chip "Normal" có `pixelsPerUnitMultiplier` = 1.28, nhãn "Normal" phủ kín chip, điểm Best Score dùng material viền. Cả 3 đã đưa vào `UIBuilder` để Build All không ghi đè. Ngôi sao trên chip giờ đè lên chữ "N", giữ đúng như người dùng chỉnh.
+- Commit `8420159` trên nhánh `feature/ui-home`, đã push lên origin. Chưa merge vào `main`.
+
+**Còn dở:** các màn còn lại, code điều khiển màn hình, tên logo, merge `feature/ui-home` → `main` (tạo PR hoặc merge).
 
 ## 2026-11-30 — Dựng UI đợt 1 (bộ chung + Loading + Home) theo design
 **Yêu cầu:** dựng UI theo `Neon Duet Tiles UI Pack.png`. Claude dựng Canvas/prefab/layout (tách chi tiết từng thành phần), Codex gen và tách ảnh, Claude kiểm tra rồi gán ảnh, cuối cùng kiểm tra co giãn trên điện thoại.
