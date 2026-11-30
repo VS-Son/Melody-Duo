@@ -85,6 +85,7 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 - `Assets/Prefabs/UI/Screens/Screen_*.prefab`: mỗi màn gồm `Background` (tràn viền, cover) và `SafeArea` (chứa nội dung), ghép từ prefab Common (nested).
 - `Assets/Scripts/UI/Layout/`: `SafeAreaFitter`, `CanvasAspectMatcher` (máy dài hơn 9:16 → match width, máy rộng hơn → match height).
 - `Assets/Editor/UI/`: `UIBuilder` (bố cục viết bằng code, **prefab sinh ra sẽ bị ghi đè khi build lại**, nên muốn sửa bố cục thì sửa trong code), `UIBuilderKit`, `UISpriteImporter`, `UIDevicePreview`.
+- **Chỉnh tay trong Editor sẽ bị Build All ghi đè.** Nếu đã chỉnh tay (trong scene hoặc prefab), trước khi build lại phải dò đủ mọi loại thay đổi (thuộc tính, `m_IsActive`, object hoặc component bị thêm/xoá) rồi đưa vào `UIBuilder`.
 - **Bẫy:** khi cửa sổ Unity không được focus, sửa file `.cs` từ ngoài thì Unity **không tự biên dịch lại**, và chạy menu vẫn ra code cũ. Phải gọi `CompilationPipeline.RequestScriptCompilation()` (qua `execute_code`) rồi chờ `Library/ScriptAssemblies/Assembly-CSharp-Editor.dll` có giờ sửa mới hơn file `.cs`.
 - Ảnh chụp mặc định của `manage_camera` không có Canvas Overlay; muốn soát UI thì dùng menu **Capture Device Previews**.
 - Font: Fredoka SemiBold/Bold (OFL, tách tĩnh từ variable font bằng `fonttools`), TMP dynamic; material `Fredoka-Bold SDF Outline` cho chữ viền tím.

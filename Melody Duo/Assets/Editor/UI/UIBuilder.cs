@@ -483,9 +483,7 @@ namespace MelodyDuo.EditorTools
             var chip = Node("DifficultyChip", info.transform);
             Place(chip, new Vector2(0, 1), new Vector2(4, -128), new Vector2(214, 66), new Vector2(0, 1));
             Img(chip, "Home/chip_difficulty.png").pixelsPerUnitMultiplier = 1.28f; // tuned by hand in the editor
-            var chipStar = Node("Star", chip.transform);
-            Place(chipStar, new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(50, 50), new Vector2(0, 0.5f));
-            Img(chipStar, "Common/icon_star_filled.png");
+            // No star on the chip: removed by hand in the editor, the label alone fills the chip.
             var chipLabel = Node("Label", chip.transform);
             Stretch(chipLabel); // label centred over the whole chip (tuned by hand in the editor)
             Text(chipLabel, "Normal", 36, DarkText, align: TextAlignmentOptions.Center);
