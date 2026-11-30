@@ -1,0 +1,23 @@
+[
+  {
+    "file": "bg_loading.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque sunset backdrop."
+  },
+  {
+    "file": "logo.png",
+    "width": 900,
+    "height": 520,
+    "has_alpha": true,
+    "notes": "Duet Tiles logo with attached blue and pink notes."
+  },
+  {
+    "file": "note_float_white.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Single softly glowing white eighth note."
+  }
+]

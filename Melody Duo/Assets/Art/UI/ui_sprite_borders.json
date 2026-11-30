@@ -1,0 +1,116 @@
+﻿{
+    "items":  [
+                  {
+                      "path":  "Common/btn_pill_yellow.png",
+                      "l":  80,
+                      "r":  80,
+                      "t":  70,
+                      "b":  70
+                  },
+                  {
+                      "path":  "Common/btn_pill_purple.png",
+                      "l":  80,
+                      "r":  80,
+                      "t":  70,
+                      "b":  70
+                  },
+                  {
+                      "path":  "Common/btn_pill_blue.png",
+                      "l":  80,
+                      "r":  80,
+                      "t":  70,
+                      "b":  70
+                  },
+                  {
+                      "path":  "Common/btn_square_yellow.png",
+                      "l":  56,
+                      "r":  56,
+                      "t":  56,
+                      "b":  56
+                  },
+                  {
+                      "path":  "Common/btn_square_purple.png",
+                      "l":  56,
+                      "r":  56,
+                      "t":  56,
+                      "b":  56
+                  },
+                  {
+                      "path":  "Common/tab_on.png",
+                      "l":  40,
+                      "r":  40,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Common/tab_off.png",
+                      "l":  40,
+                      "r":  40,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Common/currency_pill_bg.png",
+                      "l":  44,
+                      "r":  44,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Common/panel_card.png",
+                      "l":  40,
+                      "r":  40,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Common/panel_dark.png",
+                      "l":  40,
+                      "r":  40,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Common/progress_bg.png",
+                      "l":  24,
+                      "r":  24,
+                      "t":  22,
+                      "b":  22
+                  },
+                  {
+                      "path":  "Common/progress_fill_blue.png",
+                      "l":  24,
+                      "r":  24,
+                      "t":  22,
+                      "b":  22
+                  },
+                  {
+                      "path":  "Common/progress_fill_yellow.png",
+                      "l":  24,
+                      "r":  24,
+                      "t":  22,
+                      "b":  22
+                  },
+                  {
+                      "path":  "Common/list_row_highlight.png",
+                      "l":  40,
+                      "r":  40,
+                      "t":  40,
+                      "b":  40
+                  },
+                  {
+                      "path":  "Home/bottom_nav_bg.png",
+                      "l":  48,
+                      "r":  48,
+                      "t":  48,
+                      "b":  48
+                  },
+                  {
+                      "path":  "Home/chip_difficulty.png",
+                      "l":  38,
+                      "r":  38,
+                      "t":  30,
+                      "b":  30
+                  }
+              ]
+}

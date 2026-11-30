@@ -1,0 +1,114 @@
+[
+  {
+    "file": "bg_home.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque purple gradient with side clouds and faint sparkles."
+  },
+  {
+    "file": "tile_card_blue.png",
+    "width": 360,
+    "height": 480,
+    "has_alpha": true,
+    "notes": "Upright cyan-blue card with a single white eighth note."
+  },
+  {
+    "file": "tile_card_pink.png",
+    "width": 360,
+    "height": 480,
+    "has_alpha": true,
+    "notes": "Upright hot-pink card with a single white eighth note."
+  },
+  {
+    "file": "ring_pad_blue.png",
+    "width": 480,
+    "height": 200,
+    "has_alpha": true,
+    "notes": "Glowing blue elliptical stage pad."
+  },
+  {
+    "file": "ring_pad_pink.png",
+    "width": 480,
+    "height": 200,
+    "has_alpha": true,
+    "notes": "Glowing pink elliptical stage pad."
+  },
+  {
+    "file": "orbit_ring.png",
+    "width": 900,
+    "height": 300,
+    "has_alpha": true,
+    "notes": "Thin blue-to-pink elliptical ring with a clear center."
+  },
+  {
+    "file": "bottom_nav_bg.png",
+    "width": 220,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "Translucent purple slot. Unity 9-slice border: 48 px on all sides."
+  },
+  {
+    "file": "tile_slab_blue.png",
+    "width": 400,
+    "height": 520,
+    "has_alpha": true,
+    "notes": "Glossy blue music slab with cyan rim and white eighth note."
+  },
+  {
+    "file": "tile_slab_pink.png",
+    "width": 400,
+    "height": 520,
+    "has_alpha": true,
+    "notes": "Glossy pink music slab with pink rim and white eighth note."
+  },
+  {
+    "file": "beam_blue.png",
+    "width": 48,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Thin cyan stem fading toward the top."
+  },
+  {
+    "file": "beam_pink.png",
+    "width": 48,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Thin pink stem fading toward the top."
+  },
+  {
+    "file": "icon_music_blue.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Single light-blue eighth note with soft neon glow."
+  },
+  {
+    "file": "songlist_frame.png",
+    "width": 980,
+    "height": 420,
+    "has_alpha": true,
+    "notes": "Violet folder frame, upper-left tab, dark indigo inset."
+  },
+  {
+    "file": "cover_frame.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": true,
+    "notes": "White rounded-square outline with a fully transparent center."
+  },
+  {
+    "file": "play_overlay.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Circular violet play button with a white ring and triangle."
+  },
+  {
+    "file": "chip_difficulty.png",
+    "width": 240,
+    "height": 76,
+    "has_alpha": true,
+    "notes": "Sky-blue pill; Unity 9-slice border: left/right 38 px, top/bottom 30 px."
+  }
+]
