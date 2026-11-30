@@ -11,7 +11,8 @@
 
 - Theo yêu cầu, hai thẻ nhạc trên Home quay lại bản cũ v1 (`tile_card_blue/pink`, xoay +9°/−9°). Ảnh thẻ v2 (`tile_slab_*`) vẫn giữ trong `Home/` nhưng không dùng. Đã chụp lại 5 máy, bố cục đúng.
 
-- Người dùng chỉnh tay trong scene `Main` (chưa lưu): chip "Normal" có `pixelsPerUnitMultiplier` = 1.28, nhãn "Normal" phủ kín chip, điểm Best Score dùng material viền. Cả 3 đã đưa vào `UIBuilder` để Build All không ghi đè. Ngôi sao trên chip giờ đè lên chữ "N", giữ đúng như người dùng chỉnh.
+- Người dùng chỉnh tay trong scene `Main` (chưa lưu): chip "Normal" có `pixelsPerUnitMultiplier` = 1.28, nhãn "Normal" phủ kín chip, điểm Best Score dùng material viền. Người dùng cũng đã xoá ngôi sao trên chip, nhưng Claude dò sót (bộ lọc bỏ qua thay đổi cấp GameObject, `m_IsActive` và object bị xoá) nên lần build lại làm ngôi sao xuất hiện lại. Đã sửa: bỏ hẳn ngôi sao khỏi chip trong `UIBuilder`. Cả 4 thay đổi giờ nằm trong code.
+- Bài học: trước khi Build All lên scene có chỉnh tay, phải dò đủ thay đổi bằng `GetPropertyModifications` (không lọc `m_IsActive`), `GetRemovedGameObjects`, `GetAddedGameObjects`, `GetAdded/RemovedComponents`.
 - Commit `8420159` trên nhánh `feature/ui-home`, đã push lên origin. Chưa merge vào `main`.
 
 **Còn dở:** các màn còn lại, code điều khiển màn hình, tên logo, merge `feature/ui-home` → `main` (tạo PR hoặc merge).
