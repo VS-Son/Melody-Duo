@@ -15,7 +15,7 @@ namespace MelodyDuo.EditorTools
     /// Re-running overwrites the generated prefabs (do layout changes here, not by hand).
     /// Reference resolution: 1080x1920 portrait.
     /// </summary>
-    public static class UIBuilder
+    public static partial class UIBuilder
     {
         public const string CommonDir = "Assets/Prefabs/UI/Common/";
         public const string ScreenDir = "Assets/Prefabs/UI/Screens/";
@@ -275,6 +275,14 @@ namespace MelodyDuo.EditorTools
         {
             BuildLoadingScreen();
             BuildHomeScreen();
+            BuildMenuParts();       // UIBuilder.Screens.cs
+            BuildSongsScreen();
+            BuildGameplayScreen();
+            BuildResultScreen();
+            BuildShopScreen();
+            BuildSettingsScreen();
+            BuildEventScreen();
+            BuildRankScreen();
             AssetDatabase.SaveAssets();
             Debug.Log("[UIBuilder] Screens built.");
         }
@@ -588,6 +596,11 @@ namespace MelodyDuo.EditorTools
             var home = Instance(ScreenHome, screens.transform, "Screen_Home");
             loading.SetActive(false);
             home.SetActive(true);
+            foreach (var path in ExtraScreens)
+            {
+                var s = Instance(path, screens.transform, System.IO.Path.GetFileNameWithoutExtension(path));
+                s.SetActive(false);
+            }
 
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 

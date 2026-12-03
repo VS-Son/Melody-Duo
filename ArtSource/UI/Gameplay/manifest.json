@@ -1,0 +1,58 @@
+[
+  {
+    "file": "bg_gameplay.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque violet night sky and city silhouette."
+  },
+  {
+    "file": "lane_blue.png",
+    "width": 300,
+    "height": 1600,
+    "has_alpha": true,
+    "notes": "Single vertical blue neon lane with a 220-280 px taper, translucent fill, bright side edges, soft center glow and top fade."
+  },
+  {
+    "file": "lane_pink.png",
+    "width": 300,
+    "height": 1600,
+    "has_alpha": true,
+    "notes": "Single vertical pink neon lane with a 220-280 px taper, translucent fill, bright side edges, soft center glow and top fade."
+  },
+  {
+    "file": "hit_target_blue.png",
+    "width": 420,
+    "height": 230,
+    "has_alpha": true,
+    "notes": "One cyan-blue luminous perspective ellipse pad, nested outer and inner rings, a small white cyan crosshair sparkle precisely at center hovering over ring, elegant soft falloff. Wide horizontal 1.85:1 silhouette. No lane or floor. Transparent padding (L,T,R,B): 6,23,6,24 px."
+  },
+  {
+    "file": "hit_target_pink.png",
+    "width": 420,
+    "height": 230,
+    "has_alpha": true,
+    "notes": "One vivid pink-magenta luminous perspective ellipse pad, nested outer and inner rings, a small white pink crosshair sparkle precisely at center hovering over ring, elegant soft falloff. Wide horizontal 1.85:1 silhouette. No lane or floor. Transparent padding (L,T,R,B): 6,20,6,20 px."
+  },
+  {
+    "file": "note_tile_blue.png",
+    "width": 260,
+    "height": 260,
+    "has_alpha": true,
+    "notes": "One front-facing unrotated light cyan-blue glossy gently rounded square tile, thick darker royal-blue 3D bottom bevel, thin luminous cyan outer bevel, single simple white quaver music glyph centered, restrained soft cyan glow. Transparent padding (L,T,R,B): 6,7,6,8 px."
+  },
+  {
+    "file": "note_tile_pink.png",
+    "width": 260,
+    "height": 260,
+    "has_alpha": true,
+    "notes": "One front-facing unrotated hot pink glossy gently rounded square tile, thick darker magenta 3D bottom bevel, thin luminous pink outer bevel, single simple white quaver music glyph centered, restrained soft pink glow. Transparent padding (L,T,R,B): 7,6,7,6 px."
+  },
+  {
+    "file": "hit_spark.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "One white-to-cyan starburst impact flash, tapered sharp cardinal rays and shorter diagonal rays radiating from a bright white center, soft tight cyan glow, isolated, no ring and no secondary particles. Transparent padding (L,T,R,B): 11,6,11,6 px."
+  }
+]

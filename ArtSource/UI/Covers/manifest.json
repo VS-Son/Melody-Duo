@@ -5,5 +5,33 @@
     "height": 256,
     "has_alpha": true,
     "notes": "Illustrated sunset over water with transparent rounded corners."
+  },
+  {
+    "file": "cover_dancing_in_the_sky.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": true,
+    "notes": "Square edge-to-edge illustrated song cover: vivid purple and pink sunset sky with warm golden horizon, city skyline silhouette and tiny sparkles. 6 px transparent padding, with 32 px corner radius."
+  },
+  {
+    "file": "cover_night_dream.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": true,
+    "notes": "Square edge-to-edge illustrated song cover: deep ink-blue night sky, large bright crescent moon, small stars, rolling dark blue hills. 6 px transparent padding, with 32 px corner radius."
+  },
+  {
+    "file": "cover_summer_beats.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": true,
+    "notes": "Square edge-to-edge illustrated song cover: tropical sandy beach, prominent palm tree, turquoise sea, bright cyan sky and soft white clouds. 6 px transparent padding, with 32 px corner radius."
+  },
+  {
+    "file": "cover_pixel_world.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": true,
+    "notes": "Square edge-to-edge illustrated song cover: pixel-art city at night, stacked purple neon buildings, magenta windows, small pixel stars, distinctly retro pixel art. 6 px transparent padding, with 32 px corner radius."
   }
 ]

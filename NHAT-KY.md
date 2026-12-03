@@ -1,5 +1,27 @@
 # Nhật ký — Melody-Duo
 
+## 2026-11-30 — Dựng 7 màn còn lại
+**Yêu cầu:** làm tiếp các màn chưa làm (Songs, Gameplay, Level Complete, Shop, Settings, Event, Rank) theo `design_v1.png`.
+
+**Đã làm:**
+- Codex gen 27 ảnh mới:
+  - `_Specs/batch04a_menus.md`: nền menu, nút tròn vàng, icon support/privacy/restore/chồng xu/đĩa nhạc, vương miện hạng 1-2-3, vòng hạng xanh, 4 ảnh bìa.
+  - `batch04b_gameplay_result.md`: nền gameplay, 2 làn, 2 đích chạm, 2 thẻ nốt, tia chạm, cụm 3 sao, băng rôn lớn, huy hiệu New Record, sao rỗng lớn.
+  - Không ảnh nào sai kích thước. Đã dọn nhiễu cho 2 thẻ nốt. Ảnh có quầng sáng giữ nguyên, không dọn.
+- Làn nhạc: Claude tưởng bản đầu quá mảnh nên bảo Codex gen lại. Thực ra lỗi là do ảnh thu nhỏ trên bảng soát quá bé. Bản gen lại quá mờ, nên giữ bản đầu; bản gen lại cất ở `ArtSource/UI/_Archive/Gameplay_lanes_v2/`.
+- Code:
+  - `UIBuilder` thành `partial`, thêm `UIBuilder.Screens.cs` với 9 prefab dùng lại (`Prefabs/UI/Parts/`) và 7 prefab màn hình. `Main.unity` có đủ 9 màn, mặc định chỉ bật Home.
+  - Script runtime `ToggleSwitch`. Material chữ viền hồng (`Fredoka-Bold SDF Outline Pink`) dùng cho "Perfect x32" và "Level Complete".
+  - Danh sách Songs, Shop, Event, Rank là ScrollRect.
+- `ui_art_check.py`: thêm `--only=`.
+- Đã chụp 5 máy. Sửa chữ tràn ở Level Complete ("New Record!", "Level Complete" tự co cỡ chữ) và mô tả Event bị cắt (giờ đủ 2 dòng). Các màn khác đúng bố cục.
+
+**Còn dở:**
+- Code điều khiển: chuyển màn (back, nav, Play → Gameplay → Result), tab, toggle lưu cài đặt, nốt rơi theo nhạc.
+- Màn Shop, Settings, Event, Rank trong design chỉ có nửa trên, phần dưới đang để trống.
+- Tên logo "Duet Tiles"/Melody Duo.
+- Chưa commit phần này (nhánh `feature/ui-home`).
+
 ## 2026-11-30 — Home screen v2
 **Yêu cầu:** sửa màn Home theo design mới `Neon Rhythm Game Home Screen.png`.
 

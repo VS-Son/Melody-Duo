@@ -71,7 +71,8 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 |---|---|
 | `ArtSource/UI/_Specs/batchNN_*.md` | Đặc tả ảnh cho từng đợt: tên file, kích thước, viền 9-slice. |
 | `scripts/codex-art.ps1 -Spec <spec> [-Only "a.png,b.png" -Note "..."]` | Gọi Codex gen ảnh theo đặc tả (kèm design làm mẫu). Log ghi ra `_Specs/<spec>.log`. |
-| `python -P scripts/ui_art_check.py <spec> [--fix]` | Kiểm tra ảnh: `REGEN` (sai kích thước/thiếu/nền giả) → gọi Codex gen lại; `--fix` tự dọn mảnh rời, nhiễu alpha; `WARN` → xem bằng mắt. |
+| `python -P scripts/ui_art_check.py <spec> [--fix] [--only=a.png,b.png]` | Kiểm tra ảnh: `REGEN` (sai kích thước/thiếu/nền giả) → gọi Codex gen lại; `--fix` tự dọn mảnh rời, nhiễu alpha; `WARN` → xem bằng mắt. **Ảnh có quầng sáng (làn, đích chạm, tia sáng) cố ý có alpha mờ, nên đừng `--fix` các ảnh này.** |
+| `python -P scripts/ui_art_sheet.py <out.png> <folder>...` | Ghép ảnh lên nền ô caro để soát bằng mắt. Ảnh dài/mảnh bị thu rất nhỏ, nên phải ghép lên nền thật ở cỡ lớn hơn rồi mới kết luận. |
 | `python -P scripts/ui_preview_sheet.py` | Ghép ảnh xem trước các máy thành 1 tấm (`Melody Duo/Temp/UIPreview/sheets/`). |
 | Unity menu **Melody Duo → UI → Build All** | Khoá dọc → tạo font TMP → dựng prefab Common → dựng prefab màn hình → dựng `Assets/Scenes/Main.unity`. Chạy lại để gán ảnh mới. |
 | Unity menu **Melody Duo → UI → Capture Device Previews** | Render từng màn ở 5 kích thước máy, có giả lập tai thỏ (vạch đỏ), ra `Temp/UIPreview/`. |
@@ -82,6 +83,9 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 - `Assets/Prefabs/UI/Common/`: Btn_Pill*, Btn_Square*, Btn_Icon, CurrencyCounter, ProgressBar, TitleRibbon, NavItem (nền, icon và chữ là các object con riêng).
 - `Assets/Prefabs/UI/Home/SongListPanel.prefab`: khung "Song List" của Home (khung, tab, bìa + nút play, tên bài, ca sĩ, nhãn độ khó, Best Score + 3 sao). Ảnh bìa bài hát để ở `Assets/Art/UI/Covers/`.
 - Home theo design `ArtSource/UI/_Design/home_v2.png` (thay bản trong `design_v1.png`): không còn nút Songs, mà vào danh sách bài qua khung Song List.
+- `Assets/Prefabs/UI/Parts/`: các phần lặp lại trên nhiều màn: ScreenHeader (nút back + băng tiêu đề), TabButton, ToggleSwitch (kèm script `ToggleSwitch`), SongRow, ShopPackRow, SettingsRow (dạng toggle, giá trị hoặc link), EventCard, RankRow (hạng 1-3 dùng vương miện, "You" có dải highlight), ResultRow.
+- 9 màn trong `Main.unity` (`Canvas/Screens`): Loading, Home, Songs, Gameplay, Result (Level Complete), Shop, Settings, Event, Rank. Mặc định chỉ bật Home. Code bố cục 7 màn sau nằm ở `Assets/Editor/UI/UIBuilder.Screens.cs`.
+- Gameplay: `Playfield` (làn, đích chạm, `SampleNotes` minh hoạ) nằm tràn màn, ngoài SafeArea; HUD nằm trong SafeArea. Code gameplay sau này sẽ thay `SampleNotes` bằng nốt sinh theo nhạc.
 - `Assets/Prefabs/UI/Screens/Screen_*.prefab`: mỗi màn gồm `Background` (tràn viền, cover) và `SafeArea` (chứa nội dung), ghép từ prefab Common (nested).
 - `Assets/Scripts/UI/Layout/`: `SafeAreaFitter`, `CanvasAspectMatcher` (máy dài hơn 9:16 → match width, máy rộng hơn → match height).
 - `Assets/Editor/UI/`: `UIBuilder` (bố cục viết bằng code, **prefab sinh ra sẽ bị ghi đè khi build lại**, nên muốn sửa bố cục thì sửa trong code), `UIBuilderKit`, `UISpriteImporter`, `UIDevicePreview`.
