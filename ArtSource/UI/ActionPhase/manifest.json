@@ -1,0 +1,128 @@
+[
+  {
+    "file": "bg_action_phase.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque RGBA sunset backdrop."
+  },
+  {
+    "file": "stage_steps.png",
+    "width": 1080,
+    "height": 330,
+    "has_alpha": true,
+    "notes": "Two centered translucent lilac glass tiers, full-width neon rail and two bottom corner clouds. Bottom aligned."
+  },
+  {
+    "file": "sakura_top_left.png",
+    "width": 180,
+    "height": 300,
+    "has_alpha": true,
+    "notes": "Left-edge overlay aligned flush with the left. Transparent margins (L,T,R,B): 0,11,6,12 px."
+  },
+  {
+    "file": "sakura_bottom_right.png",
+    "width": 180,
+    "height": 300,
+    "has_alpha": true,
+    "notes": "Corner overlay aligned flush with the bottom and right. Transparent margins (L,T,R,B): 30,6,0,0 px."
+  },
+  {
+    "file": "panel_song_card.png",
+    "width": 840,
+    "height": 340,
+    "has_alpha": true,
+    "notes": "Translucent fill. Suggested Unity 9-slice borders: 110 px on all sides. Transparent margins (L,T,R,B): 6,16,6,17 px."
+  },
+  {
+    "file": "booster_panel.png",
+    "width": 440,
+    "height": 210,
+    "has_alpha": true,
+    "notes": "Translucent fill. Suggested Unity 9-slice borders: 65 px on all sides. Transparent margins (L,T,R,B): 6,11,6,11 px."
+  },
+  {
+    "file": "booster_label_plate.png",
+    "width": 300,
+    "height": 52,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 15,6,15,6 px."
+  },
+  {
+    "file": "booster_magnet.png",
+    "width": 140,
+    "height": 140,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 8,6,8,6 px."
+  },
+  {
+    "file": "booster_heart.png",
+    "width": 140,
+    "height": 140,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 7,6,7,6 px."
+  },
+  {
+    "file": "badge_video.png",
+    "width": 48,
+    "height": 48,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 4,4,4,5 px."
+  },
+  {
+    "file": "badge_lock.png",
+    "width": 48,
+    "height": 48,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 4,4,5,4 px."
+  },
+  {
+    "file": "btn_square_lilac.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 7,6,8,6 px."
+  },
+  {
+    "file": "icon_sliders.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Pure-white RGB glyph with anti-aliased alpha, ready for Unity tint. Transparent margins (L,T,R,B): 6,15,6,15 px."
+  },
+  {
+    "file": "icon_palette.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Pure-white RGB glyph with anti-aliased alpha and four transparent holes. Transparent margins (L,T,R,B): 6,8,6,8 px."
+  },
+  {
+    "file": "pad_blue.png",
+    "width": 160,
+    "height": 112,
+    "has_alpha": true,
+    "notes": "Glossy cyan thumb pad with a thick darker rim and tight glow."
+  },
+  {
+    "file": "pad_pink.png",
+    "width": 160,
+    "height": 112,
+    "has_alpha": true,
+    "notes": "Glossy hot-pink thumb pad with a thick darker rim and tight glow."
+  },
+  {
+    "file": "hand_pointer.png",
+    "width": 96,
+    "height": 96,
+    "has_alpha": true,
+    "notes": "White glove with its index finger pointing up-left and a thin lilac outline."
+  },
+  {
+    "file": "hint_banner.png",
+    "width": 620,
+    "height": 110,
+    "has_alpha": true,
+    "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 6,16,6,16 px."
+  }
+]

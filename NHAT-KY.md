@@ -1,5 +1,123 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-03 — Màn Gameplay v2
+**Yêu cầu:** sửa lại màn gameplay theo design `Neon Dusk Rhythm Pads.png`.
+
+**Đã làm:**
+- Design lưu ở `ArtSource/UI/_Design/gameplay_v2.png`. Đặc tả `_Specs/batch06_gameplay_v2.md`: Codex gen 4 ảnh (`hud_panel`, `score_pill`, `speaker`, `hit_splash`). Phần còn lại dùng ảnh Action Phase sẵn có.
+- `UIBuilder.Gameplay.cs` dựng lại màn (bỏ làn, nốt rơi tự do, 2 nút chạm, loa, bục) và `GameplayHUD` mới (pause vuông tím, bìa + thanh tiến độ 3 sao, ô điểm). Nút pause dùng chung `StylePauseSquare` với TopBarAction.
+- Xoá 6 ảnh gameplay cũ không còn dùng (`bg_gameplay`, `lane_blue/pink`, `hit_target_blue/pink`, `hit_spark`) ở `Assets` và `ArtSource`, bỏ khỏi `manifest.json`.
+- Nốt đang chạm (`Note_Pink_3`) neo đáy cùng nút chạm để không lệch trên máy dài.
+- Đã kiểm tra:
+  - Chụp 5 máy: bố cục khớp design.
+  - Play mode: Action Phase → Gameplay, HUD hiện, điểm và tiến độ chạy, sau 6 s sang Result; pause quay về màn trước. Console sạch.
+- **Sự cố:** một lần chạy Build All khi scene `Main` đang có thay đổi chưa lưu, chưa dò chỉnh tay trước. Nếu có chỉnh tay trong scene sau khoảng 22:54 thì đã bị ghi đè; bản sao lưu duy nhất là `Temp/__Backupscenes/0.backup` (22:53). Đã thêm chốt chặn: `BuildMainScene` tự lưu bản sao `Temp/MainBeforeBuild_*.unity` khi scene đang dirty.
+
+**Còn dở:**
+- Chưa có gameplay thật (sinh nốt, chấm điểm) và menu pause.
+- Máy dài: cành hoa anh đào hơi chạm nút pause.
+- Đã commit và push lên `feature/ui-home`.
+
+## 2026-12-03 — Màn Action Phase
+**Yêu cầu:** gọi Codex gen các thành phần để dựng màn Action Phase theo design `action_phase_matching_tiles.png`.
+
+**Đã làm:**
+- Design lưu ở `ArtSource/UI/_Design/action_phase.png`. Đặc tả `_Specs/batch05_action_phase.md` gồm 18 ảnh. Phần đã có thì dùng lại: nút pause, ô xu, bìa, nút play trên bìa, chip độ khó, sao, nốt nhạc, lấp lánh.
+- Codex gen đủ 18 ảnh, đúng kích thước. Sau khi so với design, gen lại 4 ảnh:
+  - `stage_steps`: bản đầu là một hộp tím đặc, bản mới chỉ có bậc kính trong suốt và vạch neon.
+  - `pad_blue/pink`: bản đầu hình chỉ chiếm khoảng 60% khung.
+  - `hand_pointer`: bản đầu nhỏ và chỉ thẳng lên.
+  Không dọn (`--fix`) ảnh nào: `panel_song_card` báo haze nhưng đó là quầng sáng cố ý.
+- 9-slice cho `panel_song_card` (95) và `booster_panel` (55).
+- Code:
+  - `UIBuilder.ActionPhase.cs` dựng màn, toạ độ đo từ design ×1.148.
+  - `TopBarAction` trong UI Common (TopBar override: nút pause vuông tím, chỉ còn ô xu).
+  - `HoldToStart` + `HoldPad` để giữ nút chạm vào chơi.
+  - Home, bìa trên Home và các dòng Songs giờ mở Action Phase.
+- Đã kiểm tra:
+  - Chụp 5 máy, đặt cạnh design: bố cục khớp.
+  - Play mode: Home → Action Phase (TopBarAction) → Pause về Home; Tune → Settings → Back; giữ nút xanh → Gameplay. Console sạch.
+
+**Còn dở:**
+- Booster chưa có logic (chọn, xem quảng cáo, mở khoá). Nút Theme chưa nối.
+- "Drag" (kéo nút chạm vào gameplay) chưa có, hiện chỉ cần giữ.
+- Máy 4:3: vạch neon của bục chưa chạy hết bề ngang.
+- Băng gợi ý tối hơn design một chút.
+- Chưa commit.
+
+## 2026-12-03 — Lớp UI Common trên Canvas
+**Yêu cầu:** tách TopBar, HUD, Header ra khỏi các màn, đưa vào lớp UI Common mà người dùng đã thêm trên Canvas.
+
+**Đã làm:**
+- Chỉnh tay của người dùng trong scene (chưa lưu): đổi `Screens` thành `UI Screens` và thêm `UI Common` (đang trống). Claude dò scene thì không thấy chỉnh tay nào khác. Cả hai đã đưa vào `UIBuilder` (`ScreensNode`, `CommonNode`).
+- Runtime:
+  - Thêm `CommonUI` và enum `CommonBar`.
+  - `ScreenView` có thêm `bar` và `title`.
+  - `ScreenManager` có thêm sự kiện tĩnh `ScreenShown`.
+  - `GameplayDemo` lấy HUD qua `CommonUI.Instance`.
+- Builder:
+  - Bỏ TopBar khỏi Home và Shop, Header khỏi Songs/Settings/Event/Rank, HUD khỏi Gameplay.
+  - `BuildCommonLayer` dựng `UI Common/SafeArea` gồm `TopBarHome`, `TopBarShop`, `Header`, `GameplayHUD`, đồng thời nối nút và tham chiếu.
+  - `UIDevicePreview` tìm `UI Screens` và bật thanh `UI Common` tương ứng với từng màn khi chụp.
+- Đã kiểm tra:
+  - Build All không lỗi.
+  - Chụp 9 màn: mỗi màn đúng thanh, đúng tiêu đề, bố cục như cũ.
+  - Play mode: Settings, Shop, Rank, Songs đổi thanh và tiêu đề đúng, các nút Back và Pause đúng. HUD chạy tới 126,500 rồi sang Result, Result không có thanh. Console sạch.
+
+**Còn dở:** như các mục trước. Chưa commit.
+
+## 2026-12-03 — Tách TopBar, HUD, Header thành prefab Common
+**Yêu cầu:** tách top bar, HUD, header thành prefab dùng chung trong `Common/`.
+
+**Đã làm:**
+- `ScreenHeader` đã nằm trong `Common/` từ trước.
+- Thêm prefab `Common/TopBar.prefab` (hàm `BuildTopBar` trong `UIBuilder.cs`):
+  - Gồm BackButton (mặc định ẩn), CoinCounter, GemCounter, SettingsButton.
+  - Home dùng bố cục mặc định. Shop bật Back, ẩn Settings và căn giữa 2 ô tiền.
+- Thêm prefab `Common/GameplayHUD.prefab` (hàm `BuildGameplayHud` trong `UIBuilder.Screens.cs`). Trong màn Gameplay, instance vẫn tên `TopHUD`.
+- Tên object con giữ nguyên, nên đường dẫn nối dây trong `UIBuilder.Flow.cs` không phải sửa.
+- Đã kiểm tra:
+  - Build All không lỗi (vẫn có cảnh báo "Prefab mismatch" khi ghi đè lúc scene cũ còn mở).
+  - Chụp 5 máy: Home, Shop, Gameplay không đổi bố cục.
+  - Play mode: Settings, nút + ô gem, Back ở Shop, Play và Pause đều đúng.
+
+**Còn dở:** như các mục trước. Chưa commit.
+
+## 2026-12-03 — Sắp xếp lại prefab UI
+**Yêu cầu:** prefab đang lộn xộn: phần dùng chung thì để làm prefab, phần chỉ một màn dùng thì bỏ khỏi prefab.
+
+**Đã làm:**
+- Thống kê nơi dùng từng prefab và chốt quy tắc (ghi trong README):
+  - Giữ trong `Common/`: Btn_PillYellow, Btn_Icon, CurrencyCounter, ProgressBar. Chuyển ScreenHeader và TabButton từ `Parts/` sang `Common/` (dùng `MoveAsset`, giữ GUID).
+  - Giữ 5 mẫu dòng danh sách trong `ListItems/` (SongRow, ShopPackRow, SettingsRow, EventCard, RankRow), vì sau này code sẽ sinh dòng từ dữ liệu.
+  - Xoá Btn_PillBlue và Btn_PillPurple (không màn nào dùng).
+  - Dựng tại chỗ, bỏ prefab: SongListPanel và NavItem (Home), Btn_SquarePurple/Yellow và ResultRow (Result), TitleRibbon (trong ScreenHeader), ToggleSwitch (trong SettingsRow). Xoá thư mục `Home/` và `Parts/`.
+- `BuildMenuParts` chuyển sang chạy trong bước Build Common.
+- Trước khi build, đã dò scene `Main` (đang có thay đổi chưa lưu): chỉ có cờ bật/tắt mặc định của các màn, không có chỉnh tay.
+- Đã kiểm tra:
+  - Build All chạy lại từ đầu, không lỗi. 20 prefab, 127 instance lồng nhau, tất cả còn liên kết, không thiếu script.
+  - Chụp 5 máy: bố cục không đổi.
+  - Thử lại luồng chuyển màn trong Play mode: đúng.
+- Lúc build có cảnh báo "Prefab mismatch". Cảnh báo đến từ scene cũ còn mở trong khi prefab được ghi lại; scene được dựng lại ngay sau đó nên không ảnh hưởng.
+- Người dùng chuyển `ScreenManager`, `ScreenId`, `NavAction` sang namespace `UI.Flow`. Đã giữ nguyên.
+
+**Còn dở:** như mục trước (gameplay thật, menu pause, dữ liệu bài hát…). Chưa commit.
+
+## 2026-12-03 — Code điều khiển màn hình
+**Yêu cầu:** làm tiếp phần còn dở: chuyển màn, tab, lưu cài đặt.
+
+**Đã làm:**
+- Viết script runtime trong `Assets/Scripts/UI/Flow/`: `ScreenManager` (lịch sử, fade, nút back Android), `ScreenView`, `NavButton` (Push/Replace/Root/Back), `TabGroup`, `GameSettings` + `PrefToggle`, `LoadingScreen` (chạy thanh 1.5 s rồi vào Home), `GameplayDemo` (bản tạm, 6 s rồi sang Result).
+- Thêm `UIBuilder.Flow.cs` (menu **3b. Wire Screen Flow**, Build All tự gọi) để gắn các component vào prefab màn hình. `BuildMainScene` gắn `ScreenManager` vào `Canvas/Screens`. Code bố cục giữ nguyên.
+- Trước khi build lại, Claude đã diff scene `Main` (đang có thay đổi chưa lưu) với file trên đĩa. Chỉ có 3 màn Songs/Result/Gameplay được bật để xem, cùng các giá trị do layout group tự đặt. Không có chỉnh tay nên build lại an toàn.
+- Đã thử trong Play mode bằng cách gọi `onClick` từng nút: Loading → Home; Settings, Shop, Event, Rank, Reward đều vào và Back đúng màn; Song List → Songs → Play → Gameplay → (6 s) Result, điểm 126,500 → Next → Songs → Back → Home; Pause → Home. Tab Shop đổi sprite đúng. Toggle Vibration ghi vào PlayerPrefs. Console không có lỗi.
+
+**Còn dở:**
+- Gameplay thật (nốt rơi theo nhạc), menu pause, dữ liệu bài hát (chọn bài nào thì Gameplay/Result hiện bài đó), tab lọc nội dung, mua hàng (IAP), các dòng Language/Support/Privacy/Restore, nút Event card.
+- Chưa có màn Reward riêng (nút Reward tạm mở Event).
+- Phần dưới của các màn Shop, Settings, Event, Rank; tên logo; merge `feature/ui-home` → `main`.
+- Chưa commit phần này.
+
 ## 2026-11-30 — Dựng 7 màn còn lại
 **Yêu cầu:** làm tiếp các màn chưa làm (Songs, Gameplay, Level Complete, Shop, Settings, Event, Rank) theo `design_v1.png`.
 
@@ -20,7 +138,7 @@
 - Code điều khiển: chuyển màn (back, nav, Play → Gameplay → Result), tab, toggle lưu cài đặt, nốt rơi theo nhạc.
 - Màn Shop, Settings, Event, Rank trong design chỉ có nửa trên, phần dưới đang để trống.
 - Tên logo "Duet Tiles"/Melody Duo.
-- Chưa commit phần này (nhánh `feature/ui-home`).
+- Đã commit `6b645b5` trên nhánh `feature/ui-home` (ghi chú bổ sung ngày 2026-12-03).
 
 ## 2026-11-30 — Home screen v2
 **Yêu cầu:** sửa màn Home theo design mới `Neon Rhythm Game Home Screen.png`.
