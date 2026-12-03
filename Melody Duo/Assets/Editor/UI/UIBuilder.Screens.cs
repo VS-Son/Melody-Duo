@@ -13,16 +13,17 @@ namespace MelodyDuo.EditorTools
     /// </summary>
     public static partial class UIBuilder
     {
-        public const string PartsDir = "Assets/Prefabs/UI/Parts/";
-        public const string ScreenHeader = PartsDir + "ScreenHeader.prefab";
-        public const string TabButton = PartsDir + "TabButton.prefab";
-        public const string ToggleSwitchPrefab = PartsDir + "ToggleSwitch.prefab";
-        public const string SongRow = PartsDir + "SongRow.prefab";
-        public const string ShopPackRow = PartsDir + "ShopPackRow.prefab";
-        public const string SettingsRow = PartsDir + "SettingsRow.prefab";
-        public const string EventCard = PartsDir + "EventCard.prefab";
-        public const string RankRow = PartsDir + "RankRow.prefab";
-        public const string ResultRow = PartsDir + "ResultRow.prefab";
+        // Shared across screens
+        public const string ScreenHeader = CommonDir + "ScreenHeader.prefab";
+        public const string TabButton = CommonDir + "TabButton.prefab";
+
+        // List-item templates (one screen each, but code will spawn them from data)
+        public const string ListItemDir = "Assets/Prefabs/UI/ListItems/";
+        public const string SongRow = ListItemDir + "SongRow.prefab";
+        public const string ShopPackRow = ListItemDir + "ShopPackRow.prefab";
+        public const string SettingsRow = ListItemDir + "SettingsRow.prefab";
+        public const string EventCard = ListItemDir + "EventCard.prefab";
+        public const string RankRow = ListItemDir + "RankRow.prefab";
 
         public const string ScreenSongs = ScreenDir + "Screen_Songs.prefab";
         public const string ScreenGameplay = ScreenDir + "Screen_Gameplay.prefab";
@@ -34,7 +35,7 @@ namespace MelodyDuo.EditorTools
 
         /// <summary>Screens added to the Main scene after Loading and Home (inactive by default).</summary>
         public static readonly string[] ExtraScreens =
-            { ScreenSongs, ScreenGameplay, ScreenResult, ScreenShop, ScreenSettings, ScreenEvent, ScreenRank };
+            { ScreenSongs, ScreenGameplay, ScreenResult, ScreenShop, ScreenSettings, ScreenEvent, ScreenRank, ScreenActionPhase };
 
         public const string PinkOutlineMaterial = FontRoot + "Fredoka-Bold SDF Outline Pink.mat";
 
@@ -51,13 +52,11 @@ namespace MelodyDuo.EditorTools
             EnsureOutlineMaterial(PinkOutlineMaterial, Hex("#B0127A"), 0.26f);
             BuildScreenHeader();
             BuildTabButton();
-            BuildToggleSwitch();
             BuildSongRow();
             BuildShopPackRow();
             BuildSettingsRow();
             BuildEventCard();
             BuildRankRow();
-            BuildResultRow();
             AssetDatabase.SaveAssets();
         }
 
@@ -95,20 +94,11 @@ namespace MelodyDuo.EditorTools
             Place(back, new Vector2(0, 0.5f), new Vector2(30, 20), new Vector2(110, 110), new Vector2(0, 0.5f));
             Img(back.transform.Find("Icon").gameObject, "Common/icon_back.png");
 
-            var title = Instance(TitleRibbon, root.transform, "Title");
+            var title = TitleRibbonNode(root.transform, "Title");
             Place(title, new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(620, 170));
             title.transform.Find("Label").GetComponent<TextMeshProUGUI>().fontSize = 80;
 
             SavePrefab(root, ScreenHeader);
-        }
-
-        private static GameObject AddHeader(Transform safe, string title, bool back = true)
-        {
-            var header = Instance(ScreenHeader, safe, "Header");
-            Band(header, top: true, y: 0, height: 230);
-            header.transform.Find("Title/Label").GetComponent<TextMeshProUGUI>().text = title;
-            if (!back) header.transform.Find("BackButton").gameObject.SetActive(false);
-            return header;
         }
 
         private static void BuildTabButton()
@@ -158,9 +148,10 @@ namespace MelodyDuo.EditorTools
             return bar;
         }
 
-        private static void BuildToggleSwitch()
+        /// <summary>On/off switch, built inline inside the SettingsRow template.</summary>
+        private static GameObject ToggleSwitchNode(Transform parent, string name)
         {
-            var root = Node("ToggleSwitch", null);
+            var root = Node(name, parent);
             Place(root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(160, 80));
             var track = Node("Track", root.transform);
             Stretch(track);
@@ -182,7 +173,7 @@ namespace MelodyDuo.EditorTools
             so.FindProperty("knob").objectReferenceValue = Rt(knob);
             so.FindProperty("travel").floatValue = 40f;
             so.ApplyModifiedPropertiesWithoutUndo();
-            SavePrefab(root, ToggleSwitchPrefab);
+            return root;
         }
 
         private static void SetToggle(GameObject toggleGo, bool on)
@@ -356,7 +347,7 @@ namespace MelodyDuo.EditorTools
             Place(chevron, new Vector2(1, 0.5f), new Vector2(-40, 0), new Vector2(56, 56), new Vector2(1, 0.5f));
             Img(chevron, "Common/icon_next.png", IconTint);
 
-            var toggle = Instance(ToggleSwitchPrefab, root.transform, "Toggle");
+            var toggle = ToggleSwitchNode(root.transform, "Toggle");
             Place(toggle, new Vector2(1, 0.5f), new Vector2(-40, 0), new Vector2(160, 80), new Vector2(1, 0.5f));
 
             var line = Node("Separator", root.transform);
@@ -492,26 +483,24 @@ namespace MelodyDuo.EditorTools
             }
         }
 
-        // ---------------------------------------------------------------- Result row (name ... value)
-        private static void BuildResultRow()
+        // ---------------------------------------------------------------- Result row (name ... value), inline
+        private static void AddResultRow(Transform parent, string name, string value)
         {
-            var root = Node("ResultRow", null);
-            Place(root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 92));
+            var root = Node("Row_" + name, parent);
             Fixed(root, 760, 92).flexibleWidth = 1;
-            var name = Node("Name", root.transform);
-            Stretch(name, 0, 300, 0, 0);
-            Text(name, "Perfect", 58, Color.white, align: TextAlignmentOptions.Left);
-            var value = Node("Value", root.transform);
-            Stretch(value, 300, 0, 0, 0);
-            Text(value, "0", 58, Color.white, align: TextAlignmentOptions.Right);
-            SavePrefab(root, ResultRow);
+            var nameGo = Node("Name", root.transform);
+            Stretch(nameGo, 0, 300, 0, 0);
+            Text(nameGo, name, 58, Color.white, align: TextAlignmentOptions.Left);
+            var valueGo = Node("Value", root.transform);
+            Stretch(valueGo, 300, 0, 0, 0);
+            Text(valueGo, value, 58, Color.white, align: TextAlignmentOptions.Right);
         }
 
         // ================================================================ Screens
         private static void BuildSongsScreen()
         {
             var (root, safe) = ScreenRoot("Screen_Songs", "Common/bg_menu.png");
-            AddHeader(safe, "Songs");
+            // Header comes from UI Common (ScreenView: bar = Header, title = "Songs").
 
             var tabs = TabBar(safe, -306, 116, 1000);
             AddTab(tabs.transform, "Tab_All", "All", true, 236, 116);
@@ -529,90 +518,7 @@ namespace MelodyDuo.EditorTools
             SavePrefab(root, ScreenSongs);
         }
 
-        private static void BuildGameplayScreen()
-        {
-            var (root, safe) = ScreenRoot("Screen_Gameplay", "Gameplay/bg_gameplay.png");
-
-            // Playfield sits under the HUD and bleeds to the screen edges (not inside the safe area).
-            var field = Node("Playfield", root.transform);
-            Stretch(field);
-            field.transform.SetSiblingIndex(1);
-            AddLane(field.transform, "LaneBlue", "Gameplay/lane_blue.png", "Gameplay/hit_target_blue.png", -265);
-            AddLane(field.transform, "LanePink", "Gameplay/lane_pink.png", "Gameplay/hit_target_pink.png", 247);
-
-            // Sample notes so the screen can be judged visually; gameplay code will spawn real ones.
-            var notes = Node("SampleNotes", field.transform);
-            Stretch(notes);
-            AddDecorTop(notes.transform, "Note_Blue", "Gameplay/note_tile_blue.png", -265, -805, 250);
-            AddDecorTop(notes.transform, "Note_Pink_1", "Gameplay/note_tile_pink.png", 247, -760, 250);
-            AddDecorTop(notes.transform, "Note_Pink_2", "Gameplay/note_tile_pink.png", 247, -1300, 270);
-
-            // --- HUD
-            var hud = Node("TopHUD", safe);
-            Band(hud, top: true, y: -30, height: 120, l: 40, r: 40);
-            var pause = Instance(BtnIcon, hud.transform, "PauseButton");
-            Place(pause, new Vector2(0, 0.5f), Vector2.zero, new Vector2(100, 100), new Vector2(0, 0.5f));
-            Img(pause.transform.Find("Icon").gameObject, "Common/icon_pause.png");
-
-            var bar = Instance(ProgressBar, hud.transform, "SongProgress");
-            Place(bar, new Vector2(0, 0.5f), new Vector2(140, 0), new Vector2(560, 46), new Vector2(0, 0.5f));
-            Img(bar.transform.Find("FillArea/Fill").gameObject, "Common/progress_fill_yellow.png");
-            bar.GetComponent<Slider>().value = 0.72f;
-            var markers = Node("StarMarkers", bar.transform);
-            Stretch(markers);
-            foreach (var (name, x) in new[] { ("Star1", 0.33f), ("Star2", 0.66f), ("Star3", 1f) })
-            {
-                var m = Node(name, markers.transform);
-                var rt = Rt(m);
-                rt.anchorMin = rt.anchorMax = new Vector2(x, 0.5f);
-                rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.anchoredPosition = Vector2.zero;
-                rt.sizeDelta = new Vector2(62, 62);
-                Img(m, x < 0.7f ? "Common/icon_star_filled.png" : "Common/icon_star_empty.png");
-            }
-
-            var score = Node("Score", hud.transform);
-            Place(score, new Vector2(1, 0.5f), new Vector2(0, 2), new Vector2(300, 90), new Vector2(1, 0.5f));
-            Text(score, "126,500", 60, Color.white, outline: true, align: TextAlignmentOptions.Right);
-
-            // --- Judgement text ("Perfect" + combo)
-            var judge = Node("Judgement", safe);
-            Place(judge, new Vector2(0.5f, 1f), new Vector2(20, -380), new Vector2(560, 260));
-            judge.transform.localRotation = Quaternion.Euler(0, 0, 6);
-            var word = Node("Word", judge.transform);
-            Band(word, top: true, y: 0, height: 140);
-            PinkText(Text(word, "Perfect", 128, Color.white));
-            var combo = Node("Combo", judge.transform);
-            Band(combo, top: false, y: 0, height: 120);
-            PinkText(Text(combo, "x32", 112, Color.white));
-
-            AddDecor(safe, "Note_L", "Common/icon_music_pink.png", new Vector2(-412, 560), 110, -8);
-            AddDecor(safe, "Note_R", "Loading/note_float_white.png", new Vector2(430, 560), 110, 8);
-            AddDecor(safe, "Sparkle_L", "Common/sparkle.png", new Vector2(-460, -150), 56, 0);
-            AddDecor(safe, "Sparkle_R", "Common/sparkle.png", new Vector2(470, -40), 48, 0);
-
-            SavePrefab(root, ScreenGameplay);
-        }
-
-        private static void AddLane(Transform parent, string name, string lane, string target, float x)
-        {
-            var laneGo = Node(name, parent);
-            var rt = Rt(laneGo);
-            rt.anchorMin = new Vector2(0.5f, 0f);
-            rt.anchorMax = new Vector2(0.5f, 1f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(x, 250);
-            rt.sizeDelta = new Vector2(330, -250);
-            Img(laneGo, lane, preserveAspect: false);
-
-            var targetGo = Node("HitTarget", laneGo.transform);
-            var trt = Rt(targetGo);
-            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 0f);
-            trt.pivot = new Vector2(0.5f, 0.5f);
-            trt.anchoredPosition = new Vector2(0, 78);
-            trt.sizeDelta = new Vector2(420, 230);
-            Img(targetGo, target);
-        }
+        // Gameplay screen + HUD: UIBuilder.Gameplay.cs
 
         private static void AddDecorTop(Transform parent, string name, string sprite, float x, float yFromTop, float size)
         {
@@ -663,11 +569,7 @@ namespace MelodyDuo.EditorTools
             v.childForceExpandWidth = true;
             v.childForceExpandHeight = false;
             foreach (var (name, value) in new[] { ("Perfect", "320"), ("Great", "18"), ("Good", "5"), ("Miss", "0") })
-            {
-                var row = Instance(ResultRow, panel.transform, "Row_" + name);
-                SetText(row, "Name", name);
-                SetText(row, "Value", value);
-            }
+                AddResultRow(panel.transform, name, value);
 
             var buttons = Node("Buttons", safe);
             Place(buttons, new Vector2(0.5f, 0f), new Vector2(0, 200), new Vector2(940, 200), new Vector2(0.5f, 0f));
@@ -676,36 +578,24 @@ namespace MelodyDuo.EditorTools
             h.childAlignment = TextAnchor.MiddleCenter;
             h.childControlWidth = h.childControlHeight = true;
             h.childForceExpandWidth = h.childForceExpandHeight = false;
-            AddSquareButton(buttons.transform, BtnSquarePurple, "HomeButton", "Common/icon_home.png", Color.white, 260);
-            AddSquareButton(buttons.transform, BtnSquarePurple, "RetryButton", "Common/icon_retry.png", Color.white, 260);
-            AddSquareButton(buttons.transform, BtnSquareYellow, "NextButton", "Common/icon_play.png", RowText, 340);
+            AddSquareButton(buttons.transform, "Common/btn_square_purple.png", "HomeButton", "Common/icon_home.png", Color.white, 260);
+            AddSquareButton(buttons.transform, "Common/btn_square_purple.png", "RetryButton", "Common/icon_retry.png", Color.white, 260);
+            AddSquareButton(buttons.transform, "Common/btn_square_yellow.png", "NextButton", "Common/icon_play.png", RowText, 340);
 
             SavePrefab(root, ScreenResult);
         }
 
-        private static void AddSquareButton(Transform parent, string prefab, string name, string icon, Color tint, float width)
+        private static void AddSquareButton(Transform parent, string baseSprite, string name, string icon, Color tint, float width)
         {
-            var b = Instance(prefab, parent, name);
+            var b = SquareButton(parent, name, baseSprite, icon, tint);
             Fixed(b, width, 190);
-            Img(b.transform.Find("Icon").gameObject, icon, tint);
-            Place(b.transform.Find("Icon").gameObject, new Vector2(0.5f, 0.5f), new Vector2(0, 8), new Vector2(110, 110));
         }
 
         private static void BuildShopScreen()
         {
             var (root, safe) = ScreenRoot("Screen_Shop", "Common/bg_menu.png");
 
-            var top = Node("TopBar", safe);
-            Band(top, top: true, y: -24, height: 120, l: 30, r: 30);
-            var back = Instance(BtnIcon, top.transform, "BackButton");
-            Place(back, new Vector2(0, 0.5f), Vector2.zero, new Vector2(110, 110), new Vector2(0, 0.5f));
-            Img(back.transform.Find("Icon").gameObject, "Common/icon_back.png");
-            var coins = Instance(CurrencyCounter, top.transform, "CoinCounter");
-            Place(coins, new Vector2(0.5f, 0.5f), new Vector2(-165, 0), new Vector2(320, 90));
-            SetupCounter(coins, "Common/icon_coin.png", "5,000");
-            var gems = Instance(CurrencyCounter, top.transform, "GemCounter");
-            Place(gems, new Vector2(0.5f, 0.5f), new Vector2(175, 0), new Vector2(290, 90));
-            SetupCounter(gems, "Common/icon_gem.png", "320");
+            // Top bar (Shop layout) comes from UI Common (ScreenView: bar = TopBarShop).
 
             var tabs = TabBar(safe, -200, 100, 900, 8);
             AddTab(tabs.transform, "Tab_Pack", "Pack", true, 218, 100);
@@ -728,7 +618,7 @@ namespace MelodyDuo.EditorTools
         private static void BuildSettingsScreen()
         {
             var (root, safe) = ScreenRoot("Screen_Settings", "Common/bg_menu.png");
-            AddHeader(safe, "Settings");
+            // Header comes from UI Common (ScreenView: bar = Header, title = "Settings").
 
             var g1 = SettingsGroup(safe, "AudioGroup", 260, 4);
             AddSettingsRow(g1, "Row_Music", "Common/icon_music_note.png", "Music", RowKind.Toggle, on: true);
@@ -747,7 +637,7 @@ namespace MelodyDuo.EditorTools
         private static void BuildEventScreen()
         {
             var (root, safe) = ScreenRoot("Screen_Event", "Common/bg_menu.png");
-            AddHeader(safe, "Event");
+            // Header comes from UI Common (ScreenView: bar = Header, title = "Event").
 
             var list = ScrollList(safe, top: 250, bottom: 20, side: 55, spacing: 34);
             foreach (var (name, title, sub, icon) in new[]
@@ -769,7 +659,7 @@ namespace MelodyDuo.EditorTools
         private static void BuildRankScreen()
         {
             var (root, safe) = ScreenRoot("Screen_Rank", "Common/bg_menu.png");
-            AddHeader(safe, "Rank");
+            // Header comes from UI Common (ScreenView: bar = Header, title = "Rank").
 
             var tabs = TabBar(safe, -300, 100, 700, 24);
             AddTab(tabs.transform, "Tab_Global", "Global", true, 300, 100);

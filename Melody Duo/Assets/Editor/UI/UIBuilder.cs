@@ -1,5 +1,6 @@
 using MelodyDuo.UI;
 using TMPro;
+using UI.Flow;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -20,19 +21,18 @@ namespace MelodyDuo.EditorTools
         public const string CommonDir = "Assets/Prefabs/UI/Common/";
         public const string ScreenDir = "Assets/Prefabs/UI/Screens/";
         public const string MainScene = "Assets/Scenes/Main.unity";
+        public const string ScreensNode = "UI Screens";
+        public const string CommonNode = "UI Common";
         public static readonly Vector2 Reference = new Vector2(1080, 1920);
 
-        // Common prefab paths
+        // Prefab rule: only parts used on more than one screen are prefabs (Common/), plus list-item templates
+        // that code will spawn from data (ListItems/). Anything used on a single screen is built inline.
         public const string BtnPillYellow = CommonDir + "Btn_PillYellow.prefab";
-        public const string BtnPillPurple = CommonDir + "Btn_PillPurple.prefab";
-        public const string BtnPillBlue = CommonDir + "Btn_PillBlue.prefab";
-        public const string BtnSquareYellow = CommonDir + "Btn_SquareYellow.prefab";
-        public const string BtnSquarePurple = CommonDir + "Btn_SquarePurple.prefab";
         public const string BtnIcon = CommonDir + "Btn_Icon.prefab";
         public const string CurrencyCounter = CommonDir + "CurrencyCounter.prefab";
         public const string ProgressBar = CommonDir + "ProgressBar.prefab";
-        public const string TitleRibbon = CommonDir + "TitleRibbon.prefab";
-        public const string NavItem = CommonDir + "NavItem.prefab";
+        public const string TopBar = CommonDir + "TopBar.prefab";
+        public const string GameplayHud = CommonDir + "GameplayHUD.prefab";
 
         public const string ScreenLoading = ScreenDir + "Screen_Loading.prefab";
         public const string ScreenHome = ScreenDir + "Screen_Home.prefab";
@@ -44,6 +44,7 @@ namespace MelodyDuo.EditorTools
             BuildFonts();
             BuildCommon();
             BuildScreens();
+            BuildFlow();            // UIBuilder.Flow.cs
             BuildMainScene();
         }
 
@@ -104,15 +105,12 @@ namespace MelodyDuo.EditorTools
         public static void BuildCommon()
         {
             BuildPillButton(BtnPillYellow, "Common/btn_pill_yellow.png", "Common/icon_play.png", DarkText, "Play", false);
-            BuildPillButton(BtnPillPurple, "Common/btn_pill_purple.png", "Common/icon_music_note.png", Color.white, "Songs", true);
-            BuildPillButton(BtnPillBlue, "Common/btn_pill_blue.png", "Common/icon_play.png", Color.white, "Button", true);
-            BuildSquareButton(BtnSquareYellow, "Common/btn_square_yellow.png", "Common/icon_play.png", DarkText);
-            BuildSquareButton(BtnSquarePurple, "Common/btn_square_purple.png", "Common/icon_home.png", Color.white);
             BuildIconButton();
             BuildCurrencyCounter();
             BuildProgressBar();
-            BuildTitleRibbon();
-            BuildNavItem();
+            BuildMenuParts(); // ScreenHeader, TabButton + list-item templates (UIBuilder.Screens.cs)
+            BuildTopBar();
+            BuildGameplayHud(); // UIBuilder.Screens.cs
             AssetDatabase.SaveAssets();
             Debug.Log("[UIBuilder] Common prefabs built.");
         }
@@ -153,13 +151,15 @@ namespace MelodyDuo.EditorTools
             SavePrefab(root, path);
         }
 
-        private static void BuildSquareButton(string path, string baseSprite, string icon, Color fg)
+        /// <summary>Square button (base + icon), built inline. Only the Result screen uses it.</summary>
+        private static GameObject SquareButton(Transform parent, string name, string baseSprite, string icon, Color fg)
         {
-            var root = ButtonRoot(System.IO.Path.GetFileNameWithoutExtension(path), baseSprite, new Vector2(190, 190));
+            var root = ButtonRoot(name, baseSprite, new Vector2(190, 190));
+            root.transform.SetParent(parent, false);
             var iconGo = Node("Icon", root.transform);
-            Place(iconGo, new Vector2(0.5f, 0.5f), new Vector2(0, 6), new Vector2(104, 104));
+            Place(iconGo, new Vector2(0.5f, 0.5f), new Vector2(0, 8), new Vector2(110, 110));
             Img(iconGo, icon, fg);
-            SavePrefab(root, path);
+            return root;
         }
 
         private static void BuildIconButton()
@@ -236,37 +236,16 @@ namespace MelodyDuo.EditorTools
             SavePrefab(root, ProgressBar);
         }
 
-        private static void BuildTitleRibbon()
+        /// <summary>Title ribbon (art + label), built inline inside the ScreenHeader prefab.</summary>
+        private static GameObject TitleRibbonNode(Transform parent, string name)
         {
-            var root = Node("TitleRibbon", null);
+            var root = Node(name, parent);
             Place(root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(640, 150));
             Img(root, "Common/title_ribbon.png");
             var label = Node("Label", root.transform);
             Stretch(label, 90, 90, 10, 28);
             Text(label, "Title", 72, Color.white, outline: true);
-            SavePrefab(root, TitleRibbon);
-        }
-
-        private static void BuildNavItem()
-        {
-            var root = Node("NavItem", null);
-            Place(root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(200, 220));
-
-            var slot = Node("Slot", root.transform);
-            Stretch(slot);
-            var slotImg = Img(slot, "Home/bottom_nav_bg.png", raycast: true);
-
-            var icon = Node("Icon", root.transform);
-            Place(icon, new Vector2(0.5f, 1f), new Vector2(0, -16), new Vector2(140, 140));
-            Img(icon, "Common/icon_shop.png");
-
-            var label = Node("Label", root.transform);
-            Band(label, top: false, y: 12, height: 52);
-            Text(label, "Shop", 38, Color.white, outline: true);
-
-            var btn = root.AddComponent<Button>();
-            btn.targetGraphic = slotImg;
-            SavePrefab(root, NavItem);
+            return root;
         }
 
         // ---------------------------------------------------------------- Screens
@@ -275,7 +254,6 @@ namespace MelodyDuo.EditorTools
         {
             BuildLoadingScreen();
             BuildHomeScreen();
-            BuildMenuParts();       // UIBuilder.Screens.cs
             BuildSongsScreen();
             BuildGameplayScreen();
             BuildResultScreen();
@@ -283,6 +261,7 @@ namespace MelodyDuo.EditorTools
             BuildSettingsScreen();
             BuildEventScreen();
             BuildRankScreen();
+            BuildActionPhaseScreen(); // UIBuilder.ActionPhase.cs
             AssetDatabase.SaveAssets();
             Debug.Log("[UIBuilder] Screens built.");
         }
@@ -346,20 +325,9 @@ namespace MelodyDuo.EditorTools
         // Home v2 layout, measured from ArtSource/UI/_Design/home_v2.png (941x1672 -> 1080x1920, x1.148).
         private static void BuildHomeScreen()
         {
-            BuildSongListPanel();
             var (root, safe) = ScreenRoot("Screen_Home", "Home/bg_home.png");
 
-            // --- Top bar: currencies + settings
-            var top = Node("TopBar", safe);
-            Band(top, top: true, y: -24, height: 120, l: 56, r: 40);
-            var coins = Instance(CurrencyCounter, top.transform, "CoinCounter");
-            Place(coins, new Vector2(0, 0.5f), Vector2.zero, new Vector2(350, 90), new Vector2(0, 0.5f));
-            SetupCounter(coins, "Common/icon_coin.png", "5,000");
-            var gems = Instance(CurrencyCounter, top.transform, "GemCounter");
-            Place(gems, new Vector2(0, 0.5f), new Vector2(408, 0), new Vector2(310, 90), new Vector2(0, 0.5f));
-            SetupCounter(gems, "Common/icon_gem.png", "320");
-            var settings = Instance(BtnIcon, top.transform, "SettingsButton");
-            Place(settings, new Vector2(1, 0.5f), Vector2.zero, new Vector2(130, 130), new Vector2(1, 0.5f));
+            // --- Top bar comes from UI Common (ScreenView: bar = TopBarHome).
 
             // --- Hero: fills the space between the top bar and the song list; stage stays centred in it.
             var hero = Node("Hero", safe);
@@ -384,8 +352,8 @@ namespace MelodyDuo.EditorTools
             AddDecor(stage.transform, "Sparkle_6", "Common/sparkle.png", new Vector2(380, -40), 40, 0);
             AddDecor(stage.transform, "Sparkle_7", "Common/sparkle.png", new Vector2(355, -120), 40, 0);
 
-            // --- Song list panel (nested prefab)
-            var songList = Instance(SongListPanel, safe, "SongListPanel");
+            // --- Song list panel (built inline: Home only)
+            var songList = BuildSongListPanel(safe);
             Place(songList, new Vector2(0.5f, 0f), new Vector2(0, 697), new Vector2(980, 420), new Vector2(0.5f, 0f));
 
             // --- Play button
@@ -413,6 +381,33 @@ namespace MelodyDuo.EditorTools
             SavePrefab(root, ScreenHome);
         }
 
+        /// <summary>
+        /// Top bar shared by Home and Shop: BackButton (hidden by default), coin + gem counters, SettingsButton.
+        /// Default layout is Home's (counters from the left, settings on the right); Shop shows Back and centres the counters.
+        /// </summary>
+        private static void BuildTopBar()
+        {
+            var root = Node("TopBar", null);
+            Place(root, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(984, 120));
+
+            var back = Instance(BtnIcon, root.transform, "BackButton");
+            Place(back, new Vector2(0, 0.5f), Vector2.zero, new Vector2(110, 110), new Vector2(0, 0.5f));
+            Img(back.transform.Find("Icon").gameObject, "Common/icon_back.png");
+            back.SetActive(false);
+
+            var coins = Instance(CurrencyCounter, root.transform, "CoinCounter");
+            Place(coins, new Vector2(0, 0.5f), Vector2.zero, new Vector2(350, 90), new Vector2(0, 0.5f));
+            SetupCounter(coins, "Common/icon_coin.png", "5,000");
+            var gems = Instance(CurrencyCounter, root.transform, "GemCounter");
+            Place(gems, new Vector2(0, 0.5f), new Vector2(408, 0), new Vector2(310, 90), new Vector2(0, 0.5f));
+            SetupCounter(gems, "Common/icon_gem.png", "320");
+
+            var settings = Instance(BtnIcon, root.transform, "SettingsButton");
+            Place(settings, new Vector2(1, 0.5f), Vector2.zero, new Vector2(130, 130), new Vector2(1, 0.5f));
+
+            SavePrefab(root, TopBar);
+        }
+
         private static void SetupCounter(GameObject counter, string icon, string amount)
         {
             Img(counter.transform.Find("Icon").gameObject, icon);
@@ -425,26 +420,33 @@ namespace MelodyDuo.EditorTools
 
         private static void AddNav(Transform parent, string name, string label, string icon)
         {
-            var item = Instance(NavItem, parent, name);
+            // Nav item (slot + icon + label), built inline: only Home has a bottom nav.
+            var item = Node(name, parent);
             Fixed(item, 229, 252); // 4 x 229 + 3 x 22 spacing = 982 = band width
-            Place(item.transform.Find("Icon").gameObject, new Vector2(0.5f, 1f), new Vector2(0, -14), new Vector2(150, 150));
-            Img(item.transform.Find("Icon").gameObject, icon);
-            var labelGo = item.transform.Find("Label").gameObject;
+
+            var slot = Node("Slot", item.transform);
+            Stretch(slot);
+            var slotImg = Img(slot, "Home/bottom_nav_bg.png", raycast: true);
+
+            var iconGo = Node("Icon", item.transform);
+            Place(iconGo, new Vector2(0.5f, 1f), new Vector2(0, -14), new Vector2(150, 150));
+            Img(iconGo, icon);
+
+            var labelGo = Node("Label", item.transform);
             Band(labelGo, top: false, y: 16, height: 64);
-            var text = labelGo.GetComponent<TextMeshProUGUI>();
-            text.text = label;
-            text.fontSize = 48;
+            Text(labelGo, label, 48, Color.white, outline: true);
+
+            item.AddComponent<Button>().targetGraphic = slotImg;
         }
 
         // ---------------------------------------------------------------- Home parts
-        public const string SongListPanel = "Assets/Prefabs/UI/Home/SongListPanel.prefab";
         private static readonly Color MutedLilac = Hex("#B9A3F0");
 
         /// <summary>"Song List" card: frame, tab label, cover + play overlay, title, artist, difficulty chip, best score.
         /// Positions are measured from the frame's top-left corner (980x420).</summary>
-        private static void BuildSongListPanel()
+        private static GameObject BuildSongListPanel(Transform parent)
         {
-            var root = Node("SongListPanel", null);
+            var root = Node("SongListPanel", parent);
             Place(root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980, 420));
 
             var frame = Node("Frame", root.transform);
@@ -521,7 +523,7 @@ namespace MelodyDuo.EditorTools
                 Fixed(s, 52, 52);
             }
 
-            SavePrefab(root, SongListPanel);
+            return root;
         }
 
         /// <summary>Place a child by its centre (or chosen pivot) measured from the parent's top-left corner.</summary>
@@ -566,6 +568,13 @@ namespace MelodyDuo.EditorTools
                 Debug.LogError($"[UIBuilder] Active scene '{active.path}' has unsaved changes. Save it first.");
                 return;
             }
+            if (active.isDirty && active.path == MainScene)
+            {
+                // The rebuild replaces the scene: keep a copy of unsaved hand edits so they can be recovered.
+                string backup = $"Temp/MainBeforeBuild_{System.DateTime.Now:yyyyMMdd_HHmmss}.unity";
+                EditorSceneManager.SaveScene(active, backup, saveAsCopy: true);
+                Debug.LogWarning($"[UIBuilder] Main had unsaved changes; copy saved to {backup} before rebuilding.");
+            }
 
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -590,8 +599,10 @@ namespace MelodyDuo.EditorTools
             scaler.referencePixelsPerUnit = 100;
             canvasGo.AddComponent<CanvasAspectMatcher>();
 
-            var screens = Node("Screens", canvasGo.transform);
+            // "UI Screens" (one screen at a time) and "UI Common" (shared bars drawn on top) — names set by hand in the editor.
+            var screens = Node(ScreensNode, canvasGo.transform);
             Stretch(screens);
+            screens.AddComponent<ScreenManager>(); // starts on Loading at runtime; Home is shown in the editor
             var loading = Instance(ScreenLoading, screens.transform, "Screen_Loading");
             var home = Instance(ScreenHome, screens.transform, "Screen_Home");
             loading.SetActive(false);
@@ -601,6 +612,8 @@ namespace MelodyDuo.EditorTools
                 var s = Instance(path, screens.transform, System.IO.Path.GetFileNameWithoutExtension(path));
                 s.SetActive(false);
             }
+
+            BuildCommonLayer(canvasGo.transform); // UIBuilder.Flow.cs
 
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 

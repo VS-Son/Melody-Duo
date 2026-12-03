@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace MelodyDuo.EditorTools
 {
     /// <summary>
-    /// Renders every screen under Canvas/Screens at several phone/tablet resolutions with simulated safe areas,
+    /// Renders every screen under Canvas/UI Screens (with its UI Common bar) at several phone/tablet resolutions with simulated safe areas,
     /// writing PNGs to Temp/UIPreview/ (project folder). Used to check scaling and notch handling.
     /// </summary>
     public static class UIDevicePreview
@@ -39,8 +39,9 @@ namespace MelodyDuo.EditorTools
         {
             var canvas = Object.FindObjectOfType<Canvas>();
             if (canvas == null) { Debug.LogError("[UIPreview] No Canvas in scene."); return; }
-            var screens = canvas.transform.Find("Screens");
-            if (screens == null) { Debug.LogError("[UIPreview] Canvas/Screens not found."); return; }
+            var screens = canvas.transform.Find(UIBuilder.ScreensNode);
+            if (screens == null) { Debug.LogError($"[UIPreview] Canvas/{UIBuilder.ScreensNode} not found."); return; }
+            var common = canvas.GetComponentInChildren<CommonUI>(true);
 
             Directory.CreateDirectory(OutDir);
             var oldMode = canvas.renderMode;
@@ -69,6 +70,7 @@ namespace MelodyDuo.EditorTools
                 {
                     for (int i = 0; i < screens.childCount; i++) screens.GetChild(i).gameObject.SetActive(i == s);
                     var screen = screens.GetChild(s);
+                    if (common != null) common.Apply(screen.GetComponent<ScreenView>());
 
                     foreach (var d in Devices)
                     {
@@ -80,9 +82,10 @@ namespace MelodyDuo.EditorTools
                         Canvas.ForceUpdateCanvases();
                         if (matcher != null) matcher.Apply();
                         HandleMethod?.Invoke(scaler, null);
-                        foreach (var f in screen.GetComponentsInChildren<SafeAreaFitter>(true)) f.Refresh();
+                        foreach (var f in canvas.GetComponentsInChildren<SafeAreaFitter>(true)) f.Refresh();
                         foreach (var f in screen.GetComponentsInChildren<AspectRatioFitter>(true)) f.SendMessage("UpdateRect", SendMessageOptions.DontRequireReceiver);
                         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)screen);
+                        if (common != null) LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)common.transform);
                         Canvas.ForceUpdateCanvases();
 
                         cam.Render();
@@ -108,7 +111,11 @@ namespace MelodyDuo.EditorTools
                 SafeAreaFitter.SimulatedNormalized = null;
                 canvas.renderMode = oldMode;
                 canvas.worldCamera = oldCam;
-                for (int i = 0; i < screens.childCount; i++) screens.GetChild(i).gameObject.SetActive(activeStates[i]);
+                for (int i = 0; i < screens.childCount; i++)
+                {
+                    screens.GetChild(i).gameObject.SetActive(activeStates[i]);
+                    if (activeStates[i] && common != null) common.Apply(screens.GetChild(i).GetComponent<ScreenView>());
+                }
                 Object.DestroyImmediate(camGo);
                 Canvas.ForceUpdateCanvases();
                 foreach (var f in Object.FindObjectsOfType<SafeAreaFitter>(true)) f.Refresh();

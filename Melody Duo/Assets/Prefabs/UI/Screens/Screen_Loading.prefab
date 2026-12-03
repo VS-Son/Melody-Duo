@@ -443,6 +443,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2592537458541442324}
   - component: {fileID: 5552631488374825525}
+  - component: {fileID: 2809383002504755426}
+  - component: {fileID: 4812241594689651285}
   m_Layer: 5
   m_Name: Screen_Loading
   m_TagString: Untagged
@@ -483,6 +485,35 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &2809383002504755426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8116262126056596476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d22d502bb14d444cb41b37660a6b80d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  id: 0
+  bar: 0
+  title: 
+--- !u!114 &4812241594689651285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8116262126056596476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8424eaf8f36db04faf4b72cb7987c8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  progress: {fileID: 2780407840055799345}
+  duration: 1.5
 --- !u!1 &8675359637041739518
 GameObject:
   m_ObjectHideFlags: 0
@@ -882,6 +913,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8806456889116707733}
   m_SourcePrefab: {fileID: 100100000, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+--- !u!114 &2780407840055799345 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7367892122166977066, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+  m_PrefabInstance: {fileID: 4671918271091821595}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6427155040410282606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4665704219239884383 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
