@@ -320,5 +320,82 @@
     "height": 64,
     "has_alpha": true,
     "notes": "Single four-point white lilac sparkle star with subtle lilac glow"
+  },
+  {
+    "file": "bg_menu.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Portrait 9:16 edge-to-edge opaque plain menu wallpaper: smooth violet-to-indigo vertical gradient, extremely subtle soft vignette and a few faint tiny sparkles. No objects, clouds, city or UI. Opaque RGBA."
+  },
+  {
+    "file": "btn_circle_yellow.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Perfectly round front-facing glossy golden-yellow blank button base, bright top edge and darker orange lower rim. Blank uninterrupted face. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_support.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Flat solid pure white (#FFFFFF) glyph of a rounded headset with boom microphone, with transparent negative spaces. No shading, outline or shadow. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_privacy.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Flat pure white (#FFFFFF) rounded shield glyph with an unmistakable transparent checkmark cutout. No shading, extraneous outline or shadow. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_restore.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "Flat pure white (#FFFFFF) rounded shopping bag glyph with handle and a circular restore arrow cut out in transparent negative space. No shading or shadow. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_coins_stack.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "One tiny cohesive pile of exactly three glossy gold coins with bright yellow highlights and warm orange rims. Keep the coins touching in one cluster. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_vinyl.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Single front-facing circular purple vinyl record with fine concentric grooves, glossy highlight, pink center label and small spindle hole. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "rank_crown_gold.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "One front-facing gold ranking badge: compact rounded three-point crown silhouette, tall middle peak, thick shiny rim, large centered round blank inset medallion for overlaying a number. Golden yellow enamel and orange rim. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "rank_crown_silver.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "One front-facing silver lilac ranking badge: compact rounded three-point crown silhouette, tall middle peak, thick shiny rim, large centered round blank inset medallion for overlaying a number. Icy silver lavender enamel and lilac rim. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "rank_crown_bronze.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "One front-facing bronze orange ranking badge: compact rounded three-point crown silhouette, tall middle peak, thick shiny rim, large centered round blank inset medallion for overlaying a number. Copper orange enamel and darker bronze rim. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "rank_circle_blue.png",
+    "width": 112,
+    "height": 112,
+    "has_alpha": true,
+    "notes": "One front-facing circular light-blue ranking badge with a darker blue outer ring and empty light-blue center for overlaying a number. Catchlight on upper left, subtle gloss. Centered with a minimum of 6 px transparent padding."
   }
 ]

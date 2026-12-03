@@ -3,6 +3,8 @@
 Usage:
   python -P scripts/ui_art_check.py ArtSource/UI/_Specs/batch01_common.md          # report only
   python -P scripts/ui_art_check.py ArtSource/UI/_Specs/batch01_common.md --fix    # also clean split errors
+  python -P scripts/ui_art_check.py <spec> --fix --only=a.png,b.png                 # limit to some files
+  (glow art - lanes, targets, light rays - is meant to have faint alpha: do not --fix it blindly)
 
 Classification:
   REGEN  -> wrong size / missing / fake (checkerboard) background: ask Codex to regenerate.
@@ -126,7 +128,10 @@ def main():
     if not spec_path.is_absolute():
         spec_path = REPO / spec_path
     fix = "--fix" in sys.argv
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
     folders, rows = parse_spec(spec_path)
+    if only:
+        rows = [r for r in rows if r["file"] in only]
 
     report, regen = [], []
     for row in rows:

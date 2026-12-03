@@ -1,0 +1,30 @@
+[
+  {
+    "file": "stars_burst.png",
+    "width": 900,
+    "height": 560,
+    "has_alpha": true,
+    "notes": "Single result-header emblem: exactly three shiny beveled five-point cartoon gold stars forming a shallow upward arc, middle star larger and higher, soft golden light rays fanning upward behind them, a few tiny colored music notes and diamond sparkles close around. No banner or ribbon. Wide composition 1.6:1. Transparent padding (L,T,R,B): 56,6,57,6 px."
+  },
+  {
+    "file": "ribbon_wide.png",
+    "width": 1000,
+    "height": 240,
+    "has_alpha": true,
+    "notes": "One empty glossy violet-purple horizontal ribbon banner, slightly arched upwards, central broad clean purple face with gentle bevel and darker folded forked ends behind it on both sides. Entire isolated silhouette approximately 4.3:1; generous internal blank face. Transparent padding (L,T,R,B): 74,6,75,6 px."
+  },
+  {
+    "file": "badge_record.png",
+    "width": 500,
+    "height": 120,
+    "has_alpha": true,
+    "notes": "One empty shiny golden yellow wide ribbon badge, centered smooth glossy golden face, thin highlights and small darker orange folded ends on both sides, minimal upward arch. Entire isolated silhouette approximately 4.3:1. Transparent padding (L,T,R,B): 58,6,58,6 px."
+  },
+  {
+    "file": "star_empty_big.png",
+    "width": 220,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "One five-point round-tipped cartoon star, glossy lilac gray empty-star state, beveled lavender edge with white-lilac shine, shaded soft purple lower face, symmetrical front-facing upright. Filled with muted lilac rather than gold. Transparent padding (L,T,R,B): 6,9,6,9 px."
+  }
+]
