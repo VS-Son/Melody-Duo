@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 407f8fa4ff9738e45a8146eba78ef83e, type: 3}
+  m_Name: ScreenUIConfig
+  m_EditorClassIdentifier: Assembly-CSharp:UI.Core:UIListScreenConfig
+  screenUIConfigs:
+  - screenUIType: 0
+    path: Home_Screen
+  - screenUIType: 1
+    path: ActionPhase_Screen
+  - screenUIType: 2
+    path: Gameplay_Screen
+  - screenUIType: 3
+    path: Loading_Screen
+  - screenUIType: 4
+    path: Songs_Screen
+  - screenUIType: 5
+    path: Result_Screen
+  - screenUIType: 6
+    path: Shop_Screen
+  - screenUIType: 7
+    path: Settings_Screen
+  - screenUIType: 8
+    path: Event_Screen
+  - screenUIType: 9
+    path: Rank_Screen
