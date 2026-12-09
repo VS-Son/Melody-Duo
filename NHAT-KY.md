@@ -1,5 +1,81 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-09 — Điền ScreenUIConfig, tách class config ra file riêng
+**Yêu cầu:** điền nốt `Assets/Config/ScreenUIConfig.asset`.
+
+**Đã làm:**
+- Phát hiện config cứ bị rỗng lại (lần điền trước cũng mất): 3 class ScriptableObject nằm chung `UIManager.cs` nên Unity không có MonoScript, asset lưu với `m_Script: {fileID: 0}`.
+- Tách ra `UIListScreenConfig.cs`, `ListUIPopupConfig.cs`, `ListUICommonConfig.cs`, sau đó chuyển vào thư mục mới `Scripts/UI/Config/` theo yêu cầu (giữ GUID) (giữ tên class, namespace `UI.Core`, nội dung y nguyên). Sửa dòng `m_Script` trong 3 asset trỏ vào script mới (bản sao lưu cũ ở scratchpad).
+- Điền 10 màn vào `ScreenUIConfig` (`HomeScreen` → `Home_Screen`, ..., bỏ `None`). Đã kiểm tra file trên đĩa có đủ 10 dòng.
+- Người dùng đã đổi namespace `UI.Manager` → `UI.Core`, thư mục prefab → `Resources/UI/Screen_Root/`, `UIManager` kế thừa `Singleton<UIManager>`.
+- Play mode: mở lần lượt 9 màn (trừ Loading vì tự chuyển) đều đúng, console sạch.
+
+**Còn dở:**
+- `ListUIPopupConfig`/`ListUICommonConfig` vẫn dùng `List<UIScreenConfig>` thay vì `PopupUIConfig`/`UICommonConfig`.
+- Đã commit và push toàn bộ thay đổi từ 03/12 đến nay (bỏ UIBuilder, đổi tên prefab, khung UI của người dùng, script màn hình, config) lên `feature/ui-home`.
+
+## 2026-12-09 — Sửa NullReferenceException trong UIManager
+**Yêu cầu:** check lỗi `NullReferenceException` ở `UIManager.get_UIScreenRoot` khi bấm nút chuyển màn.
+
+**Đã làm:**
+- Nguyên nhân: `UIManager.Awake()` không gán `_instance = this`, nên mọi thuộc tính tĩnh `_instance.xxx` đều null. Đã thêm gán `_instance` và báo lỗi nếu có 2 UIManager.
+- `ScreenUIConfig` chỉ có `HomeScreen` → thêm 9 màn còn lại (path `Xxx_Screen`, đều nạp được từ `Resources/UI/Screens/`).
+- (Người dùng đã tự chuyển prefab sang `Assets/Resources/UI/`, dựng `Canvas_UI` + `UI_SCREEN_ROOT` trong scene Main; config đã nạp đúng kiểu.)
+- Chạy thử Play mode: Home → Shop → Back → Home → Play → ActionPhase → Tune → Settings → Result → Home đều đúng, chỉ màn hiện tại bật. Console sạch.
+
+**Còn dở:**
+- Các lỗi nhỏ còn lại trong `UIManager` (xem mục trước): key cache popup/common, `Destroy(ui)`, `SortLoadUIConfig`, Back chỉ nhớ 1 màn.
+
+## 2026-12-09 — Script cho các màn hình
+**Yêu cầu:** người dùng đã viết xong khung quản lý UI (`UIBase`, `UIManager`, `UIStateMachine`), giờ viết tiếp script cho các màn.
+
+**Đã làm:**
+- Thêm 7 giá trị vào cuối `UIScreenType`: `LoadingScreen`, `SongsScreen`, `ResultScreen`, `ShopScreen`, `SettingsScreen`, `EventScreen`, `RankScreen`. Thêm ở cuối để không đổi số của 3 giá trị cũ.
+- `Scripts/UI/Screen Root/` (namespace `UI.Screen_Root`), mỗi màn một class kế thừa `UIScreen`:
+  - `LoadingScreen`: chạy thanh tiến độ 1.5 s rồi sang Home.
+  - `HomeScreen`: Play và nút play trên bìa → ActionPhase; bảng Song List → Songs; Shop, Event, Rank. Nút Reward chưa có màn.
+  - `SongsScreen`: 5 nút play → ActionPhase; tab chưa lọc.
+  - `ActionPhaseScreen`: giữ cả 2 nút chạm 0.3 s (chuột: 1 nút) → Gameplay (lấy từ `HoldToStart` cũ). Nút play trên bìa → Gameplay, Tune → Settings.
+  - `GameplayScreen`: tạm tự sang Result sau 6 s (`autoFinishAfter`, đặt 0 để tắt); `Finish()` để gameplay thật gọi.
+  - `ResultScreen`: Home / Retry → Gameplay / Next → ActionPhase; `SetResult(score, perfect, great, good, miss, isNewRecord)`.
+  - `SettingsScreen`: Support/Privacy mở URL nếu có. Toggle tự lưu qua `PrefToggle`.
+  - `ShopScreen`, `RankScreen`: nghe `TabGroup`, chưa có nội dung. `EventScreen`: trống.
+  - `ScreenButton.Bind`: helper nối Button với `UIStateMachine.ChangeState`.
+- Gắn script vào gốc 10 prefab `*_Screen` và nối tham chiếu (26 trường). Biên dịch sạch.
+
+**Còn dở (chưa chạy thử được vì khung UIManager chưa chạy):**
+- 3 config trong `Assets/Config/` bị mất script (`m_Script: {fileID: 0}`) do các class ScriptableObject nằm chung file `UIManager.cs`. Unity cần mỗi class nằm ở file trùng tên.
+- `UIManager` nạp từ `Resources/UI/Screen/`, nhưng prefab đang ở `Prefabs/UI/Screens/` và project chưa có thư mục Resources.
+- Scene `Main` chưa có `UIManager`/Canvas; config `screenUIConfigs` đang rỗng.
+- Lỗi nhỏ trong `UIManager`: `PopupCache`/`CommonCache` bị đảo kiểu key; list popup/common dùng `UIScreenConfig`; `LoadUI` gọi `Destroy(ui)` (null) thay vì `Destroy(instance)`; `SortLoadUIConfig` sắp xếp nhưng không áp dụng; `BackState` chỉ nhớ 1 màn nên bấm Back 2 lần sẽ qua lại giữa 2 màn.
+- Booster, Theme, Reward, Language, Restore, Shop IAP, sự kiện chưa có logic. Chưa commit.
+
+## 2026-12-04 — Đổi tên prefab màn hình thành `*_Screen`
+**Yêu cầu:** sau khi người dùng đổi `Screen_X` thành `X`, thêm lại "Screen" vào sau tên prefab, ngăn cách bằng dấu gạch dưới.
+
+**Đã làm:**
+- Đổi tên 10 prefab trong `Prefabs/UI/Screens` bằng `AssetDatabase.RenameAsset` (giữ GUID): `Home_Screen`, `Loading_Screen`, `Songs_Screen`, `ActionPhase_Screen`, `Gameplay_Screen`, `Result_Screen`, `Shop_Screen`, `Settings_Screen`, `Event_Screen`, `Rank_Screen`. Tên GameObject gốc tự đổi theo.
+- Cập nhật đường dẫn trong `README.md`.
+- Ghi nhận thay đổi của người dùng: `SampleScene` → `Loading.unity` (đã có trong Build Settings), stub `Scripts/UI/Manager/UIManager.cs`.
+
+**Còn dở:**
+- Người dùng đang tự code `UIManager`.
+- Chưa commit.
+
+## 2026-12-03 — Bỏ UIBuilder, xoá UI trong scene Main
+**Yêu cầu:** xoá hết UI trong scene Main và bỏ UIBuilder; người dùng tự code hệ thống quản lý UI mới.
+
+**Đã làm:**
+- Scene `Main` đang có thay đổi chưa lưu (Canvas đã đổi tên thành "Canvas UI"), nên lưu bản sao `Temp/MainBeforeUIRemoval_20261203_234316.unity` trước. Sau đó xoá `Canvas UI` (UI Screens + UI Common) và lưu scene. Còn lại `Main Camera`, `EventSystem`.
+- Xoá `Editor/UI/UIBuilder*.cs`, `UIBuilderKit.cs`, `UIDevicePreview.cs` (menu Build All và Capture Device Previews không còn). Giữ `UISpriteImporter`.
+- Xoá code chuyển màn: `ScreenManager`, `ScreenView`, `CommonUI`, `NavButton`, `LoadingScreen`, `GameplayDemo`, `HoldToStart`. Chuyển `TabGroup`, `PrefToggle`, `GameSettings`, `HoldPad` sang `Scripts/UI/Widgets/` (giữ GUID nên prefab vẫn trỏ đúng).
+- Gỡ 29 component bị mất script khỏi 10 prefab màn hình. Biên dịch sạch.
+- Giữ nguyên prefab Common, ListItems, Screens và toàn bộ ảnh.
+
+**Còn dở:**
+- Người dùng tự code hệ thống quản lý UI mới.
+- `scripts/ui_preview_sheet.py` không còn nguồn ảnh (do bỏ Capture Device Previews).
+
 ## 2026-12-03 — Màn Gameplay v2
 **Yêu cầu:** sửa lại màn gameplay theo design `Neon Dusk Rhythm Pads.png`.
 
@@ -11,7 +87,7 @@
 - Đã kiểm tra:
   - Chụp 5 máy: bố cục khớp design.
   - Play mode: Action Phase → Gameplay, HUD hiện, điểm và tiến độ chạy, sau 6 s sang Result; pause quay về màn trước. Console sạch.
-- **Sự cố:** một lần chạy Build All khi scene `Main` đang có thay đổi chưa lưu, chưa dò chỉnh tay trước. Nếu có chỉnh tay trong scene sau khoảng 22:54 thì đã bị ghi đè; bản sao lưu duy nhất là `Temp/__Backupscenes/0.backup` (22:53). Đã thêm chốt chặn: `BuildMainScene` tự lưu bản sao `Temp/MainBeforeBuild_*.unity` khi scene đang dirty.
+- **Sự cố:** một lần chạy Build All khi scene `Main` đang có thay đổi chưa lưu, chưa dò chỉnh tay trước. Nếu có chỉnh tay trong scene sau khoảng 22:54 thì đã bị ghi đè; bản sao lưu duy nhất là `Temp/__Backupscenes/0.backup` (22:53). Người dùng xác nhận không có chỉnh tay, nên không mất gì. Đã thêm chốt chặn: `BuildMainScene` tự lưu bản sao `Temp/MainBeforeBuild_*.unity` khi scene đang dirty.
 
 **Còn dở:**
 - Chưa có gameplay thật (sinh nốt, chấm điểm) và menu pause.
