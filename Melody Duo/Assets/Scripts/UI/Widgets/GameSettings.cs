@@ -1,8 +1,7 @@
 using UnityEngine;
 
-namespace MelodyDuo
+namespace UI.Widgets
 {
-    /// <summary>Player options stored in PlayerPrefs.</summary>
     public static class GameSettings
     {
         public const string MusicKey = "settings.music";

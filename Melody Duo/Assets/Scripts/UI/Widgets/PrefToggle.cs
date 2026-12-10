@@ -1,9 +1,10 @@
+using MelodyDuo.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MelodyDuo.UI
+namespace UI.Widgets
 {
-    /// <summary>Loads a Toggle's state from <see cref="GameSettings"/> and saves it on change.</summary>
+
     [RequireComponent(typeof(Toggle))]
     public sealed class PrefToggle : MonoBehaviour
     {
@@ -16,7 +17,8 @@ namespace MelodyDuo.UI
             toggle.SetIsOnWithoutNotify(GameSettings.Get(key, defaultValue));
             var sw = GetComponent<ToggleSwitch>();
             if (sw != null) sw.Apply(toggle.isOn);
-            toggle.onValueChanged.AddListener(on => GameSettings.Set(key, on));
         }
+
+        public void Save(bool on) => GameSettings.Set(key, on);
     }
 }

@@ -179,7 +179,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2821643391037469037}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1666995786400838233}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ResultScreen, Assembly-CSharp
+        m_MethodName: OnClickNext
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1008792581838211061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,7 +676,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1958566605075809580}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1666995786400838233}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ResultScreen, Assembly-CSharp
+        m_MethodName: OnClickHome
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &5375466582409600109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -806,15 +830,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2517aa9120089694b92e464d614c29b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  commons: 
   scoreText: {fileID: 6840220988320354638}
   newRecord: {fileID: 7748172907959702544}
   perfectText: {fileID: 1554006056622688328}
   greatText: {fileID: 5392284478081676616}
   goodText: {fileID: 7871706819271784861}
   missText: {fileID: 3832162693260072663}
-  homeButton: {fileID: 1202179137744346345}
-  retryButton: {fileID: 4041666842072918329}
-  nextButton: {fileID: 887078750608270892}
 --- !u!1 &1886347248601787740
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,7 +1435,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3717199127329943804}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1666995786400838233}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ResultScreen, Assembly-CSharp
+        m_MethodName: OnClickRetry
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &9204057600324506673
 MonoBehaviour:
   m_ObjectHideFlags: 0

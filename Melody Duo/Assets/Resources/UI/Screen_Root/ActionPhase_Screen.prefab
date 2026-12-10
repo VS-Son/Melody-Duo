@@ -235,11 +235,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5a96501dafc65449da78b9cb68e104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  commons: 
   leftPad: {fileID: 5441264655236181810}
   rightPad: {fileID: 6262222794448582881}
   holdTime: 0.3
-  coverPlayButton: {fileID: 6915213385134202971}
-  tuneButton: {fileID: 5663230304709084988}
 --- !u!1 &741107200717325215
 GameObject:
   m_ObjectHideFlags: 0
@@ -1778,7 +1777,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1982412891594765214}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7553091216127866959}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ActionPhaseScreen, Assembly-CSharp
+        m_MethodName: OnClickBoosterHeart
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3645890414131559264
 GameObject:
   m_ObjectHideFlags: 0
@@ -2498,7 +2509,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4613351197026713385}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7553091216127866959}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ActionPhaseScreen, Assembly-CSharp
+        m_MethodName: OnClickTune
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5776161511146637771
 GameObject:
   m_ObjectHideFlags: 0
@@ -2828,7 +2851,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 9091947215143884635}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7553091216127866959}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ActionPhaseScreen, Assembly-CSharp
+        m_MethodName: OnClickTheme
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6354640822250778056
 GameObject:
   m_ObjectHideFlags: 0
@@ -3893,7 +3928,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2016361663357029368}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7553091216127866959}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ActionPhaseScreen, Assembly-CSharp
+        m_MethodName: OnClickBoosterMagnet
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8707065860612559184
 GameObject:
   m_ObjectHideFlags: 0
@@ -4088,7 +4135,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5624240981296398984}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7553091216127866959}
+        m_TargetAssemblyTypeName: UI.Screen_Root.ActionPhaseScreen, Assembly-CSharp
+        m_MethodName: OnClickPlay
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8738580076235839459
 GameObject:
   m_ObjectHideFlags: 0

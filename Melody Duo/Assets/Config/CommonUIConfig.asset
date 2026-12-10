@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25fdffb635572ff4faedd36e0ca990fe, type: 3}
   m_Name: CommonUIConfig
   m_EditorClassIdentifier: Assembly-CSharp:UI.Core:ListUICommonConfig
-  commonUIConfigs: []
+  commonUIConfigs:
+  - commonUIType: 1
+    path: NavBar_Common

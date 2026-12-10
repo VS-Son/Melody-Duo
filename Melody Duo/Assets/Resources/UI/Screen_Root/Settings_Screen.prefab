@@ -469,8 +469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2090dc39c8b805848b5ea8f28edcd005, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  supportButton: {fileID: 55089454064271450}
-  privacyButton: {fileID: 1236232849169150562}
+  commons: 
   supportUrl: 
   privacyUrl: 
 --- !u!1001 &805523135089535256
@@ -665,7 +664,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1276930858656525346}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5210343930001198585}
+        m_TargetAssemblyTypeName: UI.Screen_Root.SettingsScreen, Assembly-CSharp
+        m_MethodName: OnClickRestore
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &3861119007858045509
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -762,6 +773,38 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 5673510239854708174}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 7465690593272660225}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Save
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Apply
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.PrefToggle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.ToggleSwitch, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5579354008831048312, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -814,6 +857,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1122828514327012560, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
   m_PrefabInstance: {fileID: 3861119007858045509}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7465690593272660225 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5912669193150214980, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+  m_PrefabInstance: {fileID: 3861119007858045509}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3050865525774611977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375b0841a4e55874986bd4dbdd8a9877, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4294088947411447515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1002,7 +1056,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2378729610151586785}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5210343930001198585}
+        m_TargetAssemblyTypeName: UI.Screen_Root.SettingsScreen, Assembly-CSharp
+        m_MethodName: OnClickPrivacy
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &5477287423762628909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1107,6 +1173,38 @@ PrefabInstance:
       propertyPath: m_IsOn
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3585059382533860399}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2165455894325441129}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Save
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Apply
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.PrefToggle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.ToggleSwitch, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5579354008831048312, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1139,6 +1237,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 3585059382533860399}
   m_SourcePrefab: {fileID: 100100000, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+--- !u!114 &2165455894325441129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5912669193150214980, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+  m_PrefabInstance: {fileID: 5477287423762628909}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6034984766392157537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375b0841a4e55874986bd4dbdd8a9877, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4870130014398588413 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1122828514327012560, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
@@ -1259,6 +1368,38 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6413285498823933409}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 633161682599074626}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Save
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Apply
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.PrefToggle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4213378514771101567, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.ToggleSwitch, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6160682231723966488, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
       propertyPath: m_Name
       value: Row_Music
@@ -1283,6 +1424,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6413285498823933409}
   m_SourcePrefab: {fileID: 100100000, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+--- !u!114 &633161682599074626 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5912669193150214980, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
+  m_PrefabInstance: {fileID: 6541325076559161350}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4973343087541431370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375b0841a4e55874986bd4dbdd8a9877, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4973343087541431370 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2288859195684209740, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
@@ -1479,7 +1631,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8535309099603517888}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5210343930001198585}
+        m_TargetAssemblyTypeName: UI.Screen_Root.SettingsScreen, Assembly-CSharp
+        m_MethodName: OnClickSupport
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!224 &7166298126818000938 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1122828514327012560, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
@@ -1676,7 +1840,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7754626610844568499}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5210343930001198585}
+        m_TargetAssemblyTypeName: UI.Screen_Root.SettingsScreen, Assembly-CSharp
+        m_MethodName: OnClickLanguage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &7754626610844568499 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1915537133522257210, guid: a977303dbd7cc4f4d944d0f605e444e4, type: 3}
