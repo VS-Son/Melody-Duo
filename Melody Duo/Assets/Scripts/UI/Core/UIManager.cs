@@ -10,7 +10,8 @@ namespace UI.Core
 
     public enum UIPopupType {}
 
-    public enum UICommonType {StatusBar}
+    // Append new values at the end: configs and screens store the enum as an int.
+    public enum UICommonType {StatusBar, NavBar}
 
     [Serializable]
     public class UIScreenConfig
@@ -30,8 +31,6 @@ namespace UI.Core
         public UICommonType commonUIType;
         public string path;
     }
-    // ScriptableObject configs live in their own files (UIListScreenConfig.cs, ...):
-    // Unity needs the file name to match the class name to save the asset.
     public class UIManager : Singleton<UIManager>
     {
         [SerializeField] private Transform uiScreenRoot;
@@ -48,16 +47,16 @@ namespace UI.Core
         private static Transform UICommonRoot => Instance.uiCommonRoot;
 
         private const string FolderScreen = "UI/Screen_Root/";
-        private const string FolderPopup = "UI/Popup/";
-        private const string FolderCommon = "UI/Common/";
+        private const string FolderPopup = "UI/Popup_Root/";
+        private const string FolderCommon = "UI/Common_Root/";
 
-        private static readonly Dictionary<UIScreenType, string> ScreenPath = new();
-        private static readonly Dictionary<UIPopupType, string> PopupPath = new();
-        private static readonly Dictionary<UICommonType, string> CommonUIPath = new();
+        private static readonly Dictionary<UIScreenType, string> ScreenPaths = new();
+        private static readonly Dictionary<UIPopupType, string> PopupPaths = new();
+        private static readonly Dictionary<UICommonType, string> CommonUIPaths = new();
 
         private static readonly Dictionary<UIScreenType, UIScreen> ScreenCache = new();
-        private static readonly Dictionary<UICommonType, UIPopup> PopupCache = new();
-        private static readonly Dictionary<UIPopupType, UICommon> CommonCache = new();
+        private static readonly Dictionary<UIPopupType, UIPopup> PopupCache = new();
+        private static readonly Dictionary<UICommonType, UICommon> CommonCache = new();
 
         private static readonly Dictionary<UIScreenType, int> OrderScreen = new();
         private List<UIPopup> _popupStack = new();
@@ -73,14 +72,19 @@ namespace UI.Core
 
         private void InitConfig()
         {
-            ScreenPath.Clear();
-            PopupPath.Clear();
-            CommonUIPath.Clear();
+            ScreenPaths.Clear();
+            PopupPaths.Clear();
+            CommonUIPaths.Clear();
             for (var i = 0; i <ListScreenConfig.Count; i++)
             {
-                ScreenPath[ListScreenConfig[i].screenUIType] = ListScreenConfig[i].path;
+                ScreenPaths[ListScreenConfig[i].screenUIType] = ListScreenConfig[i].path;
                 OrderScreen[ListScreenConfig[i].screenUIType] = i;
 
+            }
+            if (commonUIConfig != null)
+            {
+                foreach (var c in commonUIConfig.commonUIConfigs)
+                    CommonUIPaths[c.commonUIType] = c.path;
             }
         }
 
@@ -109,12 +113,12 @@ namespace UI.Core
             return ui;
         }
 
-        private static bool IsOpenedUI<TKey, TUI>(TKey type, Dictionary<TKey, TUI> caches) where TUI :  UIBase
+        private static bool IsOpenedUI<TKey, TValue>(TKey type, Dictionary<TKey, TValue> caches) where TValue :  UIBase
         {
             return IsLoadedUI(type, caches) && caches[type].gameObject.activeInHierarchy;;
         }
 
-        private static bool IsLoadedUI<TKey, TUI>(TKey type, Dictionary<TKey, TUI> caches) where TUI :  UIBase
+        private static bool IsLoadedUI<TKey, TValue>(TKey type, Dictionary<TKey, TValue> caches) where TValue :  UIBase
         {
             return caches.ContainsKey(type) && caches[type] != null;
         }
@@ -124,7 +128,7 @@ namespace UI.Core
         public static UIScreen GetScreen(UIScreenType screenType)
         {
             if (ScreenCache.TryGetValue(screenType, out var cache)) return cache;
-            var screen = LoadUI<UIScreen, UIScreenType>(screenType, ScreenPath, FolderScreen, UIScreenRoot );
+            var screen = LoadUI<UIScreen, UIScreenType>(screenType, ScreenPaths, FolderScreen, UIScreenRoot );
             if (screen == null) return null;
             ScreenCache[screenType] = screen;
             SortLoadUIConfig();
@@ -140,6 +144,7 @@ namespace UI.Core
             var screen = GetScreen(screenType);
             if (screen == null) return null;
             screen.Open();
+            ApplyCommons(screen);
             PreviousScreen   = CurrentScreen;
             CurrentScreen = screenType;
             return screen;
@@ -152,6 +157,36 @@ namespace UI.Core
                 screen.Close();
             }
         }
+        // Common
+
+        public static UICommon GetCommon(UICommonType commonType)
+        {
+            return GetOrLoadUI(commonType, CommonCache, CommonUIPaths, FolderCommon, UICommonRoot);
+        }
+
+        public static UICommon OpenCommon(UICommonType commonType)
+        {
+            var common = GetCommon(commonType);
+            if (common == null) return null;
+            if (!common.gameObject.activeSelf) common.Open();
+            return common;
+        }
+
+        public static void CloseCommon(UICommonType commonType)
+        {
+            if (IsOpenedUI(commonType, CommonCache)) CommonCache[commonType].Close();
+        }
+
+        private static void ApplyCommons(UIScreen screen)
+        {
+            var wanted = screen.Commons;
+            foreach (var type in new List<UICommonType>(CommonCache.Keys))
+            {
+                if (Array.IndexOf(wanted, type) < 0) CloseCommon(type);
+            }
+            foreach (var type in wanted) OpenCommon(type);
+        }
+
         private static TUI GetOrLoadUI<TUI, TKey>(TKey type, Dictionary<TKey, TUI> cache, Dictionary<TKey, string> paths, string folder, Transform root) where TUI : UIBase
         {
             if (cache.TryGetValue(type, out var ui) && ui != null)

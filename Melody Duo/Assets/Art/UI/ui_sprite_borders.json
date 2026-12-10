@@ -125,6 +125,27 @@
             "r": 55,
             "t": 55,
             "b": 55
+        },
+        {
+            "path": "Home/nav_bar_bg.png",
+            "l": 24,
+            "r": 24,
+            "t": 24,
+            "b": 24
+        },
+        {
+            "path": "Home/nav_tab_selected.png",
+            "l": 36,
+            "r": 36,
+            "t": 44,
+            "b": 40
+        },
+        {
+            "path": "Home/nav_divider.png",
+            "l": 2,
+            "r": 2,
+            "t": 16,
+            "b": 16
         }
     ]
 }

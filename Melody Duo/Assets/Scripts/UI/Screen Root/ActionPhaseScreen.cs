@@ -3,29 +3,31 @@ using UI.Base;
 using UI.Core;
 using UI.State;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI.Screen_Root
 {
-    /// <summary>
-    /// Pre-game screen. The player holds both pads (use both thumbs) to start;
-    /// with a mouse (editor/PC) one pad is enough.
-    /// </summary>
     public class ActionPhaseScreen : UIScreen
     {
         [SerializeField] private HoldPad leftPad;
         [SerializeField] private HoldPad rightPad;
         [SerializeField] private float holdTime = 0.3f;
-        [SerializeField] private Button coverPlayButton;
-        [SerializeField] private Button tuneButton;
-        // Booster and Theme buttons have no logic yet.
 
         private float _held;
 
-        private void Awake()
+        public void OnClickPlay() => UIStateMachine.ChangeState(UIScreenType.GameplayScreen);
+
+        public void OnClickTune() => UIStateMachine.ChangeState(UIScreenType.SettingsScreen);
+
+        public void OnClickBoosterMagnet()
         {
-            ScreenButton.Bind(coverPlayButton, UIScreenType.GameplayScreen);
-            ScreenButton.Bind(tuneButton, UIScreenType.SettingsScreen);
+        }
+
+        public void OnClickBoosterHeart()
+        {
+        }
+
+        public void OnClickTheme()
+        {
         }
 
         public override void Open()

@@ -1,9 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace MelodyDuo.UI
+namespace UI.Widgets
 {
-    /// <summary>Visual for an on/off switch: swaps the track sprite and slides the knob when the Toggle changes.</summary>
     [ExecuteAlways]
     [RequireComponent(typeof(Toggle))]
     public sealed class ToggleSwitch : MonoBehaviour
@@ -20,13 +19,7 @@ namespace MelodyDuo.UI
         private void OnEnable()
         {
             _toggle = GetComponent<Toggle>();
-            _toggle.onValueChanged.AddListener(Apply);
             Apply(_toggle.isOn);
-        }
-
-        private void OnDisable()
-        {
-            if (_toggle != null) _toggle.onValueChanged.RemoveListener(Apply);
         }
 
         public void Apply(bool on)

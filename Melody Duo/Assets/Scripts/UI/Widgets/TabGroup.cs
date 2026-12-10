@@ -3,12 +3,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-namespace MelodyDuo.UI
+namespace UI.Widgets
 {
-    /// <summary>
-    /// Radio-style tabs: every child Button is a tab. The selected tab gets the "on" sprite and text colour.
-    /// Listen to <see cref="onSelected"/> to filter content.
-    /// </summary>
+
     public sealed class TabGroup : MonoBehaviour
     {
         [SerializeField] private Sprite onSprite;
@@ -26,16 +23,12 @@ namespace MelodyDuo.UI
         private void Awake()
         {
             _tabs = GetComponentsInChildren<Button>(true);
-            for (int i = 0; i < _tabs.Length; i++)
-            {
-                int index = i;
-                _tabs[i].onClick.AddListener(() => Select(index));
-            }
             Refresh();
         }
 
         public void Select(int index)
         {
+            if (_tabs == null) _tabs = GetComponentsInChildren<Button>(true);
             if (index < 0 || index >= _tabs.Length || index == selected) return;
             selected = index;
             Refresh();

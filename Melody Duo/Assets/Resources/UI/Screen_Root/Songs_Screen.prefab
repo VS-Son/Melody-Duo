@@ -431,13 +431,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 891e2b8e1db1ef34bb9131667c360409, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tabs: {fileID: 8604931539163019671}
-  playButtons:
-  - {fileID: 2562301301211003762}
-  - {fileID: 4670875912269074206}
-  - {fileID: 137364354937979575}
-  - {fileID: 3575397227267568855}
-  - {fileID: 7670917576305176453}
+  commons: 
 --- !u!1 &7678565065900121263
 GameObject:
   m_ObjectHideFlags: 0
@@ -591,7 +585,19 @@ MonoBehaviour:
   selected: 0
   onSelected:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4973220602566791447}
+        m_TargetAssemblyTypeName: UI.Screen_Root.SongsScreen, Assembly-CSharp
+        m_MethodName: OnTabSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1413700300601000188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -623,6 +629,30 @@ PrefabInstance:
     - target: {fileID: 725033454692425161, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8604931539163019671}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Select
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.TabGroup, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5355262965109052093, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_Sprite
@@ -886,6 +916,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickFavorite
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4484070029696953155, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -981,6 +1039,26 @@ PrefabInstance:
     - target: {fileID: 6909674425860414492, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickPlaySong
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 9211352138544449124, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_Sprite
@@ -996,17 +1074,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 813640147990580595, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
   m_PrefabInstance: {fileID: 2068608721591947568}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7670917576305176453 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
-  m_PrefabInstance: {fileID: 2068608721591947568}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &3896729328674746795
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1143,6 +1210,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickFavorite
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4484070029696953155, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1243,6 +1338,26 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickPlaySong
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 9211352138544449124, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1257,17 +1372,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 813640147990580595, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
   m_PrefabInstance: {fileID: 3896729328674746795}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4670875912269074206 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
-  m_PrefabInstance: {fileID: 3896729328674746795}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &5143078463804541538
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1404,6 +1508,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickFavorite
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4484070029696953155, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1504,6 +1636,26 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickPlaySong
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 9211352138544449124, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1513,17 +1665,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
---- !u!114 &3575397227267568855 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
-  m_PrefabInstance: {fileID: 5143078463804541538}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &5482362863705229073 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 813640147990580595, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
@@ -1540,6 +1681,34 @@ PrefabInstance:
     - target: {fileID: 725033454692425161, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_text
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8604931539163019671}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Select
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.TabGroup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2902527985753892921, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_IsActive
@@ -1811,6 +1980,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickFavorite
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 4484070029696953155, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1911,22 +2104,31 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickPlaySong
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
---- !u!114 &2562301301211003762 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
-  m_PrefabInstance: {fileID: 6147027827373426119}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &6774540129256163508 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 813640147990580595, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
@@ -1947,6 +2149,34 @@ PrefabInstance:
     - target: {fileID: 725033454692425161, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8604931539163019671}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Select
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.TabGroup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7679318971317181664, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_Pivot.x
@@ -2085,6 +2315,34 @@ PrefabInstance:
     - target: {fileID: 725033454692425161, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8604931539163019671}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Select
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MelodyDuo.UI.TabGroup, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2392591834048563263, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7679318971317181664, guid: d8b86ae9082bd704aa4a945031ddacf6, type: 3}
       propertyPath: m_Pivot.x
@@ -2344,6 +2602,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickFavorite
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4031686661298783332, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4484070029696953155, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2444,6 +2730,26 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4973220602566791447}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickPlaySong
+      objectReference: {fileID: 0}
+    - target: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UI.Screen_Root.SongsScreen, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 9211352138544449124, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2453,17 +2759,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
---- !u!114 &137364354937979575 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8557329986266807989, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}
-  m_PrefabInstance: {fileID: 8586599152708369410}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!224 &8963037408297988465 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 813640147990580595, guid: 48cad4f083a6a834280da105c16d6eae, type: 3}

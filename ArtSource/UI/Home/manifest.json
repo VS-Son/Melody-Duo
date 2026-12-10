@@ -110,5 +110,54 @@
     "height": 76,
     "has_alpha": true,
     "notes": "Sky-blue pill; Unity 9-slice border: left/right 38 px, top/bottom 30 px."
+  },
+  {
+    "file": "nav_bar_bg.png",
+    "width": 200,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "Sharp-corner translucent indigo bar with flush 5 px pink-lilac rim and 6 px inner glow. Unity 9-slice border: 24 px on each side."
+  },
+  {
+    "file": "nav_tab_selected.png",
+    "width": 250,
+    "height": 214,
+    "has_alpha": true,
+    "notes": "Glossy violet-magenta selected-tab highlight with white-pink bottom glow. Unity 9-slice border (left, bottom, right, top): 36, 40, 36, 24 px."
+  },
+  {
+    "file": "nav_divider.png",
+    "width": 8,
+    "height": 180,
+    "has_alpha": true,
+    "notes": "3 px lilac divider with 15 px end fades. Unity 9-slice border (left, bottom, right, top): 2, 16, 2, 16 px."
+  },
+  {
+    "file": "nav_icon_shop.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy white storefront with a pink-and-white awning and pink arched door."
+  },
+  {
+    "file": "nav_icon_event.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy purple-and-white calendar with two blue binders and one yellow star."
+  },
+  {
+    "file": "nav_icon_reward.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy pink gift with a gold bow and ribbon and a thick white outline."
+  },
+  {
+    "file": "nav_icon_rank.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy gold trophy with two handles and an embossed yellow star."
   }
 ]

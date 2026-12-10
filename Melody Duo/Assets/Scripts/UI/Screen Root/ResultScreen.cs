@@ -2,8 +2,8 @@ using System.Globalization;
 using TMPro;
 using UI.Base;
 using UI.Core;
+using UI.State;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI.Screen_Root
 {
@@ -15,18 +15,13 @@ namespace UI.Screen_Root
         [SerializeField] private TMP_Text greatText;
         [SerializeField] private TMP_Text goodText;
         [SerializeField] private TMP_Text missText;
-        [SerializeField] private Button homeButton;
-        [SerializeField] private Button retryButton;
-        [SerializeField] private Button nextButton;
 
-        private void Awake()
-        {
-            ScreenButton.Bind(homeButton, UIScreenType.HomeScreen);
-            ScreenButton.Bind(retryButton, UIScreenType.GameplayScreen);
-            ScreenButton.Bind(nextButton, UIScreenType.ActionPhaseScreen);
-        }
+        public void OnClickHome() => UIStateMachine.ChangeState(UIScreenType.HomeScreen);
 
-        /// <summary>Fill the screen with the result of the song just played.</summary>
+        public void OnClickRetry() => UIStateMachine.ChangeState(UIScreenType.GameplayScreen);
+
+        public void OnClickNext() => UIStateMachine.ChangeState(UIScreenType.ActionPhaseScreen);
+
         public void SetResult(int score, int perfect, int great, int good, int miss, bool isNewRecord)
         {
             SetNumber(scoreText, score);

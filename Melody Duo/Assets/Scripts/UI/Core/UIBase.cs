@@ -1,3 +1,5 @@
+using System;
+using UI.Core;
 using UnityEngine;
 
 namespace UI.Base
@@ -21,7 +23,13 @@ namespace UI.Base
             gameObject.SetActive(false);
         }
     }
-    public abstract class UIScreen: UIBase{};
+    public abstract class UIScreen : UIBase
+    {
+        [Tooltip("Commons (UI_COMMON_ROOT) shown while this screen is open; every other common is hidden.")]
+        [SerializeField] private UICommonType[] commons = Array.Empty<UICommonType>();
+
+        public UICommonType[] Commons => commons ?? Array.Empty<UICommonType>();
+    }
     public abstract class UIPopup: UIBase {}
     public abstract class UICommon: UIBase {}
 

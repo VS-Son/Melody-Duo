@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 namespace UI.Screen_Root
 {
-    /// <summary>Fills the progress bar, then opens Home. Replace the timer with real loading work later.</summary>
     public class LoadingScreen : UIScreen
     {
         [SerializeField] private Slider progress;

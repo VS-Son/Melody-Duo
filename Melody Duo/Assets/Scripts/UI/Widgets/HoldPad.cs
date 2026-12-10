@@ -3,7 +3,6 @@ using UnityEngine.EventSystems;
 
 namespace MelodyDuo.UI
 {
-    /// <summary>Pressable pad: tracks whether a pointer is holding it and gives a small press feedback.</summary>
     public sealed class HoldPad : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     {
         [SerializeField] private float pressedScale = 0.92f;

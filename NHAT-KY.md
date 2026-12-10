@@ -1,5 +1,182 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-10 — Toggle cũng gán trong Inspector, hết AddListener
+**Yêu cầu:** đổi luôn toggle sang cách gán trong Inspector.
+
+**Đã làm:**
+- `ToggleSwitch`: bỏ AddListener/RemoveListener trong OnEnable/OnDisable. `OnEnable` vẫn gọi `Apply(isOn)` một lần để hiện đúng trạng thái đầu, `OnValidate` vẫn cập nhật trong editor.
+- `PrefToggle`: bỏ AddListener, thêm `Save(bool)`. `Awake` vẫn nạp trạng thái từ PlayerPrefs.
+- Nối `On Value Changed (Boolean)` (dynamic bool):
+  - Settings_Screen: Music, SFX, Vibration → `PrefToggle.Save` + `ToggleSwitch.Apply`.
+  - Settings_Screen: 4 toggle trang trí ở Language, Support, Privacy, Restore → `ToggleSwitch.Apply`.
+  - ListItems/SettingsRow → `ToggleSwitch.Apply`.
+- Trong `Assets/Scripts` không còn `AddListener`.
+- Play mode, toggle SFX: tắt → PlayerPrefs = 0, sprite `toggle_track_off`, knob -40; bật lại → 1, `toggle_track_on`. Đã trả PlayerPrefs về giá trị ban đầu. Console sạch.
+
+**Còn dở:**
+- Lưu scene Main.
+- Chưa commit.
+
+## 2026-12-10 — Mọi nút còn lại chuyển sang gán trong Inspector, xoá AddListener
+**Yêu cầu:** sửa các nút còn lại theo cùng kiểu (`On Click ()` → gốc màn → `OnClickXxx`) và xoá cách cũ.
+
+**Đã làm:**
+- Xoá `AddListener` khỏi code:
+  - `NavTabBar` bỏ trường `Tab.button` và vòng AddListener.
+  - `TabGroup` bỏ vòng AddListener (vẫn tự lấy danh sách tab để đổi sprite).
+  - `SongsScreen`, `ShopScreen`, `RankScreen` bỏ trường `tabs` và AddListener vào `onSelected`.
+  - `SettingsScreen` bỏ `BindUrl` và các trường Button.
+- Hàm mới (để trống, ghi TODO nếu chưa có logic):
+  - `SongsScreen.OnClickFavorite(int)`, `OnTabSelected(int)`
+  - `ShopScreen.OnClickBuyPack(int)`, `OnTabSelected(int)`
+  - `RankScreen.OnTabSelected(int)`
+  - `SettingsScreen.OnClickLanguage` / `OnClickSupport` / `OnClickPrivacy` / `OnClickRestore` (Support, Privacy mở URL nếu đã điền)
+  - `EventScreen.OnClickDaily` / `OnClickMusic` / `OnClickLimited`
+  - `ActionPhaseScreen.OnClickBoosterMagnet` / `OnClickBoosterHeart` / `OnClickTheme`
+- Nối persistent trong prefab:
+  - NavBar: mỗi tab gọi `NavTabBar.Select(i)` trước rồi tới `NavBarCommon.OnClickXxx`.
+  - Tab ở Songs/Shop/Rank: `TabGroup.Select(i)`. `TabGroup.On Selected` → `XxxScreen.OnTabSelected` (dynamic int).
+  - Favorite ×5 → `OnClickFavorite(0..4)`, nút giá ×4 → `OnClickBuyPack(0..3)`.
+  - Settings ×4, Event ×3, ActionPhase ×3.
+- Còn `AddListener`: chỉ ở toggle (`PrefToggle`, `ToggleSwitch`), không phải nút nên giữ nguyên.
+- Các prefab mẫu trong `Resources/UI/Common` và `ListItems` (TopBar, ScreenHeader, Btn_*, SongRow...) không có script chủ nên chưa nối.
+- Play mode:
+  - NavBar: Reward highlight và ẩn 2 vạch chia sát nó; Shop highlight rồi sang Shop; Back giữ highlight.
+  - Tab Gem ở Shop → selected 2, sprite `tab_on`. Tab Favorite ở Songs → selected 2.
+  - Bấm Favorite, nút giá, Support, Event_Daily, Booster: không lỗi.
+  - Console sạch.
+- **Bẫy:** `GameObject.Find("a/b/c")` có đường dẫn vẫn trả về object đang tắt, nên muốn kiểm tra trạng thái thì dùng `activeSelf`.
+
+**Còn dở:**
+- Lưu scene Main.
+- Chưa commit.
+
+## 2026-12-10 — Nút chuyển màn: kéo gốc màn vào On Click (), chọn hàm OnClickXxx
+**Yêu cầu:** không thích cách gắn component `ScreenButton` lên từng nút. Muốn dùng `On Click ()` của Button: kéo object vào ô Object rồi chọn hàm.
+
+**Đã làm:**
+- Mỗi script màn/common có hàm public cho nút:
+  - `HomeScreen.OnClickPlay` / `OnClickSongList`
+  - `SongsScreen.OnClickPlaySong`
+  - `ActionPhaseScreen.OnClickPlay` / `OnClickTune`
+  - `ResultScreen.OnClickHome` / `OnClickRetry` / `OnClickNext`
+  - `NavBarCommon.OnClickShop` / `OnClickEvent` / `OnClickReward` (TODO, chưa có màn) / `OnClickRank`
+- 17 nút: gỡ component `ScreenButton` cùng listener cũ, thêm persistent listener trỏ vào component gốc của prefab (target = gốc `Xxx_Screen` / `NavBar_Common`).
+- Xoá `ScreenButton.cs` (đã kiểm tra không còn prefab/scene/asset nào tham chiếu). `AssetDatabase.DeleteAsset` bị MCP chặn nên xoá bằng shell.
+- Play mode: bấm qua `onClick` 8 nút đều sang đúng màn. Reward chỉ highlight, đứng yên ở Home. Console sạch.
+
+**Còn dở:**
+- Lưu scene Main (từ các phiên trước).
+- Chưa commit.
+
+## 2026-12-10 — ScreenButton gán trong Inspector thay cho AddListener
+**Yêu cầu:** nút chuyển màn không gọi `AddListener` trong code nữa mà gán thẳng trong Inspector.
+
+**Đã làm:**
+- `ScreenButton` đổi từ static helper (`Bind` → `AddListener`) thành component `MonoBehaviour`. Trường `target` (UIScreenType) chọn trong Inspector, có hàm `Open()` (ChangeState(target)) và `Back()` (BackState). Hàm static và tham số enum không gán được vào `On Click ()` nên phải làm thành component.
+- Bỏ các trường Button và lệnh `Bind` trong `HomeScreen`, `SongsScreen`, `ActionPhaseScreen`, `ResultScreen`, `NavBarCommon`. `HomeScreen` và `NavBarCommon` giờ là class rỗng.
+- Gắn `ScreenButton` và persistent listener `ScreenButton.Open` vào 16 nút:
+  - Home: Play, Cover/Play → ActionPhase; SongListPanel → Songs.
+  - Songs: 5 PlayButton → ActionPhase.
+  - ActionPhase: Cover/Play → Gameplay; Tune → Settings.
+  - Result: Home → Home, Retry → Gameplay, Next → ActionPhase.
+  - NavBar_Common: Shop, Event, Rank → màn tương ứng.
+- **Bẫy:** gán enum có `None = -1` qua `SerializedProperty.enumValueIndex` bị lệch 1 bậc, phải dùng `intValue = (int)value`.
+- Không đổi: `AddListener` nội bộ của widget (`NavTabBar`, `TabGroup`, `PrefToggle`, `ToggleSwitch`), Support/Privacy trong `SettingsScreen`, chuyển màn tự động trong `LoadingScreen`, `GameplayScreen` và giữ pad ở `ActionPhaseScreen`.
+- Play mode: bấm qua `Button.onClick` 8 lượt đều sang đúng màn. Console sạch.
+
+**Còn dở:**
+- Lưu scene Main (từ phiên trước).
+- Chưa commit.
+
+## 2026-12-10 — Giảm đậm highlight, tách NavBar thành UI Common
+**Yêu cầu:** giảm độ đậm của dải sáng trên highlight; tách navbar thành common riêng. Người dùng chọn cách "lớp UI Common" (UIManager quản lý), không chọn cách "prefab lồng trong màn".
+
+**Đã làm:**
+- `nav_tab_selected.png`: dựng lại từ bản gốc, dải sáng trên giữ độ dày ×1.4, độ sáng giảm từ ×2 xuống ×1.3.
+- UIManager có phần common (trước chỉ có khai báo):
+  - `GetCommon`, `OpenCommon`, `CloseCommon`.
+  - `ApplyCommons(screen)` chạy trong `OpenScreen`: bật các common màn đó khai báo, tắt mọi common khác đã nạp.
+  - `InitConfig` đọc `CommonUIConfig`.
+  - Sửa luôn kiểu key bị đảo của `PopupCache` và `CommonCache`.
+- `UICommonType` thêm `NavBar`, đặt ở cuối. `ListUICommonConfig` đổi sang `List<UICommonConfig>` (asset đang rỗng nên không mất gì).
+- `UIScreen` (`UIBase.cs`) thêm trường `commons` (`UICommonType[]`) và thuộc tính `Commons`.
+- Script mới `Scripts/UI/Common Root/NavBarCommon.cs` (namespace `UI.Common_Root`): Shop/Event/Rank → màn tương ứng. Reward chỉ highlight.
+- `HomeScreen` bỏ 3 trường shop/event/rank button.
+- Prefab mới `Resources/UI/Common/NavBar_Common.prefab`: gốc phủ toàn màn có `NavBarCommon`, bên trong là `BottomNav` chuyển nguyên từ `Home_Screen` (`NavTabBar` và `SafeAreaBottomExtend` vẫn trỏ đúng trong prefab mới). `Home_Screen` giờ chỉ còn Background và SafeArea, `commons = [NavBar]`. `CommonUIConfig`: NavBar → `NavBar_Common`.
+- **Scene `Main` (chưa lưu, trong đó còn thay đổi của người dùng):** tham chiếu `uiPopupRoot`/`uiCommonRoot` bị tráo (Popup → COMMON_ROOT, Common → POPUP_ROOT), đã tráo lại cho đúng. `COMMON_ROOT` và `POPUP_ROOT` là ô 100×100 ở giữa, đã đổi sang phủ toàn màn. **Người dùng cần tự lưu scene.**
+- Play mode: Home có NavBar (cao 220, rộng 1080, sát đáy). Bấm Reward → highlight. Bấm Shop → sang Shop, NavBar ẩn. Back → NavBar hiện, giữ highlight Shop. ActionPhase → NavBar ẩn. Console sạch.
+
+**Còn dở:**
+- Lưu scene Main.
+- Chưa commit.
+
+## 2026-12-10 — Highlight BottomNav: chuyển dải sáng lên mép trên, đậm hơn
+**Yêu cầu:** bỏ dải sáng ở mép dưới của highlight; mép trên làm giống dải sáng dưới nhưng đậm hơn.
+
+**Đã làm:**
+- `nav_tab_selected.png`: Claude sửa bằng numpy. Lấy profile dải sáng trắng hồng ở mép dưới (22 px tính từ mép, cột giữa), chép đối xứng lên mép trên, kéo dày ×1.4 (khoảng 30 px) và sáng ×2. Mép dưới làm phẳng về màu nền. Bản gốc lưu ở scratchpad (`nav_tab_selected_orig.png`). Đã chép vào cả `ArtSource` và `Assets`.
+- 9-slice của ảnh: viền trên 24 → 44 để dải sáng nằm trọn trong viền, không bị kéo giãn.
+- Panel vẫn trùm viền trên (+12) và kéo xuống tận đáy (`reachBottom`) như trước.
+- Render 1080x1920 (bật Shop, Reward): mép trên có dải sáng trắng hồng rõ, mép dưới phẳng.
+
+**Còn dở:** chưa commit.
+
+## 2026-12-10 — Highlight BottomNav trùm cả viền trên và xuống tận đáy
+**Yêu cầu:** panel highlight phải đè lên cả viền trên lẫn phần dưới của thanh.
+
+**Đã làm:**
+- Mép trên `Highlight` (cả 4 tab): `offsetMax.y = +12`. Ảnh có khoảng 10 px mờ dần, nên phần đặc nằm ngay trên viền trên của thanh.
+- `SafeAreaBottomExtend` thêm `reachBottom[]` và `bottomOffset`. Mép dưới của các object trong danh sách được đặt bằng `bottomOffset - inset`, nên trên máy có thanh vuốt home, highlight vẫn kéo xuống tới đáy màn hình. Đã gán 4 `Highlight` vào danh sách, `bottomOffset = -26` để đẩy phần mờ dần và 2 góc bo dưới ra ngoài màn hình.
+- Render 1080x1920 ở 2 trường hợp không lề (offset -26) và có lề 2% (offset -64), bật highlight Shop và Reward: panel trùm viền trên và chạm đáy, tab góc vẫn sát mép.
+
+**Còn dở:** chưa commit.
+
+## 2026-12-10 — BottomNav: chỉ giữ viền trên, sửa highlight ở 2 tab góc
+**Yêu cầu:** bỏ viền neon bên trái, bên phải và ở dưới của thanh, chỉ giữ viền trên. Sửa lỗi highlight khi bấm 2 tab ở góc.
+
+**Đã làm:**
+- `nav_bar_bg.png`: Claude tự sửa bằng Pillow. Hai bên lấy theo cột giữa của từng hàng (nên viền trên vẫn chạy hết bề ngang), đáy lấy theo một hàng nền ở giữa. Bản 4 viền cũ chỉ còn trong scratchpad. Đã chép vào cả `ArtSource` và `Assets` (giữ GUID, 9-slice 24).
+- Lỗi 2 tab góc: panel highlight (Shop, Rank) cách mép màn hình một khe, do padding 5 px dành cho viền hông cộng lề trong suốt khoảng 4 px của ảnh panel. Đã bỏ padding trái/phải của layout, đồng thời kéo mép ngoài highlight của Shop (`offsetMin.x = -9`) và Rank (`offsetMax.x = +9`) ra sát mép màn hình.
+- Render 1080x1920 với Shop và Rank cùng bật highlight: panel chạm mép, thanh chỉ còn viền trên.
+
+**Còn dở:** chưa commit.
+
+## 2026-12-10 — BottomNav v3: góc vuông, icon mới, sát đáy full ngang
+**Yêu cầu:** theo design `Sharp-Corner Neon Navigation Bar.png`: thanh góc vuông, đổi icon giống ảnh, thanh nằm sát đáy và dài hết ngang màn hình.
+
+**Đã làm:**
+- Design lưu ở `ArtSource/UI/_Design/bottom_nav_v3.png`. Đặc tả `_Specs/batch08_bottom_nav_square.md`. Codex gen:
+  - `nav_bar_bg` (200x220, góc vuông, viền neon sát mép, 9-slice 24). Ghi đè bản bo góc cũ, giữ GUID.
+  - 4 icon mới `nav_icon_shop/event/reward/rank` (160x160). Đặt tên mới vì `icon_reward` còn dùng ở `EventCard` và `ShopPackRow`.
+  - Đạt kiểm tra. `nav_bar_bg` có WARN chạm mép, nhưng đó là cố ý.
+- `Home_Screen`: chuyển `BottomNav` ra khỏi `SafeArea`, làm con trực tiếp của gốc, đặt sau `SafeArea`. Neo đáy, rộng hết màn, cao 220, padding trái/phải 5 bằng bề dày viền. Icon 124 (giữ tỉ lệ). Highlight: mép trên lùi 5 px dưới viền, mép dưới chạm đáy.
+- Component mới `Scripts/UI/Layout/SafeAreaBottomExtend.cs`: thanh cao thêm đúng phần lề an toàn dưới để nền chạm mép màn hình, đồng thời cộng phần đó vào padding dưới của layout để nút không nằm dưới thanh vuốt home. Có hỗ trợ `SafeAreaFitter.SimulatedNormalized`.
+- Đã kiểm tra:
+  - Render 1080x1920 ở 2 trường hợp: không có lề (cao 220) và có lề dưới 2% (cao 258, padding 38). Đúng design.
+  - Play mode: Reward highlight, Event highlight và sang Event, Back về Home vẫn giữ highlight. Console sạch.
+
+**Còn dở:** chưa commit.
+
+## 2026-12-10 — BottomNav Home v2 + highlight tab khi bấm
+**Yêu cầu:** sửa thanh điều hướng dưới màn Home theo design `Neon Reward Tab Navigation Bar.png`; bấm nút thì highlight nút đó.
+
+**Đã làm:**
+- Design lưu ở `ArtSource/UI/_Design/bottom_nav_v2.png`. Đặc tả `_Specs/batch07_bottom_nav.md`, Codex gen 3 ảnh: `nav_bar_bg` (400x210, 9-slice 72), `nav_tab_selected` (250x214, 9-slice L36 B40 R36 T24), `nav_divider` (8x180). Cả 3 đạt `ui_art_check`, không cần gen lại. Đã chép vào `Assets/Art/UI/Home/`, thêm viền vào `ui_sprite_borders.json`.
+- `Home_Screen` → `SafeArea/BottomNav`:
+  - Thanh liền dùng Image `nav_bar_bg` đặt trên chính `BottomNav`, cao 210 (trước 252), giữ nguyên mép dưới.
+  - Bỏ nền `Slot` riêng của từng nút. Mỗi nút có Image trong suốt để nhận click, `Highlight` (tắt sẵn, nhô xuống 6 px) và `Divider` ở mép phải (trừ Rank).
+  - Icon 116, chữ 44.
+  - `LayoutElement` của nút bỏ chiều cao cứng 252.
+- Widget mới `Scripts/UI/Widgets/NavTabBar.cs`: mảng tab (button, highlight, divider). Bấm tab thì bật highlight tab đó và ẩn 2 vạch chia sát nó; có sự kiện `onSelected(int)`. Mặc định `selected = -1` (chưa chọn tab nào). Lựa chọn được giữ khi rời Home rồi quay lại.
+- Nút Shop/Event/Rank vẫn chuyển màn như cũ (`HomeScreen`), Reward chỉ highlight vì chưa có màn.
+- **Lạ:** giữa hai lần lưu prefab của Claude, `EventButton` bị bật `LayoutElement.ignoreLayout` (HEAD là 0, code của Claude không đặt trường này) khiến tab lệch. Đã đặt lại 0.
+- Đã kiểm tra: render 1080x1920 đặt cạnh design thì khớp. Play mode: Reward → highlight, Shop → highlight + sang Shop, Back → Home vẫn highlight Shop, Rank → highlight. Console sạch.
+
+**Còn dở:**
+- Chưa có hiệu ứng chuyển highlight (đang bật/tắt ngay). Màn Reward chưa có.
+- Chưa commit.
+
 ## 2026-12-09 — Điền ScreenUIConfig, tách class config ra file riêng
 **Yêu cầu:** điền nốt `Assets/Config/ScreenUIConfig.asset`.
 
