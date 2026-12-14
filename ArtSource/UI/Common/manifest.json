@@ -397,5 +397,19 @@
     "height": 112,
     "has_alpha": true,
     "notes": "One front-facing circular light-blue ranking badge with a darker blue outer ring and empty light-blue center for overlaying a number. Catchlight on upper left, subtle gloss. Centered with a minimum of 6 px transparent padding."
+  },
+  {
+    "file": "icon_grid.png",
+    "width": 96,
+    "height": 96,
+    "has_alpha": true,
+    "notes": "Six white rounded squares in two rows. Aspect preserved."
+  },
+  {
+    "file": "progress_fill_pink.png",
+    "width": 120,
+    "height": 40,
+    "has_alpha": true,
+    "notes": "Glossy pink fill. 9-slice L/R/T/B 20/20/12/12 px."
   }
 ]

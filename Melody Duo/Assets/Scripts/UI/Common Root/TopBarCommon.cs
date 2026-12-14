@@ -12,7 +12,7 @@ namespace UI.Common_Root
         [SerializeField] private Button coinCounter;
         [SerializeField] private Button setting;
         [SerializeField] private Button gem;
-        [SerializeField] private Button gameplayHUD;
+        [SerializeField] private GameObject gameplayHUD;
 
 
 
@@ -31,7 +31,17 @@ namespace UI.Common_Root
 
         private static void SetVisible(Component target, bool visible)
         {
-            if (target != null) target.gameObject.SetActive(visible);
+            if (target != null) SetVisible(target.gameObject, visible);
+        }
+
+        private static void SetVisible(GameObject target, bool visible)
+        {
+            if (target != null && target.activeSelf != visible) target.SetActive(visible);
+        }
+
+        public void OnSetting()
+        {
+            UIStateMachine.ChangeState(UIScreenType.SettingsScreen);
         }
     }
 }

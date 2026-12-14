@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7315360959240757926
 RectTransform:
   m_ObjectHideFlags: 0
@@ -92,7 +92,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8305247369073270471
 RectTransform:
   m_ObjectHideFlags: 0
@@ -242,8 +242,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 44
+  m_fontSizeBase: 44
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -316,10 +316,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7024376091321578974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.65, y: 0.5}
-  m_AnchorMax: {x: 0.65, y: 0.5}
+  m_AnchorMin: {x: 0.645, y: 0.5}
+  m_AnchorMax: {x: 0.645, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 58, y: 58}
+  m_SizeDelta: {x: 54, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8638012686881496303
 CanvasRenderer:
@@ -470,7 +470,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 250, y: 78}
+  m_SizeDelta: {x: 280, y: 86}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5987213410580822007
 CanvasRenderer:
@@ -657,10 +657,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7024376091321578974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.94, y: 0.5}
-  m_AnchorMax: {x: 0.94, y: 0.5}
+  m_AnchorMin: {x: 0.886, y: 0.5}
+  m_AnchorMax: {x: 0.886, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 58, y: 58}
+  m_SizeDelta: {x: 54, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1091046979635289584
 CanvasRenderer:
@@ -690,7 +690,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 20538ead898888f489d70a4bea6dafeb, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -732,10 +732,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7024376091321578974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.36, y: 0.5}
-  m_AnchorMax: {x: 0.36, y: 0.5}
+  m_AnchorMin: {x: 0.41, y: 0.5}
+  m_AnchorMax: {x: 0.41, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 58, y: 58}
+  m_SizeDelta: {x: 54, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6468932320688501503
 CanvasRenderer:
@@ -821,11 +821,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5569626396840091544, guid: bbd6efb574d74a6438f80563cae4f15c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 106
       objectReference: {fileID: 0}
     - target: {fileID: 5569626396840091544, guid: bbd6efb574d74a6438f80563cae4f15c, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 92
+      value: 102
       objectReference: {fileID: 0}
     - target: {fileID: 5569626396840091544, guid: bbd6efb574d74a6438f80563cae4f15c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -911,7 +911,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_Pivot.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_Pivot.y
@@ -935,11 +935,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 444
+      value: 605
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 40
+      value: 84
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -971,7 +971,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 497
+      value: 155
       objectReference: {fileID: 0}
     - target: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -989,6 +989,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1712092045779757158, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712092045779757158, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -54
+      objectReference: {fileID: 0}
     - target: {fileID: 1865664106532562549, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_Name
       value: SongProgress
@@ -1001,14 +1009,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5265526439487219708, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: f21414c01512f0d42bde3f8a30798eb1, type: 3}
     - target: {fileID: 7367892122166977066, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_Value
-      value: 0.68
+      value: 0.42
       objectReference: {fileID: 0}
     - target: {fileID: 8020636775189239625, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 87aac53155f935f46bc7f04bf0dc1d49, type: 3}
+      objectReference: {fileID: 21300000, guid: 3f7409ae629073748bcfff120dd61bd0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
