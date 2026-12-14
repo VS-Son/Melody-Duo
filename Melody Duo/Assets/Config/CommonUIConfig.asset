@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp:UI.Core:ListUICommonConfig
   commonUIConfigs:
   - commonUIType: 1
-    path: NavBar_Common
+    path: NavBar
+  - commonUIType: 0
+    path: TopBar

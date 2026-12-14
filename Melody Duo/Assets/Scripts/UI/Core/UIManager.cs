@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core;
 using UI.Base;
+using UI.Screen_Root;
 using UnityEngine;
 
 namespace UI.Core
@@ -11,7 +12,7 @@ namespace UI.Core
     public enum UIPopupType {}
 
     // Append new values at the end: configs and screens store the enum as an int.
-    public enum UICommonType {StatusBar, NavBar}
+    public enum UICommonType {TopBar, NavBar}
 
     [Serializable]
     public class UIScreenConfig
@@ -98,7 +99,7 @@ namespace UI.Core
             var prefab = Resources.Load<GameObject>(folder + path);
             if (prefab == null)
             {
-                Debug.LogError($"[UIManager] Cannot load prefab at path: UI Screen/{path}");
+                Debug.LogError($"[UIManager] Cannot load prefab at path: Resources/{folder}{path}");
                 return null;
             }
             var instance = Instantiate(prefab, root);
@@ -106,7 +107,7 @@ namespace UI.Core
             if (ui == null)
             {
                 Debug.LogError($"[UIManager] Prefab {type} missing component {typeof(T).Name}");
-                Destroy(ui);
+                Destroy(instance);
                 return null;
             }
             ui.gameObject.SetActive(false);
@@ -122,18 +123,25 @@ namespace UI.Core
         {
             return caches.ContainsKey(type) && caches[type] != null;
         }
-
-        // Screen
-
-        public static UIScreen GetScreen(UIScreenType screenType)
+        private static class UITypeCache<T, TKey> where T : UIBase where TKey : struct, Enum
         {
-            if (ScreenCache.TryGetValue(screenType, out var cache)) return cache;
-            var screen = LoadUI<UIScreen, UIScreenType>(screenType, ScreenPaths, FolderScreen, UIScreenRoot );
-            if (screen == null) return null;
-            ScreenCache[screenType] = screen;
-            SortLoadUIConfig();
-            return screen;
+            public static readonly TKey Type;
+            public static readonly bool IsValid;
+
+            static UITypeCache()
+            {
+                var name = typeof(T).Name;
+                if (name.EndsWith("Common")) name = name.Substring(0, name.Length - "Common".Length);
+                IsValid = Enum.TryParse<TKey>(name, out var type);
+                Type = type;
+
+                if (!IsValid)
+                {
+                    Debug.LogError($"[UIManager] {typeof(T).Name} not found in {typeof(TKey).Name}");
+                }
+            }
         }
+        // Screen
 
         public static UIScreen OpenScreen(UIScreenType screenType)
         {
@@ -149,7 +157,16 @@ namespace UI.Core
             CurrentScreen = screenType;
             return screen;
         }
+        public static UIScreen GetScreen(UIScreenType screenType)
+        {
+            return GetOrLoadUI(screenType, ScreenCache, ScreenPaths, FolderScreen, UIScreenRoot);
+        }
 
+        public static T GetScreen<T>() where T : UIScreen
+        {
+            if (!UITypeCache<T, UIScreenType>.IsValid) return null;
+            return GetScreen(UITypeCache<T, UIScreenType>.Type) as T;
+        }
         private static void CloseScreen(UIScreenType screenType)
         {
             if (ScreenCache.TryGetValue(screenType, out var screen) && IsOpenedUI(screenType, ScreenCache))
@@ -159,17 +176,23 @@ namespace UI.Core
         }
         // Common
 
-        public static UICommon GetCommon(UICommonType commonType)
-        {
-            return GetOrLoadUI(commonType, CommonCache, CommonUIPaths, FolderCommon, UICommonRoot);
-        }
-
         public static UICommon OpenCommon(UICommonType commonType)
         {
             var common = GetCommon(commonType);
             if (common == null) return null;
             if (!common.gameObject.activeSelf) common.Open();
             return common;
+        }
+
+        public static UICommon GetCommon(UICommonType commonType)
+        {
+            return GetOrLoadUI(commonType, CommonCache, CommonUIPaths, FolderCommon, UICommonRoot);
+        }
+
+        public static T GetCommon<T>() where T : UICommon
+        {
+            if (!UITypeCache<T, UICommonType>.IsValid) return null;
+            return GetCommon(UITypeCache<T, UICommonType>.Type) as T;
         }
 
         public static void CloseCommon(UICommonType commonType)
@@ -184,17 +207,21 @@ namespace UI.Core
             {
                 if (Array.IndexOf(wanted, type) < 0) CloseCommon(type);
             }
-            foreach (var type in wanted) OpenCommon(type);
+            foreach (var type in wanted)
+            {
+                var common = OpenCommon(type);
+                if (common != null) common.Refresh(screen);
+            }
         }
 
-        private static TUI GetOrLoadUI<TUI, TKey>(TKey type, Dictionary<TKey, TUI> cache, Dictionary<TKey, string> paths, string folder, Transform root) where TUI : UIBase
+        private static TValue GetOrLoadUI<TValue, TKey>(TKey type, Dictionary<TKey, TValue> cache, Dictionary<TKey, string> paths, string folder, Transform root) where TValue : UIBase
         {
             if (cache.TryGetValue(type, out var ui) && ui != null)
                 return ui;
 
             cache.Remove(type);
 
-            ui = LoadUI<TUI, TKey>(type, paths, folder, root);
+            ui = LoadUI<TValue, TKey>(type, paths, folder, root);
 
             if (ui != null)
                 cache[type] = ui;
@@ -211,6 +238,7 @@ namespace UI.Core
                 return orderA.CompareTo( orderB);
             });
         }
+
     }
 
 
