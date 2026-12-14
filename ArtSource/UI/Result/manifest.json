@@ -26,5 +26,40 @@
     "height": 220,
     "has_alpha": true,
     "notes": "One five-point round-tipped cartoon star, glossy lilac gray empty-star state, beveled lavender edge with white-lilac shine, shaded soft purple lower face, symmetrical front-facing upright. Filled with muted lilac rather than gold. Transparent padding (L,T,R,B): 6,9,6,9 px."
+  },
+  {
+    "file": "bg_result_win.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque violet sunset skyline with bridge and reflection."
+  },
+  {
+    "file": "result_star_gold.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Rounded gold rating star."
+  },
+  {
+    "file": "ribbon_new_record.png",
+    "width": 500,
+    "height": 80,
+    "has_alpha": true,
+    "notes": "Blank gold banner with V-notched ends."
+  },
+  {
+    "file": "bg_result_lose.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque dusk skyline. Horizon at 71%."
+  },
+  {
+    "file": "result_star_empty.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Dark violet star with lilac outline."
   }
 ]

@@ -1,5 +1,63 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-14 — Result v2: "Song Complete!" / "Try Again!"
+**Yêu cầu:** làm màn kết quả theo 2 design mới (thắng / thua).
+
+**Đã làm:**
+- Lưu design: `_Design/result_win_v2.png` và `_Design/result_lose_v2.png`.
+- Codex gen, không phải gen lại:
+  - `batch13_result_win`: `bg_result_win`, `result_star_gold` (đã `--fix` 3 mảnh rời), `ribbon_new_record`.
+  - `batch14_result_lose`: `bg_result_lose`, `result_star_empty`, `Common/icon_grid`, `Common/progress_fill_pink` (9-slice 20/12).
+- `ResultScreen.cs` viết lại:
+  - `ResultData`: cleared, stars, score, bestScore, progress, coinReward, isNewRecord.
+  - `Show(data)` đổi nền, tiêu đề + màu, sao, bật/tắt `winOnly`/`loseOnly`, NEW RECORD, chữ thưởng, Best Score, thanh tiến độ, %.
+  - Nút: `OnClickNext`, `OnClickRetry`, `OnClickAllSongs`, `OnClickHome`. ContextMenu `Preview/Win`, `Preview/Lose`.
+  - Bỏ các ô Perfect/Great/Good/Miss và hàm `SetResult` cũ (không còn trong design, không có chỗ nào gọi).
+- `Result_Screen.prefab` dựng lại toàn bộ `SafeArea`. Bản cũ ở `Melody Duo/Temp/Result_Screen_before_v2_233127.prefab`.
+  - Nút gán On Click trong Inspector. Commons = TopBar, chỉ bật `coin`. Prefab lưu ở trạng thái thắng.
+- Render 2 trạng thái 1080x1920, so với design: khớp. Console sạch.
+
+**Còn dở:**
+- Chưa có code nào gọi `ResultScreen.Show`. `GameplayScreen.Finish` mới chỉ chuyển màn, nên luôn hiện trạng thái lưu trong prefab (thắng).
+- Coin pill của TopBar nằm bên trái và có nút +, còn design để bên phải, không có +.
+- Font chữ trong project khác font của design: đậm và tròn hơn.
+- Chưa commit.
+
+## 2026-12-14 — Action Phase v2, Gameplay v3, GameplayHUD mới
+**Yêu cầu:** đổi design Action Phase và Gameplay theo 2 ảnh mới; thanh GameplayHUD làm giống design.
+
+**Đã làm:**
+- Lưu design: `_Design/action_phase_v2.png` và `_Design/gameplay_v3.png`.
+- Codex gen 2 đợt, tất cả đúng kích thước, không phải gen lại:
+  - `_Specs/batch11_action_phase_v2.md`: `bg_stage_v2` (nền chung, chân trời 68%), `pad_blue_v2`, `pad_pink_v2`, `tap_lines`.
+  - `_Specs/batch12_gameplay_v3.md`: `note_flat_*`, `note_hold_*`, `hit_pad_*`, `hit_beam_*`, `lane_divider`, `hud_progress_track`, `hud_progress_fill`, `icon_star_purple`.
+  - `ui_art_check` báo FIX ở các ảnh có quầng sáng. Quầng sáng là cố ý nên không `--fix`.
+- Chép ảnh vào `Assets/Art/UI/ActionPhase|Gameplay/`. Thêm 9-slice vào `ui_sprite_borders.json`: `note_hold_*` (24/24/24/8), `hud_progress_track` (40/30), `hud_progress_fill` (20/12), `lane_divider` (T/B 120).
+- Sửa prefab qua Unity MCP. Bản cũ ở `Melody Duo/Temp/*_before_v3_231259.prefab`.
+  - `ActionPhase_Screen`:
+    - Nền mới. Ẩn nút play trên bìa và 3 sparkle.
+    - Pad v2 đặt trên chân trời. Thêm `TapLines_L/R`.
+    - Lật cả 2 tay để ngón trỏ chỉ vào pad.
+    - `HintBanner` tắt ảnh nền, chỉ còn chữ + 2 sparkle. Phụ đề "Use both thumbs" in nghiêng.
+  - `Gameplay_Screen`:
+    - Nền mới. Ẩn loa, nốt nhạc, sparkle.
+    - Thêm `LaneDivider`. Đổi sang `hit_pad_*`.
+    - `HitEffects`: `Beam_Blue`, `Beam_Pink` (tắt), `Judgement` (PERFECT + tap_lines).
+    - `SampleNotes` dựng lại theo design (nốt dẹt + 2 nốt giữ).
+    - `Combo` (COMBO / 256 / 2 sparkle). Font lấy theo chữ của Action Phase.
+  - `GameplayHUD`:
+    - Tắt `Panel` và `Cover`.
+    - `SongProgress` dài 605x84, nền và fill 9-slice mới. Sao ở 0.41 / 0.645 / 0.886, sao cuối màu tím. Giá trị mẫu 0.42.
+    - Pause 106x102. ScorePill 280x86, chữ 44.
+- Render 1080x1920 ở Edit mode, so với design: bố cục khớp. Console sạch.
+
+**Còn dở:**
+- Bục sân khấu `stage_steps` vẫn là ảnh cũ: thấp hơn và to hơn design một chút, thiếu dải tối và mây trái.
+- Chưa có vòng tròn chạm ở đầu ngón tay (Action Phase).
+- Pad hồng của Action Phase hơi đỏ hơn design.
+- Pause và coin của Action Phase lấy từ lớp Common, chưa soát chung.
+- Chưa commit.
+
 ## 2026-12-14 — BottomNav: thêm tab Home ở giữa (ảnh)
 **Yêu cầu:** bảo Codex design thêm nav Home ở giữa.
 
@@ -20,10 +78,11 @@
   - On Click: `NavTabBar.Select(2)` + `NavBarCommon.OnClickHome`. Đánh lại chỉ số `Select`: Reward 3, Rank 4.
   - `NavTabBar.tabs` chèn Home ở vị trí 2. `selected` = 2, vì app mở vào Home.
 - Render 1080 ngang ở Edit mode: 5 tab chia đều, Home sáng, khớp ảnh mẫu.
+- `TopBarCommon`: người dùng đổi `gameplayHUD` sang `GameObject`. Mình thêm overload `SetVisible(GameObject, bool)`, bản `Component` gọi lại bản này. Biên dịch sạch.
 
 **Còn dở:**
 - Highlight của `NavTabBar` chỉ đổi khi bấm tab. Vào Home bằng đường khác (nút Back, Play rồi về) thì highlight không tự theo screen hiện tại.
-- Chưa commit.
+- Đã commit `f533098` và push nhánh `feature/ui-home`.
 
 ## 2026-12-14 — Soát lỗi UIManager
 **Yêu cầu:** check lỗi trong `UIManager`, sửa dòng 173.

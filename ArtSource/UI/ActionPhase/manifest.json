@@ -124,5 +124,33 @@
     "height": 110,
     "has_alpha": true,
     "notes": "Isolated transparent RGBA sprite generated as an individual asset. Transparent margins (L,T,R,B): 6,16,6,16 px."
+  },
+  {
+    "file": "bg_stage_v2.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque violet sunset lake, shoreline at y=1305."
+  },
+  {
+    "file": "pad_blue_v2.png",
+    "width": 240,
+    "height": 140,
+    "has_alpha": true,
+    "notes": "Cyan recessed thumb pad."
+  },
+  {
+    "file": "pad_pink_v2.png",
+    "width": 240,
+    "height": 140,
+    "has_alpha": true,
+    "notes": "Hot pink recessed thumb pad."
+  },
+  {
+    "file": "tap_lines.png",
+    "width": 96,
+    "height": 96,
+    "has_alpha": true,
+    "notes": "Three white tap rays for the left pad. Mirror horizontally for the right pad."
   }
 ]

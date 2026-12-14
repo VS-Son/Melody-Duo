@@ -40,5 +40,89 @@
     "height": 160,
     "has_alpha": true,
     "notes": "Upward golden-white liquid impact with curved droplets, sparkles and a flat-bottomed warm core. Transparent padding (L,T,R,B): 6,21,6,21 px."
+  },
+  {
+    "file": "note_flat_blue.png",
+    "width": 220,
+    "height": 104,
+    "has_alpha": true,
+    "notes": "Glossy flat cyan note"
+  },
+  {
+    "file": "note_flat_pink.png",
+    "width": 220,
+    "height": 104,
+    "has_alpha": true,
+    "notes": "Glossy flat pink note"
+  },
+  {
+    "file": "note_hold_blue.png",
+    "width": 100,
+    "height": 240,
+    "has_alpha": true,
+    "notes": "Cyan hold trail, 9-slice L/R/T/B 24/24/24/8"
+  },
+  {
+    "file": "note_hold_pink.png",
+    "width": 100,
+    "height": 240,
+    "has_alpha": true,
+    "notes": "Pink hold trail, 9-slice L/R/T/B 24/24/24/8"
+  },
+  {
+    "file": "hit_pad_blue.png",
+    "width": 320,
+    "height": 150,
+    "has_alpha": true,
+    "notes": "Cyan capsule pad"
+  },
+  {
+    "file": "hit_pad_pink.png",
+    "width": 320,
+    "height": 150,
+    "has_alpha": true,
+    "notes": "Pink capsule pad"
+  },
+  {
+    "file": "hit_beam_blue.png",
+    "width": 240,
+    "height": 280,
+    "has_alpha": true,
+    "notes": "Cyan hit rays"
+  },
+  {
+    "file": "hit_beam_pink.png",
+    "width": 240,
+    "height": 280,
+    "has_alpha": true,
+    "notes": "Pink hit rays"
+  },
+  {
+    "file": "lane_divider.png",
+    "width": 16,
+    "height": 512,
+    "has_alpha": true,
+    "notes": "Fading lilac divider"
+  },
+  {
+    "file": "hud_progress_track.png",
+    "width": 240,
+    "height": 80,
+    "has_alpha": true,
+    "notes": "Violet track, 9-slice L/R/T/B 40/40/30/30"
+  },
+  {
+    "file": "hud_progress_fill.png",
+    "width": 120,
+    "height": 40,
+    "has_alpha": true,
+    "notes": "Gold fill, 9-slice L/R/T/B 20/20/12/12"
+  },
+  {
+    "file": "icon_star_purple.png",
+    "width": 96,
+    "height": 96,
+    "has_alpha": true,
+    "notes": "Violet star"
   }
 ]
