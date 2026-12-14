@@ -114,7 +114,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0973cae50ac9e5546a368e03986921ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  commons: 
+  commons: 0000000001000000
+  back: 0
+  coin: 1
+  gem: 1
+  setting: 1
+  gameplayHUD: 0
 --- !u!1 &2188481971210249353
 GameObject:
   m_ObjectHideFlags: 0

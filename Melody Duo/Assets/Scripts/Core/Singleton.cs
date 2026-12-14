@@ -6,7 +6,7 @@ namespace Core
     {
         private static T _instance;
 
-        public static T Instance
+        protected static T Instance
         {
             get
             {
@@ -20,7 +20,7 @@ namespace Core
                 }
                 return _instance;
             }
-            
+
         }
     }
 }

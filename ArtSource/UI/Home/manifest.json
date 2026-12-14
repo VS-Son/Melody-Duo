@@ -159,5 +159,89 @@
     "height": 160,
     "has_alpha": true,
     "notes": "Glossy gold trophy with two handles and an embossed yellow star."
+  },
+  {
+    "file": "bg_home_v3.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque violet cloud background"
+  },
+  {
+    "file": "orbit_dial.png",
+    "width": 760,
+    "height": 760,
+    "has_alpha": true,
+    "notes": "Fading cyan and pink dial"
+  },
+  {
+    "file": "glow_platform.png",
+    "width": 1000,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "Dual neon ellipse"
+  },
+  {
+    "file": "waveform_blue.png",
+    "width": 240,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "Cyan and violet waveform"
+  },
+  {
+    "file": "waveform_pink.png",
+    "width": 240,
+    "height": 220,
+    "has_alpha": true,
+    "notes": "Pink waveform"
+  },
+  {
+    "file": "cover_frame_glow.png",
+    "width": 360,
+    "height": 360,
+    "has_alpha": true,
+    "notes": "Magenta cover glow"
+  },
+  {
+    "file": "cover_frame_side.png",
+    "width": 300,
+    "height": 300,
+    "has_alpha": true,
+    "notes": "Translucent lilac cover border"
+  },
+  {
+    "file": "btn_outline_purple.png",
+    "width": 240,
+    "height": 120,
+    "has_alpha": true,
+    "notes": "Uniform 9-slice, 56 px on each edge"
+  },
+  {
+    "file": "icon_list.png",
+    "width": 96,
+    "height": 96,
+    "has_alpha": true,
+    "notes": "White list with shadow"
+  },
+  {
+    "file": "icon_dropdown.png",
+    "width": 48,
+    "height": 48,
+    "has_alpha": true,
+    "notes": "Navy dropdown"
+  },
+  {
+    "file": "title_line.png",
+    "width": 160,
+    "height": 8,
+    "has_alpha": true,
+    "notes": "Fading lilac divider"
+  },
+  {
+    "file": "nav_icon_home.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy pink-roofed house with a yellow music note on a golden door"
   }
 ]

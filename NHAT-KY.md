@@ -1,5 +1,79 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-14 — BottomNav: thêm tab Home ở giữa (ảnh)
+**Yêu cầu:** bảo Codex design thêm nav Home ở giữa.
+
+**Đã làm:**
+- Đặc tả `_Specs/batch10_nav_home.md`, mẫu style `_Design/bottom_nav_v3.png`. Codex gen:
+  - `ArtSource/UI/Home/nav_icon_home.png` (160x160): nhà mái hồng, cửa vàng cam có nốt nhạc, cùng kiểu 4 icon cũ. Đạt `ui_art_check`.
+  - Ảnh mẫu `_Design/bottom_nav_v4_draft.png` (1672x941): 5 tab Shop, Event, Home (đang chọn), Reward, Rank.
+- `ui_art_check` báo ảnh mẫu `missing` vì script chỉ tìm trong thư mục output đầu tiên. Ảnh thực ra có, đúng kích thước.
+
+- Người dùng duyệt ảnh mẫu `bottom_nav_v4_draft.png`.
+- Đã chép `nav_icon_home.png` vào `Assets/Art/UI/Home/`. Unity chưa mở nên chưa có `.meta`.
+- `NavBarCommon`:
+  - Thêm `OnClickHome()` → `HomeScreen`.
+  - Bỏ constructor có tham số, `UICommonType` cố định `=> UICommonType.NavBar`. Trước đó nhận nhầm là TopBar.
+
+- `NavBar.prefab` (bản cũ: `Melody Duo/Temp/NavBar_before_home_223307.prefab`):
+  - Thêm `HomeButton` (nhân bản từ `EventButton`) ở giữa: Shop, Event, Home, Reward, Rank. Icon `nav_icon_home`, nhãn "Home".
+  - On Click: `NavTabBar.Select(2)` + `NavBarCommon.OnClickHome`. Đánh lại chỉ số `Select`: Reward 3, Rank 4.
+  - `NavTabBar.tabs` chèn Home ở vị trí 2. `selected` = 2, vì app mở vào Home.
+- Render 1080 ngang ở Edit mode: 5 tab chia đều, Home sáng, khớp ảnh mẫu.
+
+**Còn dở:**
+- Highlight của `NavTabBar` chỉ đổi khi bấm tab. Vào Home bằng đường khác (nút Back, Play rồi về) thì highlight không tự theo screen hiện tại.
+- Chưa commit.
+
+## 2026-12-14 — Soát lỗi UIManager
+**Yêu cầu:** check lỗi trong `UIManager`, sửa dòng 173.
+
+**Đã làm:**
+- `UIManager.GetCommon<T>`: hết lỗi CS1503 (Dictionary không covariant). Giờ load và cache theo kiểu `UICommon` rồi ép sang `T` bằng `as T`.
+- Người dùng tự đổi sang `GetScreen<T>()` / `GetCommon<T>()`, map tên class sang enum bằng `UITypeCache`. Mình sửa tiếp lỗi "not found":
+  - Thêm hàm lõi `GetScreen(UIScreenType)` và `GetCommon(UICommonType)`. `OpenScreen`/`OpenCommon` gọi các hàm này. Trước đó chúng gọi `GetScreen<UIScreen>()`/`GetCommon<UICommon>()`, tên `UIScreen`/`UICommon` không có trong enum nên luôn trả về null.
+  - Hàm generic gọi lại hàm lõi.
+  - `UITypeCache` bỏ hậu tố `Common` trước khi parse (`TopBarCommon` → `TopBar`).
+- `LoadUI`: sửa thành `Destroy(instance)`, thông báo lỗi in đúng path `Resources/{folder}{path}`.
+- Ẩn/hiện nút TopBar theo screen. Người dùng thêm các cờ `back`, `coin`, `gem`, `setting`, `gameplayHUD` vào `UIScreen`. Mình nối phần còn lại:
+  - Thêm `UICommon.Refresh(UIScreen)` (virtual, mặc định không làm gì).
+  - `TopBarCommon` override hàm này: bật/tắt `gameObject` của từng nút theo cờ, bỏ qua tham chiếu null. `gameplayHUD` trong `TopBar.prefab` đang chưa gán.
+  - `UIManager.ApplyCommons` gọi `Refresh(screen)` sau khi mở từng common.
+- Nút Back của TopBar:
+  - `TopBarCommon.OnClickBack()` gọi `UIStateMachine.BackState()`. Chưa nối On Click trong `TopBar.prefab` (Unity MCP không kết nối), người dùng cần tự kéo trong Inspector.
+  - `UIStateMachine` giờ có stack lịch sử `History` thay cho `PreviousScreen` (cũ chỉ nhớ 1 bước nên Back qua lại giữa 2 screen).
+  - Về `HomeScreen` (root) thì xoá lịch sử. Có `ClearHistory()` cho luồng không được quay lại (Gameplay → Result), và `CanGoBack`.
+- Chưa biên dịch được để kiểm tra vì Unity MCP không kết nối.
+
+**Còn dở (đã báo, chưa sửa):**
+- `NavBarCommon` dùng constructor có tham số. Unity không gọi constructor này, nên `UICommonType` = TopBar (sai). Nên viết `=> UICommonType.NavBar`.
+- `UIManager`:
+  - Mở lại cùng screen thì `PreviousScreen` bị ghi đè.
+  - `SortLoadUIConfig` không có tác dụng.
+  - `OrderScreen` không được Clear, `popupUIConfig` không được đọc.
+
+## 2026-12-13 — Home screen v3 (carousel bài hát)
+**Yêu cầu:** sửa UI Home giống ảnh mới (`Neon Sunset Harmony Game UI.png`).
+
+**Đã làm:**
+- Lưu design vào `ArtSource/UI/_Design/home_v3.png`.
+- Spec `_Specs/batch09_home_v3.md`: Codex gen 11 ảnh, đúng kích thước. `ui_art_check` báo FIX ở các ảnh có quầng sáng, vạch chấm (cố ý), nên không `--fix`. Đã chép vào `Assets/Art/UI/Home/`; `btn_outline_purple` có 9-slice 56 trong `ui_sprite_borders.json`.
+- `Home_Screen.prefab` dựng lại (bản cũ: `Melody Duo/Temp/Home_Screen_before_v3_20261213_214343.prefab`):
+  - Xoá `Hero` và `SongListPanel`.
+  - Thêm `TopBar`, `SongHeader`, `Main` (gồm `Carousel` và `SongInfo`), `AllSongsButton`.
+  - Giữ `PlayButton`, chỉ đặt lại vị trí và cỡ.
+  - Nền đổi sang `bg_home_v3`.
+- `HomeScreen`: thêm `OnClickSettings` (sang Settings), `OnClickAddCoin`, `OnClickPrevSong`, `OnClickNextSong`, `OnClickDifficulty` (TODO).
+  - Nút đã nối On Click (): Plus, Settings, Prev, Next, chip độ khó, bìa giữa (→ Play), Play, All Songs (→ Songs).
+- Render prefab ở Edit mode (canvas ScreenSpaceCamera tạm) ở 1080x1920, 1080x2340, 1536x2048: bố cục ổn, `Main` tự căn giữa trên máy dài.
+- **Bẫy:** vào Play mode khi Unity không được focus thì MCP mất kết nối hoặc ping không trả lời. Muốn soát UI thì render prefab vào RenderTexture ở Edit mode, không cần Play.
+
+**Còn dở:**
+- Carousel chỉ là hình tĩnh, chưa có logic đổi bài, chưa đổ dữ liệu bài, coin, best score.
+- Nút vuông tím (`btn_square_purple`) trông tròn hơn design. Bìa hai bên chưa nghiêng phối cảnh như design (chỉ bóp ngang 0.86).
+- Người dùng đã tự xoá `TopBar` khỏi Home. Kiểu nút Settings mới (nền `btn_square_purple` 104x104, `icon_settings` 66x66 ở giữa) đã chuyển sang `SettingsButton` của `Resources/UI/Common_Root/TopBar.prefab`. Bản trước khi sửa: `Melody Duo/Temp/TopBar_before_settings_222440.prefab`.
+- Chưa commit.
+
 ## 2026-12-10 — Toggle cũng gán trong Inspector, hết AddListener
 **Yêu cầu:** đổi luôn toggle sang cách gán trong Inspector.
 

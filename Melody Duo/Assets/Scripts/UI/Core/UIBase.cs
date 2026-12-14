@@ -29,8 +29,19 @@ namespace UI.Base
         [SerializeField] private UICommonType[] commons = Array.Empty<UICommonType>();
 
         public UICommonType[] Commons => commons ?? Array.Empty<UICommonType>();
+        [Header("Top Bar Visible")] public bool back;
+        public bool coin;
+        public bool gem;
+        public bool setting;
+        public bool gameplayHUD;
     }
     public abstract class UIPopup: UIBase {}
-    public abstract class UICommon: UIBase {}
+
+    public abstract class UICommon : UIBase
+    {
+        public abstract UICommonType UICommonType { get; }
+
+        public virtual void Refresh(UIScreen screen) {}
+    }
 
 }
