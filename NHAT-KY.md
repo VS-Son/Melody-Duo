@@ -1,5 +1,97 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-16 — Gameplay dùng Tile Trio theo config skin; xoá Galaxy độc lập; Sprite Atlas
+**Yêu cầu:** làm 3 bước: chuyển Gameplay sang `TrioTilePlayer` + config skin, xoá 2 gói Galaxy độc lập, nén ASTC + atlas.
+
+**Đã làm:**
+- `Assets/Scripts/Gameplay/TileSkinConfig.cs`: `TileSkinConfig` (ScriptableObject: defaultSkinId, skins {id, displayName, resourcePath}, `Find`, `Resolve`), `TileSkinSelection.SelectedId` (PlayerPrefs `TileSkin`).
+- `Assets/Config/TileSkinConfig.asset`: Galaxy (mặc định), Fire, Ice, BlackHole → `Tiles/<id>`. `Assets/Resources/Tiles/<id>.prefab` = prefab variant của `TileTrioL3/<id>/<id>_L3.prefab`.
+- `GameplayScreen.cs`: bỏ `tilePrefab` (GalaxyL3Player) → `skinConfig`, `laneSkinOverrides`; `Tiles` là `TrioTilePlayer[]`; Open tạo hoặc tạo lại tile theo skin từng làn, đổi skin thì `Resources.UnloadUnusedAssets`. Prefab Gameplay gán config (bản cũ: `Melody Duo/Temp/Gameplay_Screen_before_trio_*.prefab`).
+- Xoá `Assets/GalaxyL3Split` và `Assets/GalaxyL3Optimized` (+ .meta), người dùng đồng ý; bản gốc vẫn ở `Downloads`. Không còn tham chiếu trong prefab/asset; scene Main trên đĩa còn instance `Galaxy_L3` dưới `Capsule` nhưng người dùng đã xoá trong Editor (chưa lưu) → cần lưu scene.
+- Sprite Atlas V2 mỗi skin `TileTrioL3/<Skin>/<Skin>_Atlas.spriteatlasv2` (padding 4, không xoay/tight, max 2048, Default Compressed, Android/iOS ASTC 6×6). Pack Android: Fire 1 trang 2048², Ice 1 trang 1024×2048, BlackHole 2 trang, Galaxy 2 trang; tổng ≈ 9,4 MiB đo trong Editor (PNG thô 48 MiB).
+- Render Gameplay giả lập (làn trái Fire, phải Ice nạp từ Resources qua config): đúng. Console sạch.
+
+**Còn dở:**
+- Người dùng lưu scene Main (Ctrl+S) để bỏ tham chiếu prefab Galaxy cũ.
+- Chưa có UI chọn skin (Shop/Settings) → gán `TileSkinSelection.SelectedId`.
+- Chưa test Play mode và đo hiệu năng trên máy (≈ 100–140 renderer/tile).
+- Chưa commit.
+
+## 2026-12-16 — Cập nhật Tile Trio lên 4 skin (thêm Galaxy)
+**Yêu cầu:** check gói `Downloads/Tile-Trio-L3-4Skins`.
+
+**Đã làm:**
+- So với `Assets/TileTrioL3` đang có: Fire/Ice/BlackHole giống hệt từng byte; chỉ thêm `Galaxy/` và cập nhật `TrioTilePlayer.cs`, `Editor/TrioBuilder.cs` (GUID script giữ nguyên). Thay đổi player tương thích ngược: thêm `Track.back`, `Library.holdBurstVariants` (mặc định 0 → 3 skin cũ chạy như trước); builder thêm kiểm tra dữ liệu và menu `Build Galaxy only`.
+- Galaxy (Trio): 148 PNG, 15,11 MiB, cạnh chia hết cho 4, đủ `.meta`, không trùng GUID với cả project.
+- Gộp vào project (Unity không Play), biên dịch sạch, build `Assets/TileTrioL3/Galaxy/Galaxy_L3.prefab`. Render 4 skin × 4 trạng thái + Galaxy bản độc lập: Galaxy Trio khớp bản độc lập. Renderer: Lửa 109, Băng 94, Hố Đen 98, Galaxy Trio 140 (bản độc lập 157).
+
+**Còn dở:**
+- `GameplayScreen` vẫn dùng `GalaxyL3Split.GalaxyL3Player` → đổi sang `TileTrioL3.TrioTilePlayer` + chọn skin theo config.
+- Xoá 2 gói Galaxy độc lập (`GalaxyL3Split`, `GalaxyL3Optimized`) khi đã chuyển xong (cần hỏi người dùng).
+- Nén ASTC + Sprite Atlas mỗi skin; đo hiệu năng trên máy.
+- Chưa commit.
+
+## 2026-12-16 — Nhập gói Tile Trio L3 (Lửa, Băng, Hố Đen)
+**Yêu cầu:** check gói `Downloads/Tile-Trio-L3` (3 skin tile mới).
+
+**Đã làm:**
+- Kiểm tra ngoài Unity: Lửa 85 PNG / 9,39 MiB, Băng 45 / 5,87, Hố Đen 145 / 17,84; tổng 275 PNG / 33,11 MiB RGBA thô. Mọi cạnh chia hết cho 4, đủ `.meta`, không trùng GUID với 2 gói Galaxy. Script an toàn; một player chung `TileTrioL3.TrioTilePlayer`, dữ liệu skin trong `<Skin>/Motion.json`; API `Tap/BeginHold/EndHold/Advance`.
+- Chép vào `Assets/TileTrioL3` (sau khi người dùng tắt Play mode), chạy `Tools > Tile Trio L3 > Build prefabs` → `Fire/Fire_L3.prefab`, `Ice/Ice_L3.prefab`, `BlackHole/BlackHole_L3.prefab`. Console sạch.
+- Render 3 skin × 4 trạng thái (idle, tap, hold, release): đúng, phân biệt rõ. Số SpriteRenderer mỗi tile: Lửa 109, Băng 94, Hố Đen 98.
+
+**Còn dở:**
+- Galaxy chưa cùng khuôn (`GalaxyLayerPlayer`, Motion.json 5 số/mẫu) với Trio (`TrioTilePlayer`, 6 số/mẫu) → nên nhờ art xuất Galaxy theo định dạng Trio.
+- `GameplayScreen` vẫn dùng Galaxy bản cũ; chưa có cấu hình chọn skin.
+- Ảnh chưa nén, chưa có Sprite Atlas; chưa đo hiệu năng trên máy (≈100 renderer/tile).
+- Chưa commit.
+
+## 2026-12-16 — Kiểm tra gói Galaxy L3 Optimized
+**Yêu cầu:** check bản tối ưu art gửi lại (`Downloads/Galaxy-L3-Optimized`) sau khi góp ý số frame.
+
+**Đã làm:**
+- Phân tích bản gốc (script trong scratchpad): Spiral đối xứng 2 nhánh (frame i ≈ i+96), Orbit/Saturn/Worlds là vật thể chuyển động (tách sprite được), thừa vùng trong suốt, cạnh không chia hết cho 4, Unity đang để `textureCompression: 0` (không nén). Đã soạn tin nhắn góp ý cho art.
+- Bản mới: 646 → 148 PNG, 65,38 → 15,11 MiB RGBA thô. Spiral 96 frame (276×100, nối vòng mượt), Shock 16, Charge 12, Release 8, Saturn/Orbit/Worlds = 8 ảnh `Parts` + `Motion.json` (33 track, 12 mẫu/giây). Mọi ảnh chia hết cho 4. Không trùng GUID với gói cũ. Script an toàn, API giữ nguyên (`Tap/BeginHold/EndHold/Advance`), class mới `GalaxyL3Optimized.GalaxyLayerPlayer`.
+- Chép vào `Assets/GalaxyL3Optimized`, build `Galaxy_L3_Optimized.prefab` (không lỗi). Render so với bản cũ ở 0,5/4/8/12 s và lúc chạm/giữ/nhả: giống nhau.
+- Lỗi `NullReferenceException` ở `GalaxyL3Player.cs:162` là do mình refresh script khi Unity đang Play (hot reload làm mất `pieces`), không phải lỗi gói.
+
+**Còn dở:**
+- `GameplayScreen` vẫn dùng gói cũ (`GalaxyL3Player`); chưa chuyển sang bản tối ưu, chưa xoá gói cũ.
+- Ảnh vẫn chưa nén (`textureCompression: 0`), chưa có Sprite Atlas.
+- Bản mới nhiều renderer hơn (33 track chuyển động) → cần đo trên máy.
+- Chưa commit.
+
+## 2026-12-16 — Tile Galaxy cho Gameplay (ngoài Canvas)
+**Yêu cầu:** thay 2 tile Gameplay thành Galaxy; tile là object gameplay, không phải UI.
+
+**Đã làm:**
+- Lần đầu làm sai (port sang UI Image trong Canvas) → đã hoàn tác: khôi phục `Gameplay_Screen.prefab`, xoá `GalaxyTileUI.cs`.
+- `Canvas_UI` (scene Main) đổi Overlay → Screen Space - Camera, Main Camera, plane distance 10. Lưu scene (lúc đó scene đang có thay đổi chưa lưu của người dùng: instance `Galaxy_L3` ở gốc (0,0,0) → cũng được lưu).
+- `GameplayScreen.cs`: thêm `tilePrefab`, `tileAnchors`, `tileWidthScale` 1.1, `tileSortingOrder` 10, `previewTiles`. Open → sinh (lần đầu) và đặt tile theo world rect của anchor; Close → ẩn; OnDestroy → huỷ. Property `Tiles` để gameplay gọi Tap/BeginHold/EndHold.
+- `Gameplay_Screen.prefab`: gán `Galaxy_L3`, anchors = PadBlue/PadPink; tắt Image của 2 pad (giữ RectTransform làm neo).
+- Render kiểm tra (Canvas Camera + tile world, tile phải giả lập giữ): đúng vị trí, vẽ trên nền. Console sạch.
+
+**Còn dở:**
+- Instance `Galaxy_L3` người dùng kéo vào gốc scene Main sẽ hiện giữa màn ở mọi screen — nên xoá nếu chỉ để thử.
+- Tile sorting order 10 > canvas → popup (vd. Pause) sau này sẽ nằm dưới tile; cần canvas popup riêng có sorting cao hơn.
+- Chưa test Play mode; chưa có input/logic nốt thật (bật `previewTiles` để xem demo).
+- Chưa commit.
+- **Cập nhật cùng ngày:** người dùng yêu cầu trả `Canvas_UI` về Screen Space - Overlay → đã đổi lại và lưu scene (scene khi đó có thay đổi chưa lưu của người dùng: `Galaxy_L3` nằm dưới một `Capsule` — cũng được lưu). `PlaceTile` chuyển góc pad (pixel màn hình) sang world qua `Camera.main.ScreenToWorldPoint` tại z = 0. Hệ quả: nền `Gameplay_Screen/Background` (UI, phủ kín) đang che tile world — cần tách nền ra world hoặc làm nền trong suốt.
+- **Cập nhật tiếp:** tách nền ra world. `GameplayScreen` thêm `backgroundSprite`, `backgroundSortingOrder` (-100); Open sinh/hiện `GameplayBackground` (SpriteRenderer phủ kín camera ortho, căn giữa, z = 1), Close ẩn, OnDestroy huỷ. Prefab: tắt `Background`, gán `bg_stage_v2`. Bản cũ: `Melody Duo/Temp/Gameplay_Screen_before_worldbg_*.prefab`. Render giả lập Overlay (nền world → tile → UI): đúng. Nền chỉ fit khi Open (đổi xoay/kích thước màn hình giữa chừng chưa cập nhật).
+
+## 2026-12-16 — Nhập gói hiệu ứng Galaxy L3 (tách lớp)
+**Yêu cầu:** lấy gói anim `Downloads/Galaxy-L3-Split` đưa vào dự án.
+
+**Đã làm:**
+- Chép `Assets/GalaxyL3Split` + `.meta` vào `Melody Duo/Assets/` (1324 file, ~17 MB, giữ nguyên GUID). Không đè file nào.
+- Chạy menu `Tools > Galaxy L3 > Build layered prefab` → `Assets/GalaxyL3Split/Galaxy_L3.prefab`. Đủ 10 lớp, không thiếu sprite; 7 hạt particle; 7 clip `.anim` trong `PreviewClips` đọc được.
+- Console không có lỗi biên dịch.
+
+**Còn dở:**
+- Chưa chạy thử Play mode (kéo prefab vào scene có camera 2D, bật `Preview Sequence`).
+- Chưa nối với gameplay: gọi `Tap()` / `BeginHold()` / `EndHold()`, hoặc tắt `automaticTime` rồi gọi `Advance(dt)` theo đồng hồ bài hát.
+- Prefab dùng SpriteRenderer, không phải UI Image: đặt trong Canvas UI cần camera/sorting phù hợp.
+- Chưa commit.
+
 ## 2026-12-14 — Result v2: "Song Complete!" / "Try Again!"
 **Yêu cầu:** làm màn kết quả theo 2 design mới (thắng / thua).
 
@@ -21,7 +113,7 @@
 - Chưa có code nào gọi `ResultScreen.Show`. `GameplayScreen.Finish` mới chỉ chuyển màn, nên luôn hiện trạng thái lưu trong prefab (thắng).
 - Coin pill của TopBar nằm bên trái và có nút +, còn design để bên phải, không có +.
 - Font chữ trong project khác font của design: đậm và tròn hơn.
-- Chưa commit.
+- Đã commit `b632032` và push nhánh `feature/ui-home`.
 
 ## 2026-12-14 — Action Phase v2, Gameplay v3, GameplayHUD mới
 **Yêu cầu:** đổi design Action Phase và Gameplay theo 2 ảnh mới; thanh GameplayHUD làm giống design.
@@ -56,7 +148,7 @@
 - Chưa có vòng tròn chạm ở đầu ngón tay (Action Phase).
 - Pad hồng của Action Phase hơi đỏ hơn design.
 - Pause và coin của Action Phase lấy từ lớp Common, chưa soát chung.
-- Chưa commit.
+- Đã commit `b632032` và push nhánh `feature/ui-home`.
 
 ## 2026-12-14 — BottomNav: thêm tab Home ở giữa (ảnh)
 **Yêu cầu:** bảo Codex design thêm nav Home ở giữa.
