@@ -1,5 +1,100 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-16 — Skin tile khác nhau cho từng làn
+**Yêu cầu:** dùng skin khác nhau cho 2 làn.
+
+**Đã làm:**
+- Người dùng đã đặt trong scene (chưa lưu) `GameplayWorld/BlackHole` (làn trái) và `GameplayWorld/Ice` (làn phải), mảng `tiles` trỏ đúng.
+- `TileSkinSelection`: bỏ `SelectedId` (PlayerPrefs `TileSkin`), thay bằng `Get(lane)` / `Set(lane, id)` (PlayerPrefs `TileSkin_<lane>`).
+- `GameplayScreen.SkinIdForLane(lane, current)`: lựa chọn của người chơi cho làn đó → skin của tile đặt trong scene → mặc định config. `ApplySkins` chỉ thay làn nào khác skin đó. Biên dịch sạch.
+
+- Play test (lần 2, sau khi MCP kết nối lại): object `BlackHole` trong scene đang tắt (activeSelf false) nên làn trái trống; bật lại (có Undo). Kết quả: trái BlackHole, phải Ice, đúng vị trí (-1.11/1.10, -2.30). Console sạch.
+
+**Còn dở:**
+- Scene Main chưa lưu (tile của người dùng + bật lại BlackHole); người dùng tự Ctrl+S.
+- Chưa có màn Customize gọi `TileSkinSelection.Set`.
+- Chưa commit.
+
+## 2026-12-16 — Dọn code thừa trong GameplayScreen
+**Yêu cầu:** Gameplay cũng có nhiều code không dùng, xoá đi.
+
+**Đã làm:**
+- `GameplayScreen.cs` (200 → 169 dòng): bỏ `laneSkinOverrides` (rỗng, mọi làn dùng skin người chơi chọn), `tileSortingOrder` + `previewTiles` + hàm `Configure` (prefab tile đã có `previewSequence` = 0; nền ở order -100 nên tile không cần order riêng), `SkinIdForLane`, nhánh kiểm tra loại Canvas trong `PlaceTile` (Canvas_UI luôn Overlay), `using UnityEngine.Rendering`. `ApplySkins` resolve skin một lần cho cả hai làn, chỉ `Resources.Load` khi cần thay.
+- Lưu lại `Gameplay_Screen.prefab` để xoá trường cũ còn sót (`backgroundSprite`, `backgroundSortingOrder`, `laneSkinOverrides`, `tileSortingOrder`, `previewTiles`). Bản cũ: `Melody Duo/Temp/Gameplay_Screen_before_cleanup_*.prefab`.
+- Giữ `Tiles` và `Finish()` (API cho gameplay thật, chưa ai gọi).
+- Play test: vào Gameplay, 2 tile đúng vị trí (-1.11/1.10, -2.30), scale 0.448, skin Galaxy; 6 s sau sang Result. Console sạch.
+
+**Còn dở:**
+- Trong scene, 2 tile của `GameplayWorld` đang tên `BlackHole` và `Ice` (đã đổi ngoài phiên); khi mở Gameplay bị thay bằng skin đang chọn (mặc định Galaxy), giữ nguyên tên.
+- Chưa commit.
+
+## 2026-12-16 — Dọn code thừa trong HomeScreen
+**Yêu cầu:** xoá đoạn code không dùng tới trong Home screen.
+
+**Đã làm:**
+- `HomeScreen.cs`: bỏ `OnClickSettings` và `OnClickAddCoin` (không nút nào gọi; Settings và coin thuộc TopBar). Trong `OnClickPlay` bỏ dòng bật tay `TopBarCommon.back` (thừa, vì `UIManager` gọi `TopBar.Refresh` theo cờ `back` của ActionPhase, đang bật). Bỏ `using UI.Common_Root`.
+- Kiểm tra 6 nút của `Home_Screen.prefab` vẫn trỏ đúng hàm; biên dịch không lỗi.
+
+**Còn dở:**
+- `OnClickPrevSong`, `OnClickNextSong`, `OnClickDifficulty` vẫn rỗng (TODO, có nút gọi nên giữ).
+- Chưa commit.
+
+## 2026-12-16 — TopBar: thêm nút Home
+**Yêu cầu:** thêm nút Home (nền vuông tím + ngôi nhà trắng) ở vị trí như nút Back, không thay Back.
+
+**Đã làm:**
+- Lưu mẫu `ArtSource/UI/_Design/btn_home_ref.png`. Codex vẽ thử nhưng dừng vì `Common/icon_home.png` đã tồn tại; icon cũ (30/11) khớp mẫu nên dùng lại, xoá đặc tả batch17, không ghi đè file nào.
+- `UIBase.cs`: thêm cờ `UIScreen.home`. `TopBarCommon`: trường `home`, `SetVisible(home, screen.home)`, `OnClickHome()` → `ChangeState(HomeScreen)`.
+- `TopBar.prefab`: `Left/HomeButton` nhân bản từ BackButton (cùng vị trí (0,-15), 104), icon `icon_home`, On Click → `OnClickHome`, ẩn mặc định. Bản cũ: `Melody Duo/Temp/TopBar_before_home_*.prefab`.
+- Phát hiện người dùng đã chỉnh TopBar sau lần trước: tắt HorizontalLayoutGroup của `Left`, xếp tay, Avatar 160, Settings vào `Left` → giữ nguyên; README cập nhật theo.
+
+**Còn dở:**
+- Chưa bật `home` ở màn nào (người dùng tự tick trên màn cần).
+- Chưa commit.
+
+## 2026-12-16 — TopBar: nút Back mới + Avatar
+**Yêu cầu:** đổi nút back và thêm avatar theo design `Neon Melody Duo Top Bar.png`.
+
+**Đã làm:**
+- Lưu design `ArtSource/UI/_Design/top_bar_v2.png`; đặc tả `_Specs/batch16_topbar_avatar.md`; Codex tạo `Common/icon_arrow_back` 128, `avatar_ring` 200, `avatar_default` 256 (nền kín, cố ý, `ui_art_check` báo "no transparency" là đúng). Tự tạo `Common/avatar_mask.png` (đĩa trắng 256, Python). Chép vào `Assets/Art/UI/Common/`, Reimport UI Sprites.
+- `UIBase.cs`: thêm cờ `UIScreen.avatar`. `TopBarCommon`: trường `avatar`, `SetVisible(avatar, screen.avatar)`, `OnClickAvatar()` (rỗng).
+- `TopBar.prefab`: thêm hàng `Left` (HorizontalLayoutGroup) chứa Back, Avatar, Coin, Gem; Back nền `btn_square_purple` 104 + mũi tên mới 72; `AvatarButton` (nhân bản từ SettingsButton) 104 với Mask 82 + Portrait + Ring 88. Back vẫn nối `OnClickBack`. Bản cũ: `Melody Duo/Temp/TopBar_before_avatar_*.prefab`.
+- Bật `avatar` cho Home, Shop, Event, Rank. Render 2 trạng thái (Avatar+Coin+Gem+Settings, Back+Coin+Gem+Settings): đúng. Console sạch.
+
+**Còn dở:**
+- Chưa có màn hồ sơ / chọn avatar; ảnh avatar là mặc định.
+- Panel kính dài và nốt nhạc trang trí trong design chưa làm (chỉ yêu cầu Back + Avatar).
+- Chưa commit.
+
+## 2026-12-16 — Tab Reward ở NavBar đổi thành Customize
+**Yêu cầu:** thay Reward ở navbar bằng tab Customize theo ảnh mẫu (bảng màu + cọ).
+
+**Đã làm:**
+- Lưu ảnh mẫu `ArtSource/UI/_Design/nav_customize_ref.png`; đặc tả `_Specs/batch15_nav_customize.md`; Codex tạo `ArtSource/UI/Home/nav_icon_customize.png` 160×160 (manifest cập nhật), `ui_art_check` OK. Chép vào `Assets/Art/UI/Home/`, chạy Reimport UI Sprites.
+- `NavBar.prefab`: `RewardButton` → `CustomizeButton`, icon mới, chữ "Customize" cỡ 38 (cỡ 44 rộng 210 px chạm mép tab 216 px). Bản cũ: `Melody Duo/Temp/NavBar_before_customize_*.prefab`.
+- `NavBarCommon`: `OnClickReward` → `OnClickCustomize` (chưa có màn); nối lại On Click trong prefab.
+- Render NavBar: đúng, chữ có lề. Console sạch.
+
+- Cập nhật cùng ngày: đổi chỗ Customize và Event → thứ tự Shop, Customize, Home, Event, Rank. Đổi thứ tự con trong `BottomNav`, `NavTabBar.tabs` (1 ↔ 3), tham số `Select` (Customize = 1, Event = 3); `selected` vẫn 2 (Home). Bản cũ: `Melody Duo/Temp/NavBar_before_swap_*.prefab`. Render đúng.
+
+**Còn dở:**
+- Chưa có màn Customize (dự kiến chọn skin tile → `TileSkinSelection.SelectedId`). `nav_icon_reward` vẫn giữ trong Art.
+- Chưa commit.
+
+## 2026-12-16 — Tile và nền gameplay đặt sẵn trong scene (GameplayWorld)
+**Yêu cầu:** hiển thị tile trong Hierarchy để xem; người dùng chọn đặt sẵn trong scene.
+
+**Đã làm:**
+- `Assets/Scripts/Gameplay/GameplayWorld.cs` (`[ExecuteAlways]`): `background`, `tiles`. Edit mode: dựng hình xem trước bằng cách gọi `Awake` của `TrioTilePlayer` qua reflection, đánh dấu `DontSave | NotEditable`, xoá ở OnDisable (vào Play có domain reload nên luôn sạch). Play: tự ẩn trong `Awake`.
+- `GameplayScreen.cs`: bỏ tự sinh nền/tile và trường `backgroundSprite`; tìm `GameplayWorld` (`FindObjectOfType(true)`), Open đổi skin từng làn nếu khác, hiện, fit nền, đặt tile; Close ẩn.
+- Scene Main: thêm `GameplayWorld` (Background, Tile_L, Tile_R = instance `Resources/Tiles/Galaxy`). Lưu scene (kèm thay đổi người dùng đã làm: xoá `Capsule` + `Galaxy_L3` thử nghiệm). Kiểm tra file scene: không lưu `Visual`, không còn tham chiếu Galaxy cũ.
+- Chụp Main Camera ở Edit mode: thấy nền + 2 tile Galaxy. Console sạch.
+
+**Còn dở:**
+- Instance trong scene tham chiếu prefab Galaxy → texture Galaxy luôn nạp cùng scene (≈ 2 MB nén) đến khi đổi skin.
+- Chưa test Play mode; chưa có UI chọn skin; chưa đo hiệu năng.
+- Chưa commit.
+
 ## 2026-12-16 — Gameplay dùng Tile Trio theo config skin; xoá Galaxy độc lập; Sprite Atlas
 **Yêu cầu:** làm 3 bước: chuyển Gameplay sang `TrioTilePlayer` + config skin, xoá 2 gói Galaxy độc lập, nén ASTC + atlas.
 
@@ -12,10 +107,10 @@
 - Render Gameplay giả lập (làn trái Fire, phải Ice nạp từ Resources qua config): đúng. Console sạch.
 
 **Còn dở:**
-- Người dùng lưu scene Main (Ctrl+S) để bỏ tham chiếu prefab Galaxy cũ.
+- Người dùng lưu scene Main (Ctrl+S) để bỏ tham chiếu prefab Galaxy cũ. `Main.unity` không đưa vào commit vì bản trên đĩa còn `Capsule` + `Galaxy_L3` trỏ tới prefab đã xoá.
 - Chưa có UI chọn skin (Shop/Settings) → gán `TileSkinSelection.SelectedId`.
 - Chưa test Play mode và đo hiệu năng trên máy (≈ 100–140 renderer/tile).
-- Chưa commit.
+- Đã commit `c6dd8d6` và push nhánh `feature/ui-home` (gồm cả các mục 2026-12-16 phía dưới).
 
 ## 2026-12-16 — Cập nhật Tile Trio lên 4 skin (thêm Galaxy)
 **Yêu cầu:** check gói `Downloads/Tile-Trio-L3-4Skins`.

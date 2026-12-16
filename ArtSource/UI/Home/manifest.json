@@ -243,5 +243,12 @@
     "height": 160,
     "has_alpha": true,
     "notes": "Glossy pink-roofed house with a yellow music note on a golden door"
+  },
+  {
+    "file": "nav_icon_customize.png",
+    "width": 160,
+    "height": 160,
+    "has_alpha": true,
+    "notes": "Glossy peach palette with five paint colors, thumb hole and golden paintbrush."
   }
 ]

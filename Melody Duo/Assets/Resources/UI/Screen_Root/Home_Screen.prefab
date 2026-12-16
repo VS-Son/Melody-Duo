@@ -1977,6 +1977,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   commons: 0100000000000000
   back: 0
+  avatar: 1
   coin: 1
   gem: 1
   setting: 1
@@ -2074,7 +2075,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7452432014772341670
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3349,7 +3350,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6531234802479381517
 RectTransform:
   m_ObjectHideFlags: 0

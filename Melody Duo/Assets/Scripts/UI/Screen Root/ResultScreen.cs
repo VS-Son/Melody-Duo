@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using TMPro;
 using UI.Base;
+using UI.Common_Root;
 using UI.Core;
 using UI.State;
 using UnityEngine;
@@ -56,9 +57,17 @@ namespace UI.Screen_Root
             cleared = true, stars = 3, score = 1024580, bestScore = 982340, progress = 0.42f, coinReward = 150, isNewRecord = true
         };
 
-        public void OnClickNext() => UIStateMachine.ChangeState(UIScreenType.ActionPhaseScreen);
+        public void OnClickMoreSong()
+        {
+            UIStateMachine.ChangeState(UIScreenType.SongsScreen);
+            UIManager.GetCommon<TopBarCommon>().home.gameObject.SetActive(true);
+            UIManager.GetCommon<TopBarCommon>().back.gameObject.SetActive(false);
+        }
 
-        public void OnClickRetry() => UIStateMachine.ChangeState(UIScreenType.GameplayScreen);
+        public void OnClickRetry()
+        {
+            UIStateMachine.ChangeState(UIScreenType.ActionPhaseScreen);
+        }
 
         public void OnClickAllSongs() => UIStateMachine.ChangeState(UIScreenType.SongsScreen);
 
