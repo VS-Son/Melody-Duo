@@ -9,6 +9,8 @@ namespace UI.Common_Root
     public class TopBarCommon : UICommon
     {
          public Button back;
+         public Button home;
+         [SerializeField] private Button avatar;
         [SerializeField] private Button coinCounter;
         [SerializeField] private Button setting;
         [SerializeField] private Button gem;
@@ -21,6 +23,8 @@ namespace UI.Common_Root
         public override void Refresh(UIScreen screen)
         {
             SetVisible(back, screen.back);
+            SetVisible(home, screen.home);
+            SetVisible(avatar, screen.avatar);
             SetVisible(coinCounter, screen.coin);
             SetVisible(gem, screen.gem);
             SetVisible(setting, screen.setting);
@@ -28,6 +32,13 @@ namespace UI.Common_Root
         }
 
         public void OnClickBack() => UIStateMachine.BackState();
+
+        public void OnClickHome() => UIStateMachine.ChangeState(UIScreenType.HomeScreen);
+
+        // No profile screen yet.
+        public void OnClickAvatar()
+        {
+        }
 
         private static void SetVisible(Component target, bool visible)
         {

@@ -393,9 +393,9 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5499059295137653612}
-  - {fileID: 2881841288168548088}
-  - {fileID: 88529245717556252}
   - {fileID: 2835850366755799381}
+  - {fileID: 88529245717556252}
+  - {fileID: 2881841288168548088}
   - {fileID: 6280201700344568460}
   m_Father: {fileID: 3490678464046908000}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -483,12 +483,12 @@ MonoBehaviour:
   tabs:
   - highlight: {fileID: 4017011249699843733}
     divider: {fileID: 2114260538948531763}
-  - highlight: {fileID: 869693380172947707}
-    divider: {fileID: 725152197747584481}
-  - highlight: {fileID: 6165891768955827520}
-    divider: {fileID: 6903693861824363951}
   - highlight: {fileID: 948962594117329485}
     divider: {fileID: 5856483368333606437}
+  - highlight: {fileID: 6165891768955827520}
+    divider: {fileID: 6903693861824363951}
+  - highlight: {fileID: 869693380172947707}
+    divider: {fileID: 725152197747584481}
   - highlight: {fileID: 3266506397108260554}
     divider: {fileID: 0}
   selected: 2
@@ -705,7 +705,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 1
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -1671,7 +1671,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 30c3e09367f3c6944b5b6c51d7726cf6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6034cf8bf0d15844bad9c19b2ea1d943, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2398,7 +2398,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reward
+  m_text: Customize
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1b91999346059cc46a58d6607c9e8d6d, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e53a9d3b30319314abd321223f5edf52, type: 2}
@@ -2425,8 +2425,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 38
+  m_fontSizeBase: 38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2481,7 +2481,7 @@ GameObject:
   - component: {fileID: 6175569059443247490}
   - component: {fileID: 5564826212902128257}
   m_Layer: 5
-  m_Name: RewardButton
+  m_Name: CustomizeButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2581,14 +2581,14 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 3
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 5936947735786668104}
         m_TargetAssemblyTypeName: UI.Common_Root.NavBarCommon, Assembly-CSharp
-        m_MethodName: OnClickReward
+        m_MethodName: OnClickCustomize
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

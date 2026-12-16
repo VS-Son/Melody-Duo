@@ -37,19 +37,18 @@ namespace Gameplay
         }
     }
 
-    /// <summary>The player's chosen tile skin, persisted in PlayerPrefs.</summary>
+    /// <summary>The player's chosen tile skin per lane (0 = left, 1 = right), persisted in PlayerPrefs.</summary>
     public static class TileSkinSelection
     {
-        private const string PrefKey = "TileSkin";
+        private const string PrefKey = "TileSkin_";
 
-        public static string SelectedId
+        /// <summary>Skin id chosen for a lane; empty = keep the tile placed in the scene.</summary>
+        public static string Get(int lane) => PlayerPrefs.GetString(PrefKey + lane, string.Empty);
+
+        public static void Set(int lane, string skinId)
         {
-            get => PlayerPrefs.GetString(PrefKey, string.Empty);
-            set
-            {
-                PlayerPrefs.SetString(PrefKey, value ?? string.Empty);
-                PlayerPrefs.Save();
-            }
+            PlayerPrefs.SetString(PrefKey + lane, skinId ?? string.Empty);
+            PlayerPrefs.Save();
         }
     }
 }

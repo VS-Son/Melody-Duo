@@ -236,10 +236,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   commons: 00000000
-  back: 1
+  back: 0
+  home: 1
+  avatar: 0
   coin: 1
   gem: 1
-  setting: 0
+  setting: 1
   gameplayHUD: 0
   leftPad: {fileID: 5441264655236181810}
   rightPad: {fileID: 6262222794448582881}

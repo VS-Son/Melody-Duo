@@ -30,6 +30,8 @@ namespace UI.Base
 
         public UICommonType[] Commons => commons ?? Array.Empty<UICommonType>();
         [Header("Top Bar Visible")] public bool back;
+        public bool home;
+        public bool avatar;
         public bool coin;
         public bool gem;
         public bool setting;

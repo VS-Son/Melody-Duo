@@ -411,5 +411,26 @@
     "height": 40,
     "has_alpha": true,
     "notes": "Glossy pink fill. 9-slice L/R/T/B 20/20/12/12 px."
+  },
+  {
+    "file": "icon_arrow_back.png",
+    "width": 128,
+    "height": 128,
+    "has_alpha": true,
+    "notes": "White back arrow with soft violet shadow"
+  },
+  {
+    "file": "avatar_ring.png",
+    "width": 200,
+    "height": 200,
+    "has_alpha": true,
+    "notes": "Glossy lilac ring, 196 px outer diameter, 10 px rim"
+  },
+  {
+    "file": "avatar_default.png",
+    "width": 256,
+    "height": 256,
+    "has_alpha": false,
+    "notes": "Opaque square portrait for circular masking"
   }
 ]

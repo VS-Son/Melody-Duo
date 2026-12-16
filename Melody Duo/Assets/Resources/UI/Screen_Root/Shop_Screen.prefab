@@ -65,6 +65,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   commons: 0000000001000000
   back: 0
+  avatar: 1
   coin: 1
   gem: 1
   setting: 1
