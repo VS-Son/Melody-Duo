@@ -11,9 +11,9 @@
 - Play test (lần 2, sau khi MCP kết nối lại): object `BlackHole` trong scene đang tắt (activeSelf false) nên làn trái trống; bật lại (có Undo). Kết quả: trái BlackHole, phải Ice, đúng vị trí (-1.11/1.10, -2.30). Console sạch.
 
 **Còn dở:**
-- Scene Main chưa lưu (tile của người dùng + bật lại BlackHole); người dùng tự Ctrl+S.
+- Người dùng đã lưu scene: làn trái BlackHole, làn phải Fire (đổi từ Ice).
 - Chưa có màn Customize gọi `TileSkinSelection.Set`.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Dọn code thừa trong GameplayScreen
 **Yêu cầu:** Gameplay cũng có nhiều code không dùng, xoá đi.
@@ -26,7 +26,7 @@
 
 **Còn dở:**
 - Trong scene, 2 tile của `GameplayWorld` đang tên `BlackHole` và `Ice` (đã đổi ngoài phiên); khi mở Gameplay bị thay bằng skin đang chọn (mặc định Galaxy), giữ nguyên tên.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Dọn code thừa trong HomeScreen
 **Yêu cầu:** xoá đoạn code không dùng tới trong Home screen.
@@ -37,7 +37,7 @@
 
 **Còn dở:**
 - `OnClickPrevSong`, `OnClickNextSong`, `OnClickDifficulty` vẫn rỗng (TODO, có nút gọi nên giữ).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — TopBar: thêm nút Home
 **Yêu cầu:** thêm nút Home (nền vuông tím + ngôi nhà trắng) ở vị trí như nút Back, không thay Back.
@@ -50,7 +50,7 @@
 
 **Còn dở:**
 - Chưa bật `home` ở màn nào (người dùng tự tick trên màn cần).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — TopBar: nút Back mới + Avatar
 **Yêu cầu:** đổi nút back và thêm avatar theo design `Neon Melody Duo Top Bar.png`.
@@ -64,7 +64,7 @@
 **Còn dở:**
 - Chưa có màn hồ sơ / chọn avatar; ảnh avatar là mặc định.
 - Panel kính dài và nốt nhạc trang trí trong design chưa làm (chỉ yêu cầu Back + Avatar).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Tab Reward ở NavBar đổi thành Customize
 **Yêu cầu:** thay Reward ở navbar bằng tab Customize theo ảnh mẫu (bảng màu + cọ).
@@ -79,7 +79,7 @@
 
 **Còn dở:**
 - Chưa có màn Customize (dự kiến chọn skin tile → `TileSkinSelection.SelectedId`). `nav_icon_reward` vẫn giữ trong Art.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Tile và nền gameplay đặt sẵn trong scene (GameplayWorld)
 **Yêu cầu:** hiển thị tile trong Hierarchy để xem; người dùng chọn đặt sẵn trong scene.
@@ -93,7 +93,7 @@
 **Còn dở:**
 - Instance trong scene tham chiếu prefab Galaxy → texture Galaxy luôn nạp cùng scene (≈ 2 MB nén) đến khi đổi skin.
 - Chưa test Play mode; chưa có UI chọn skin; chưa đo hiệu năng.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Gameplay dùng Tile Trio theo config skin; xoá Galaxy độc lập; Sprite Atlas
 **Yêu cầu:** làm 3 bước: chuyển Gameplay sang `TrioTilePlayer` + config skin, xoá 2 gói Galaxy độc lập, nén ASTC + atlas.
@@ -124,7 +124,7 @@
 - `GameplayScreen` vẫn dùng `GalaxyL3Split.GalaxyL3Player` → đổi sang `TileTrioL3.TrioTilePlayer` + chọn skin theo config.
 - Xoá 2 gói Galaxy độc lập (`GalaxyL3Split`, `GalaxyL3Optimized`) khi đã chuyển xong (cần hỏi người dùng).
 - Nén ASTC + Sprite Atlas mỗi skin; đo hiệu năng trên máy.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Nhập gói Tile Trio L3 (Lửa, Băng, Hố Đen)
 **Yêu cầu:** check gói `Downloads/Tile-Trio-L3` (3 skin tile mới).
@@ -138,7 +138,7 @@
 - Galaxy chưa cùng khuôn (`GalaxyLayerPlayer`, Motion.json 5 số/mẫu) với Trio (`TrioTilePlayer`, 6 số/mẫu) → nên nhờ art xuất Galaxy theo định dạng Trio.
 - `GameplayScreen` vẫn dùng Galaxy bản cũ; chưa có cấu hình chọn skin.
 - Ảnh chưa nén, chưa có Sprite Atlas; chưa đo hiệu năng trên máy (≈100 renderer/tile).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Kiểm tra gói Galaxy L3 Optimized
 **Yêu cầu:** check bản tối ưu art gửi lại (`Downloads/Galaxy-L3-Optimized`) sau khi góp ý số frame.
@@ -153,7 +153,7 @@
 - `GameplayScreen` vẫn dùng gói cũ (`GalaxyL3Player`); chưa chuyển sang bản tối ưu, chưa xoá gói cũ.
 - Ảnh vẫn chưa nén (`textureCompression: 0`), chưa có Sprite Atlas.
 - Bản mới nhiều renderer hơn (33 track chuyển động) → cần đo trên máy.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-16 — Tile Galaxy cho Gameplay (ngoài Canvas)
 **Yêu cầu:** thay 2 tile Gameplay thành Galaxy; tile là object gameplay, không phải UI.
@@ -169,7 +169,7 @@
 - Instance `Galaxy_L3` người dùng kéo vào gốc scene Main sẽ hiện giữa màn ở mọi screen — nên xoá nếu chỉ để thử.
 - Tile sorting order 10 > canvas → popup (vd. Pause) sau này sẽ nằm dưới tile; cần canvas popup riêng có sorting cao hơn.
 - Chưa test Play mode; chưa có input/logic nốt thật (bật `previewTiles` để xem demo).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 - **Cập nhật cùng ngày:** người dùng yêu cầu trả `Canvas_UI` về Screen Space - Overlay → đã đổi lại và lưu scene (scene khi đó có thay đổi chưa lưu của người dùng: `Galaxy_L3` nằm dưới một `Capsule` — cũng được lưu). `PlaceTile` chuyển góc pad (pixel màn hình) sang world qua `Camera.main.ScreenToWorldPoint` tại z = 0. Hệ quả: nền `Gameplay_Screen/Background` (UI, phủ kín) đang che tile world — cần tách nền ra world hoặc làm nền trong suốt.
 - **Cập nhật tiếp:** tách nền ra world. `GameplayScreen` thêm `backgroundSprite`, `backgroundSortingOrder` (-100); Open sinh/hiện `GameplayBackground` (SpriteRenderer phủ kín camera ortho, căn giữa, z = 1), Close ẩn, OnDestroy huỷ. Prefab: tắt `Background`, gán `bg_stage_v2`. Bản cũ: `Melody Duo/Temp/Gameplay_Screen_before_worldbg_*.prefab`. Render giả lập Overlay (nền world → tile → UI): đúng. Nền chỉ fit khi Open (đổi xoay/kích thước màn hình giữa chừng chưa cập nhật).
 
@@ -185,7 +185,7 @@
 - Chưa chạy thử Play mode (kéo prefab vào scene có camera 2D, bật `Preview Sequence`).
 - Chưa nối với gameplay: gọi `Tap()` / `BeginHold()` / `EndHold()`, hoặc tắt `automaticTime` rồi gọi `Advance(dt)` theo đồng hồ bài hát.
 - Prefab dùng SpriteRenderer, không phải UI Image: đặt trong Canvas UI cần camera/sorting phù hợp.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-14 — Result v2: "Song Complete!" / "Try Again!"
 **Yêu cầu:** làm màn kết quả theo 2 design mới (thắng / thua).
@@ -318,7 +318,7 @@
 - Carousel chỉ là hình tĩnh, chưa có logic đổi bài, chưa đổ dữ liệu bài, coin, best score.
 - Nút vuông tím (`btn_square_purple`) trông tròn hơn design. Bìa hai bên chưa nghiêng phối cảnh như design (chỉ bóp ngang 0.86).
 - Người dùng đã tự xoá `TopBar` khỏi Home. Kiểu nút Settings mới (nền `btn_square_purple` 104x104, `icon_settings` 66x66 ở giữa) đã chuyển sang `SettingsButton` của `Resources/UI/Common_Root/TopBar.prefab`. Bản trước khi sửa: `Melody Duo/Temp/TopBar_before_settings_222440.prefab`.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — Toggle cũng gán trong Inspector, hết AddListener
 **Yêu cầu:** đổi luôn toggle sang cách gán trong Inspector.
@@ -335,7 +335,7 @@
 
 **Còn dở:**
 - Lưu scene Main.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — Mọi nút còn lại chuyển sang gán trong Inspector, xoá AddListener
 **Yêu cầu:** sửa các nút còn lại theo cùng kiểu (`On Click ()` → gốc màn → `OnClickXxx`) và xoá cách cũ.
@@ -369,7 +369,7 @@
 
 **Còn dở:**
 - Lưu scene Main.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — Nút chuyển màn: kéo gốc màn vào On Click (), chọn hàm OnClickXxx
 **Yêu cầu:** không thích cách gắn component `ScreenButton` lên từng nút. Muốn dùng `On Click ()` của Button: kéo object vào ô Object rồi chọn hàm.
@@ -387,7 +387,7 @@
 
 **Còn dở:**
 - Lưu scene Main (từ các phiên trước).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — ScreenButton gán trong Inspector thay cho AddListener
 **Yêu cầu:** nút chuyển màn không gọi `AddListener` trong code nữa mà gán thẳng trong Inspector.
@@ -407,7 +407,7 @@
 
 **Còn dở:**
 - Lưu scene Main (từ phiên trước).
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — Giảm đậm highlight, tách NavBar thành UI Common
 **Yêu cầu:** giảm độ đậm của dải sáng trên highlight; tách navbar thành common riêng. Người dùng chọn cách "lớp UI Common" (UIManager quản lý), không chọn cách "prefab lồng trong màn".
@@ -429,7 +429,7 @@
 
 **Còn dở:**
 - Lưu scene Main.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-10 — Highlight BottomNav: chuyển dải sáng lên mép trên, đậm hơn
 **Yêu cầu:** bỏ dải sáng ở mép dưới của highlight; mép trên làm giống dải sáng dưới nhưng đậm hơn.
@@ -495,7 +495,7 @@
 
 **Còn dở:**
 - Chưa có hiệu ứng chuyển highlight (đang bật/tắt ngay). Màn Reward chưa có.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-09 — Điền ScreenUIConfig, tách class config ra file riêng
 **Yêu cầu:** điền nốt `Assets/Config/ScreenUIConfig.asset`.
@@ -557,7 +557,7 @@
 
 **Còn dở:**
 - Người dùng đang tự code `UIManager`.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-03 — Bỏ UIBuilder, xoá UI trong scene Main
 **Yêu cầu:** xoá hết UI trong scene Main và bỏ UIBuilder; người dùng tự code hệ thống quản lý UI mới.
@@ -616,7 +616,7 @@
 - "Drag" (kéo nút chạm vào gameplay) chưa có, hiện chỉ cần giữ.
 - Máy 4:3: vạch neon của bục chưa chạy hết bề ngang.
 - Băng gợi ý tối hơn design một chút.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-12-03 — Lớp UI Common trên Canvas
 **Yêu cầu:** tách TopBar, HUD, Header ra khỏi các màn, đưa vào lớp UI Common mà người dùng đã thêm trên Canvas.
@@ -750,7 +750,7 @@
 - Các màn còn lại: Songs, Gameplay, Level Complete, Shop, Settings, Event, Rank. Ảnh dùng chung cho các màn này phần lớn đã có trong bộ Common. Cần thêm ảnh bìa bài hát, nền gameplay, làn nhạc, hiệu ứng "Perfect", cụm 3 sao kết quả, hộp quà shop, đĩa nhạc event, huy hiệu rank 1-2-3.
 - Chưa có code điều khiển màn hình (chuyển màn, nút bấm, chạy thanh loading).
 - Logo ghi "Duet Tiles" theo design, còn tên dự án là Melody Duo. Chờ người dùng chốt.
-- Chưa commit.
+- Đã commit + push `0a8839b` (feature/ui-home).
 
 ## 2026-11-30 — Kết nối Codex với Claude để dựng UI
 **Yêu cầu:** chạy Codex để phối hợp với Claude khi dựng UI.
