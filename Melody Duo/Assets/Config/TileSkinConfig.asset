@@ -82,7 +82,7 @@ MonoBehaviour:
     resourcePath: Tiles/BlackHole
     icon: {fileID: 21300000, guid: b098ee273476db2489ef80d7d2909345, type: 3}
     idlePath: 
-    unlock: 3
+    unlock: 0
     unlockValue: 12
     tier: 1
     levels:
