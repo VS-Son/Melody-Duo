@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2552295142836544728}
   - component: {fileID: 4045887168892133523}
   - component: {fileID: 5774559535226694005}
+  - component: {fileID: 5895219196177988897}
   m_Layer: 5
   m_Name: SongRow
   m_TagString: Untagged
@@ -102,6 +103,34 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5895219196177988897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 945384950371675755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a55d42011222e7b498f581d1b77c7c7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cellIdentifier: SongRow
+  cover: {fileID: 9211352138544449124}
+  title: {fileID: 412233924046923291}
+  stars:
+  - {fileID: 8421335883793313909}
+  - {fileID: 3202539895621316287}
+  - {fileID: 1497463010666883047}
+  - {fileID: 7884122260805320868}
+  starOn: {fileID: 21300000, guid: 0561dbad39eed75479fae2d352db5c12, type: 3}
+  starOff: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
+  favoriteIcon: {fileID: 411769289253028740}
+  favoriteOn: {fileID: 21300000, guid: 52c50c6771221e941981f838db4dbdc4, type: 3}
+  favoriteOff: {fileID: 21300000, guid: 38c13303195d01542ad4bf8c8dfa91d0, type: 3}
+  badge: {fileID: 6119765611100438889}
+  adsBadge: {fileID: 21300000, guid: 05b21ab92a3619f47b2022affdde5619, type: 3}
+  currencyBadge: {fileID: 21300000, guid: e4b4f85ce84785c42b4908f9c53d0cd7, type: 3}
 --- !u!1 &1605041374689374774
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,7 +241,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
@@ -355,7 +384,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 411769289253028740}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5895219196177988897}
+        m_TargetAssemblyTypeName: UI.Widgets.SongRowView, Assembly-CSharp
+        m_MethodName: OnClickFavorite
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1824901772901231311
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,6 +463,81 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &2448923919092319552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 450806155850062227}
+  - component: {fileID: 3253008457062211477}
+  - component: {fileID: 6119765611100438889}
+  m_Layer: 5
+  m_Name: Badge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &450806155850062227
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2448923919092319552}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1623104123058732221}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -8, y: -8}
+  m_SizeDelta: {x: 64, y: 64}
+  m_Pivot: {x: 1, y: 1}
+--- !u!222 &3253008457062211477
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2448923919092319552}
+  m_CullTransparentMesh: 1
+--- !u!114 &6119765611100438889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2448923919092319552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 05b21ab92a3619f47b2022affdde5619, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2515128578994812414
 GameObject:
   m_ObjectHideFlags: 0
@@ -1076,7 +1192,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1058536107918226643}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5895219196177988897}
+        m_TargetAssemblyTypeName: UI.Widgets.SongRowView, Assembly-CSharp
+        m_MethodName: OnClickPlay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8123771476885486945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1106,7 +1234,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 450806155850062227}
   m_Father: {fileID: 813640147990580595}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}

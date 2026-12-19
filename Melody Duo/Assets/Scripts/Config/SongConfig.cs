@@ -53,6 +53,49 @@ namespace MelodyDuo.Config
     [CreateAssetMenu(fileName = "SongConfig", menuName = "ScriptableObjects/SongConfig")]
     public class SongConfig : SheetTable<SongData>
     {
+        // Not from the sheet: kept when the rows are updated.
+        [Header("Game side (not from the sheet)")]
+        [Tooltip("Shown until the songs have their own cover art (SongData.imagePreview); picked per song id so a song always gets the same one on every screen.")]
+        public Sprite[] placeholderCovers;
+        [Tooltip("Name of each difficulty value (index = SongData.difficulty).")]
+        public string[] difficultyNames = { "Easy", "Normal", "Hard", "Expert", "Master" };
+
+        /// <summary>Songs the player can pick: not the tutorial, not disabled. Sheet order.</summary>
+        public static bool IsListed(SongData song) => song != null && !song.disable && !song.tutorial;
+
+        /// <summary>The song for an id, or the first listed song when the id is empty or not listed.</summary>
+        public SongData Resolve(string id)
+        {
+            var song = Find(id);
+            if (IsListed(song)) return song;
+            foreach (var s in rows)
+                if (IsListed(s)) return s;
+            return null;
+        }
+
+        /// <summary>The listed song before (step -1) or after (step +1) a song, wrapping around.</summary>
+        public SongData Neighbour(SongData song, int step)
+        {
+            var listed = rows.FindAll(IsListed);
+            if (listed.Count == 0) return null;
+            var i = Mathf.Max(0, listed.IndexOf(song));
+            return listed[((i + step) % listed.Count + listed.Count) % listed.Count];
+        }
+
+        public Sprite CoverFor(SongData song)
+        {
+            if (song == null || placeholderCovers == null || placeholderCovers.Length == 0) return null;
+            // Stable across runs (string.GetHashCode is not guaranteed to be).
+            var hash = 0;
+            foreach (var c in song.id) hash = hash * 31 + c;
+            return placeholderCovers[(hash & int.MaxValue) % placeholderCovers.Length];
+        }
+
+        public string DifficultyName(SongData song) =>
+            song != null && difficultyNames != null && difficultyNames.Length > 0
+                ? difficultyNames[Mathf.Clamp(song.difficulty, 0, difficultyNames.Length - 1)]
+                : string.Empty;
+
         public SongData Find(string id)
         {
             foreach (var song in rows)

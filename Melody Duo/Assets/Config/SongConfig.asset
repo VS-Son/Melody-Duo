@@ -3739,3 +3739,15 @@ MonoBehaviour:
     isFullTutorialSong: 0
     price: 1
     revision: 0
+  placeholderCovers:
+  - {fileID: 21300000, guid: 391b790d1215e2341bb9a9ea983bfdfa, type: 3}
+  - {fileID: 21300000, guid: 8e289c2c0e4568e46b2ff2990a3cc9c6, type: 3}
+  - {fileID: 21300000, guid: cb4e1b1b92d010f4bba6b06bc4251075, type: 3}
+  - {fileID: 21300000, guid: e96a9f93b14f0ec42ac52bdf3e6f85c2, type: 3}
+  - {fileID: 21300000, guid: 53196b59f666c7d4781f4f163f14d41b, type: 3}
+  difficultyNames:
+  - Easy
+  - Normal
+  - Hard
+  - Expert
+  - Master
