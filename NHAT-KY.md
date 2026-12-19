@@ -1,5 +1,40 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-20 — Đồng bộ thông tin bài ở Home và Action Phase
+**Yêu cầu:** đồng bộ song info ở Home, Action Phase.
+
+**Đã làm:**
+- `UI/Widgets/SongInfoView` (dùng chung): tên, ca sĩ, bìa, độ khó, Best Score, sao của bài đang chọn (`SongPrefs.Selected`, chưa chọn thì bài đầu danh sách); tự cập nhật khi đổi bài (`SongPrefs.SelectedChanged`). Gắn ở `Home_Screen/SafeArea` và `ActionPhase_Screen/SafeArea/SongCard`. Tên, ca sĩ quá dài thì "…".
+- `HomeScreen`: bìa trái/phải carousel = bài trước/sau; `OnClickPrevSong/NextSong` đổi bài (vòng quanh; 2 nút đang tắt trong prefab); Play lưu bài đang hiện.
+- `SongConfig`: thêm `placeholderCovers` (5 bìa mẫu, chuyển từ `SongsScreen`), `difficultyNames` (0 Easy, 1 Normal, 2 Hard, 3 Expert, 4 Master), `IsListed`, `Resolve`, `Neighbour`, `CoverFor`, `DifficultyName`. Các field này không bị ghi đè khi Update từ sheet.
+- `SongPrefs`: `SelectedChanged`, `BestScore`, `BestStars`, `SubmitResult` (Result screen sẽ gọi). Chưa có kết quả nên Best Score 0, sao rỗng.
+- Play test: Home hiện bài đã chọn; Next/Prev đổi bài, vòng về cuối; chọn "death bed" ở Songs → Action Phase và Home cùng hiện bài đó, cùng bìa; console sạch. Lúc test lỡ xoá `SelectedSong` của người dùng (`NoBatidao_full`) rồi đã ghi lại.
+
+**Còn dở:** Result chưa gọi `SubmitResult`; dropdown độ khó chưa làm; ca sĩ dài bị cắt ở Action Phase ("Original by Po…"). Đã commit + push `7d96cd9`, `36cbdf0` (feature/ui-home).
+
+## 2026-12-20 — Danh sách Songs dùng EnhancedScroller (tái sử dụng dòng)
+**Yêu cầu:** dùng thư viện EnhancedScroller v2 (lấy từ project Triple Clean Master) thay list. Người dùng đã mua gói; quyết định đưa thẳng vào repo, không bỏ khỏi Git như MidiPlayer.
+
+**Đã làm:**
+- Chép phần lõi `EnhancedScroller v2` 2.27.0 (5 file `.cs` + readme, ChangeLog, giữ `.meta` gốc) vào `Assets/Plugins/EnhancedScroller v2/`; không chép Demos/Tutorials/Documentation.
+- `SongRowView` kế thừa `EnhancedScrollerCellView` (`cellIdentifier` = SongRow, `RefreshCellView` cập nhật tim). `SongsScreen` cài `IEnhancedScrollerDelegate`; đổi tab = `ReloadData`; bỏ tim trong tab Favorite giữ vị trí cuộn.
+- `Songs_Screen.prefab`: `List` thêm `EnhancedScroller` (spacing 36, padding trên 10 dưới 40 như cũ), `RectMask2D`, Image trong suốt để kéo ở khoảng trống; bỏ `Viewport`, `Content` để trống (scroller tự tạo Container).
+- Play test: 112 bài nhưng chỉ tạo 6 dòng; nhảy tới giữa/cuối danh sách vẫn 6 dòng; tim, tab Favorite/Hot/All đúng; mở lại màn 17 ms, đổi tab ~6 ms; console sạch. Đã xoá tim tạo lúc test.
+
+**Còn dở:** lần mở màn đầu tiên vẫn ~200 ms trong Editor, gần như không đổi so với trước (178 ms) → chi phí nằm ở tải lần đầu (ảnh bìa, font, dựng màn), không phải số dòng; có thể tải sẵn màn Songs như Gameplay. Đã commit + push `7d96cd9`, `36cbdf0` (feature/ui-home).
+
+## 2026-12-20 — Màn Songs đọc danh sách từ SongConfig
+**Yêu cầu:** cho màn Songs đọc danh sách từ SongConfig.
+
+**Đã làm:**
+- `SongsScreen`: sinh dòng từ `SongConfig` (bỏ bài `tutorial` và `disable` → 112 bài), dòng tạo một lần rồi dùng lại khi đổi tab. Tab All / Hot (`label` hot, superHot) / Favorite; Search tạm hiện tất cả (TODO). Bấm Play → `SongPrefs.Selected` = id rồi sang Action Phase.
+- `UI/Widgets/SongRowView` (gắn vào `SongRow.prefab`): tên (quá dài thì "…"), sao = `difficulty` + 1 (tối đa 4), tim yêu thích, huy hiệu trên bìa (video = Ads, ổ khoá = Currency, Free không có). Nút trong prefab gọi `OnClickPlay` / `OnClickFavorite` (persistent listener).
+- `Gameplay/SongPrefs`: yêu thích (`SongFavorite_<id>`), bài đã chọn (`SelectedSong`).
+- `Songs_Screen.prefab`: bỏ 5 dòng mẫu; 5 bìa của chúng thành `placeholderCovers` (chọn theo id, cố định mỗi bài) cho tới khi có ảnh bìa thật (`imagePreview`).
+- Play test: 112 dòng, Hot 3, tim bật/tắt, tab Favorite bỏ bài ngay khi bỏ tim, Play lưu id và sang Action Phase; console sạch. Đã xoá yêu thích và `SelectedSong` tạo lúc test.
+
+**Còn dở:** lần mở đầu mất ~178 ms trong Editor (tạo 112 dòng) — nên đổi sang danh sách tái sử dụng (chỉ tạo dòng đang thấy). Chưa kiểm tra khoá bài (Ads/Currency) khi bấm Play; Gameplay chưa dùng `SongPrefs.Selected`; chưa có ảnh bìa thật; Home vẫn hiện bài mẫu. Đã commit + push `7d96cd9`, `36cbdf0` (feature/ui-home).
+
 ## 2026-12-20 — Thêm thư viện MIDI (Maestro MPTK Free) và PlayerPrefs Editor
 **Yêu cầu:** người dùng thêm 2 thư viện, commit push cho gọn.
 
