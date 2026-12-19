@@ -1,0 +1,1900 @@
+fileFormatVersion: 2
+guid: b6568f5719caead4ca511ec5c9a78357
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e59350c99b701b0800000000000000
+      internalID: -5690375524405649919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_003
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c3fa8f958d685d0800000000000000
+      internalID: -3060521015815750537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_006
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407d69dac7fc24d60800000000000000
+      internalID: 7873083232992286468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_009
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa987b38932b3ebe0800000000000000
+      internalID: -1449118694990444113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_012
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7f1e83b665a5a40800000000000000
+      internalID: 5357689725226448859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_015
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb2e002d049aae00800000000000000
+      internalID: 1056819846665087920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_018
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7774dbfcd0f5da0800000000000000
+      internalID: -5954024996475537423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_021
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1622
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9474d8688f4fa720800000000000000
+      internalID: 2859591735696454815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_024
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b00a7a6baeab010800000000000000
+      internalID: 1205533920492260203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_027
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a828a148f9a8e60800000000000000
+      internalID: 7965354280687405680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_030
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f8f39c4276ab570800000000000000
+      internalID: 8483206255798620044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_033
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74512a54b4eb48b0800000000000000
+      internalID: -5166784684220132225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_036
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8702d48395bc6570800000000000000
+      internalID: 8461337445115496332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_039
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11a5c9c3f4f06980800000000000000
+      internalID: -8547562764849798886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_042
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a044c08ab7a7e530800000000000000
+      internalID: 3884257623096443042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_045
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1442
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68eb388d70fb6ea0800000000000000
+      internalID: -5878340466654844817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_048
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904c4d0baceebe5f0800000000000000
+      internalID: -726224360572664823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_051
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca46be300b4bc7100800000000000000
+      internalID: 107159159223051436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_054
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5172cb8411e113c70800000000000000
+      internalID: 8948966994145453845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_057
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c89838e5724861f0800000000000000
+      internalID: -1051517438816380735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_060
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca170e5a2ebfea60800000000000000
+      internalID: 7705586576629635787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_063
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ecf534d0e436b110800000000000000
+      internalID: 1276265684643740900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_066
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97160e61ebb533f10800000000000000
+      internalID: 2248241510973727097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_069
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1262
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c52f698189bd39270800000000000000
+      internalID: 8256183988194308700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_072
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11626e102e7f385a0800000000000000
+      internalID: -6520095285435816431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_075
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1396bea8455fb17f0800000000000000
+      internalID: -640648778513422031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_04_078
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37512c7be7424edf0800000000000000
+      internalID: -151956360756325005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_001
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6c26dcc382b9d10800000000000000
+      internalID: 2133343090099013339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_004
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cdff0fc32de31eb0800000000000000
+      internalID: -4750192443892171320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_007
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a227ef9d6b05b5580800000000000000
+      internalID: -8837381097512865238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_010
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798d1f43d63ce8930800000000000000
+      internalID: 4147467180661921943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_013
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 1082
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7773d5d78509ba20800000000000000
+      internalID: 3078497901250574206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_016
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a02bb6b0bf0aff10800000000000000
+      internalID: 2304171411007807657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_019
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3651e4d9a62338670800000000000000
+      internalID: 8539724751911654755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_022
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789c83f33a6a8bf50800000000000000
+      internalID: 6897446049388480903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_025
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bf6a8ac84e22400800000000000000
+      internalID: 298051818135944026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_028
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203a8245ef2c30240800000000000000
+      internalID: 4756860029022806786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_031
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d63f96594c82d6f0800000000000000
+      internalID: -661311948656265519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_034
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128755fa0993fb530800000000000000
+      internalID: 3872877498141603873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_037
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 902
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f271ebf7f5b65c0800000000000000
+      internalID: -4221175223475032274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f64e56be15d09db0800000000000000
+      internalID: -4787092076009470221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_043
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2b476d0f09d98c0800000000000000
+      internalID: -3990874330715868446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_046
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7562a2ea91a709830800000000000000
+      internalID: 4075891913485067863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_049
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56622eaef1180df50800000000000000
+      internalID: 6904160202843629157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_052
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a25ae334877037a0800000000000000
+      internalID: -6399483660803091803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_055
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e07b18a203bda550800000000000000
+      internalID: 6173787488186495200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_058
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8db6325321be42dd0800000000000000
+      internalID: -2511624228732441640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_061
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 722
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95b261aefe3732a0800000000000000
+      internalID: -6757863452495923814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_064
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605d19fb0148112d0800000000000000
+      internalID: -3309719043672255226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_067
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e975de08d7ce610800000000000000
+      internalID: 1651833156029357714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_070
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62def19ac2dae310800000000000000
+      internalID: 1435191198745547371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_073
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da68d2bf139dbd390800000000000000
+      internalID: -7792395921543821651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_076
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c906bd8f7dea1f000800000000000000
+      internalID: 68027712003596444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_05_079
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3baf136278e773850800000000000000
+      internalID: 6356688517983238835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_002
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97c1b28514baccd0800000000000000
+      internalID: -2537017435589851236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_005
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 542
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5138c91e6802e76e0800000000000000
+      internalID: -1837995834237746411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_008
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc2f143e26face00800000000000000
+      internalID: 1065934940129930446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_011
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32df1ed041fd2bf10800000000000000
+      internalID: 2284133238255516963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_014
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6c259c5da2558d0800000000000000
+      internalID: -2858331290802665778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_017
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698add489eecfbc40800000000000000
+      internalID: 5530366369786079382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_020
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50db97b572b84900800000000000000
+      internalID: 668980763325878364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_023
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361f1350c8b5ec9e0800000000000000
+      internalID: -1599240160729239197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_026
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9d329a5ddbd60e0800000000000000
+      internalID: -2274953511388849703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_029
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 362
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad45880a0a9e87a0800000000000000
+      internalID: -6372987054799368785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_032
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19222ec27edcfd980800000000000000
+      internalID: -8511858377932791151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_035
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad393e3e55f9cbc0800000000000000
+      internalID: -3762206228571669083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_038
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf2a794d617b9570800000000000000
+      internalID: 8474491838025838515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_041
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4f7fca3d0c505d0800000000000000
+      internalID: -3096857153374784336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_044
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6700afc95079fd00800000000000000
+      internalID: 1006959522731788141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_047
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23372dc309792c630800000000000000
+      internalID: 3945882869281485618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_050
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10cfac0f8c155e1b0800000000000000
+      internalID: -5628002235854423039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_053
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 182
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304e1d705b442d340800000000000000
+      internalID: 4887044089961374723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_056
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa53b0209f6800b0800000000000000
+      internalID: -5762233058405950724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_059
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3904d7eeb7f8e5020800000000000000
+      internalID: 2332459419469430931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_062
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37777ca60857a8d0800000000000000
+      internalID: -2835200654719879364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_065
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33dd65c6d198ecd0800000000000000
+      internalID: -2528610839147195589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_068
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0348640619dc9e0800000000000000
+      internalID: -1599462449960701783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_071
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a8c5b3ae3ea6d50800000000000000
+      internalID: 6731443188216400427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_074
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c3b33fedca605e0800000000000000
+      internalID: -1943676115600327525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L3_Idle_06_077
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 2
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3d034852a5d5910800000000000000
+      internalID: 1827716140960371620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Galaxy_L3_Idle_04_000: -5690375524405649919
+      Galaxy_L3_Idle_04_003: -3060521015815750537
+      Galaxy_L3_Idle_04_006: 7873083232992286468
+      Galaxy_L3_Idle_04_009: -1449118694990444113
+      Galaxy_L3_Idle_04_012: 5357689725226448859
+      Galaxy_L3_Idle_04_015: 1056819846665087920
+      Galaxy_L3_Idle_04_018: -5954024996475537423
+      Galaxy_L3_Idle_04_021: 2859591735696454815
+      Galaxy_L3_Idle_04_024: 1205533920492260203
+      Galaxy_L3_Idle_04_027: 7965354280687405680
+      Galaxy_L3_Idle_04_030: 8483206255798620044
+      Galaxy_L3_Idle_04_033: -5166784684220132225
+      Galaxy_L3_Idle_04_036: 8461337445115496332
+      Galaxy_L3_Idle_04_039: -8547562764849798886
+      Galaxy_L3_Idle_04_042: 3884257623096443042
+      Galaxy_L3_Idle_04_045: -5878340466654844817
+      Galaxy_L3_Idle_04_048: -726224360572664823
+      Galaxy_L3_Idle_04_051: 107159159223051436
+      Galaxy_L3_Idle_04_054: 8948966994145453845
+      Galaxy_L3_Idle_04_057: -1051517438816380735
+      Galaxy_L3_Idle_04_060: 7705586576629635787
+      Galaxy_L3_Idle_04_063: 1276265684643740900
+      Galaxy_L3_Idle_04_066: 2248241510973727097
+      Galaxy_L3_Idle_04_069: 8256183988194308700
+      Galaxy_L3_Idle_04_072: -6520095285435816431
+      Galaxy_L3_Idle_04_075: -640648778513422031
+      Galaxy_L3_Idle_04_078: -151956360756325005
+      Galaxy_L3_Idle_05_001: 2133343090099013339
+      Galaxy_L3_Idle_05_004: -4750192443892171320
+      Galaxy_L3_Idle_05_007: -8837381097512865238
+      Galaxy_L3_Idle_05_010: 4147467180661921943
+      Galaxy_L3_Idle_05_013: 3078497901250574206
+      Galaxy_L3_Idle_05_016: 2304171411007807657
+      Galaxy_L3_Idle_05_019: 8539724751911654755
+      Galaxy_L3_Idle_05_022: 6897446049388480903
+      Galaxy_L3_Idle_05_025: 298051818135944026
+      Galaxy_L3_Idle_05_028: 4756860029022806786
+      Galaxy_L3_Idle_05_031: -661311948656265519
+      Galaxy_L3_Idle_05_034: 3872877498141603873
+      Galaxy_L3_Idle_05_037: -4221175223475032274
+      Galaxy_L3_Idle_05_040: -4787092076009470221
+      Galaxy_L3_Idle_05_043: -3990874330715868446
+      Galaxy_L3_Idle_05_046: 4075891913485067863
+      Galaxy_L3_Idle_05_049: 6904160202843629157
+      Galaxy_L3_Idle_05_052: -6399483660803091803
+      Galaxy_L3_Idle_05_055: 6173787488186495200
+      Galaxy_L3_Idle_05_058: -2511624228732441640
+      Galaxy_L3_Idle_05_061: -6757863452495923814
+      Galaxy_L3_Idle_05_064: -3309719043672255226
+      Galaxy_L3_Idle_05_067: 1651833156029357714
+      Galaxy_L3_Idle_05_070: 1435191198745547371
+      Galaxy_L3_Idle_05_073: -7792395921543821651
+      Galaxy_L3_Idle_05_076: 68027712003596444
+      Galaxy_L3_Idle_05_079: 6356688517983238835
+      Galaxy_L3_Idle_06_002: -2537017435589851236
+      Galaxy_L3_Idle_06_005: -1837995834237746411
+      Galaxy_L3_Idle_06_008: 1065934940129930446
+      Galaxy_L3_Idle_06_011: 2284133238255516963
+      Galaxy_L3_Idle_06_014: -2858331290802665778
+      Galaxy_L3_Idle_06_017: 5530366369786079382
+      Galaxy_L3_Idle_06_020: 668980763325878364
+      Galaxy_L3_Idle_06_023: -1599240160729239197
+      Galaxy_L3_Idle_06_026: -2274953511388849703
+      Galaxy_L3_Idle_06_029: -6372987054799368785
+      Galaxy_L3_Idle_06_032: -8511858377932791151
+      Galaxy_L3_Idle_06_035: -3762206228571669083
+      Galaxy_L3_Idle_06_038: 8474491838025838515
+      Galaxy_L3_Idle_06_041: -3096857153374784336
+      Galaxy_L3_Idle_06_044: 1006959522731788141
+      Galaxy_L3_Idle_06_047: 3945882869281485618
+      Galaxy_L3_Idle_06_050: -5628002235854423039
+      Galaxy_L3_Idle_06_053: 4887044089961374723
+      Galaxy_L3_Idle_06_056: -5762233058405950724
+      Galaxy_L3_Idle_06_059: 2332459419469430931
+      Galaxy_L3_Idle_06_062: -2835200654719879364
+      Galaxy_L3_Idle_06_065: -2528610839147195589
+      Galaxy_L3_Idle_06_068: -1599462449960701783
+      Galaxy_L3_Idle_06_071: 6731443188216400427
+      Galaxy_L3_Idle_06_074: -1943676115600327525
+      Galaxy_L3_Idle_06_077: 1827716140960371620
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

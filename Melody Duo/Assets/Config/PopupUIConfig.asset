@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 643f171c4d494c44e8e22ae4bfaf580e, type: 3}
   m_Name: PopupUIConfig
   m_EditorClassIdentifier: Assembly-CSharp:UI.Core:ListUIPopupConfig
-  popupUIConfigs: []
+  popupUIConfigs:
+  - popupUIType: 0
+    path: TileUpgrade_Popup

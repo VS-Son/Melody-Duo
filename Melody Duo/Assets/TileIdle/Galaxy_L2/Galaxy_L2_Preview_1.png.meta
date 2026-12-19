@@ -1,0 +1,1130 @@
+fileFormatVersion: 2
+guid: 2d49ad5541508cb48ad26c38d2c80b58
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1746
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1ae367b49523730800000000000000
+      internalID: 3977339601562804645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_046
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1746
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e82fc9893e96fb70800000000000000
+      internalID: 8932500880898336995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_047
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1746
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64646253fc9d33dc0800000000000000
+      internalID: -3660342588148922810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_048
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1746
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f233b930a5833480800000000000000
+      internalID: -8920639513681513744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_049
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 1746
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c2e93b8d6726ec0800000000000000
+      internalID: -3575164481080251234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_050
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1528
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a751864d77f350020800000000000000
+      internalID: 2307320167994496378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_051
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1528
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1afbfb9b555080d10800000000000000
+      internalID: 2091927892660305825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_052
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1528
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb35d6341ed17150800000000000000
+      internalID: 5868715967841123304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_053
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1528
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6299343442b318520800000000000000
+      internalID: 2702506278332373286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_054
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 1528
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63fb4f15bff832390800000000000000
+      internalID: -7844267816374714570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_055
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1310
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4784deab6b759c900800000000000000
+      internalID: 705191258991970420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_056
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1310
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fda7f4925a506a0800000000000000
+      internalID: -6483594491684266135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_057
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1310
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbeefd910668c1a0800000000000000
+      internalID: -6789064281129292859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_058
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1310
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50533cc5c1127bb60800000000000000
+      internalID: 7761708888495437061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_059
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 1310
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6c404116db4d2c0800000000000000
+      internalID: -4407689910643538196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_060
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1092
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cabdf2b84c61fb0800000000000000
+      internalID: -4677335060895257480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_061
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 1092
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76865d558f1db610800000000000000
+      internalID: 1638500497089791610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_062
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1092
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7e3a97dd7433400800000000000000
+      internalID: 302664616518084569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_063
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 1092
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1300026bf14d56d0800000000000000
+      internalID: -3000169228822117602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_064
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 1092
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25a89ae6c2e3b5f00800000000000000
+      internalID: 1106546494005676626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_065
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 874
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83dce0c0384697e0800000000000000
+      internalID: -1759139230209223797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_066
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 874
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae80047fb947dbf0800000000000000
+      internalID: -299689763563073874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_067
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 874
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9620e254d81a4d380800000000000000
+      internalID: -8947348931555229079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_068
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 874
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c53d3b61dbbbfa20800000000000000
+      internalID: 3097275676869080519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_069
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 874
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174a7877608b74150800000000000000
+      internalID: 5856852178333312113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_070
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 656
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca93fda0c1c720140800000000000000
+      internalID: 4684443022302067116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_071
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 656
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4b23632138cfb90800000000000000
+      internalID: -7206741189457693489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_072
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 656
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03299e43a46a2eaf0800000000000000
+      internalID: -368549381845446096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_073
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 656
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd516afbd299cc670800000000000000
+      internalID: 8560385413492381149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_074
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 656
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1053a1e81bc9aae10800000000000000
+      internalID: 2209750853585876225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_075
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 438
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dba90ff60ea6a040800000000000000
+      internalID: 4658602209633217495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_076
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 438
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a61e4de1236ea7b50800000000000000
+      internalID: 6591834107550163306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_077
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 438
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1a3607ffdc5c4a0800000000000000
+      internalID: -6573621584091438611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_078
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 438
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 869fef2ff15de6e40800000000000000
+      internalID: 5651688915594049896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_079
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 438
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de2252647fa803f0800000000000000
+      internalID: -934304008278757677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_080
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 220
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a61e13f0ffa6baa0800000000000000
+      internalID: -6145531192094615897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_081
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 220
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559d443d23d1455f0800000000000000
+      internalID: -768957532243437227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_082
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 220
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5db5a7447c64e8c0800000000000000
+      internalID: -3970929724759884450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_083
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 220
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93be5cfbbb62bb10800000000000000
+      internalID: 1995776040015672220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_084
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 220
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2871c1df37ce9f4c0800000000000000
+      internalID: -4253108390162851966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_085
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fad3194416e62830800000000000000
+      internalID: 4046174290038741745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_086
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 2
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48010af545ee99d00800000000000000
+      internalID: 980076440078782596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_087
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 2
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5b8b1c3c48f3a80800000000000000
+      internalID: -8484917196639128118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_088
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 2
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa6a43264fadaec0800000000000000
+      internalID: -3553991815150802266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Galaxy_L2_Preview_089
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 2
+        width: 392
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92df65cec6052fa50800000000000000
+      internalID: 6553388836529306921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Galaxy_L2_Preview_045: 3977339601562804645
+      Galaxy_L2_Preview_046: 8932500880898336995
+      Galaxy_L2_Preview_047: -3660342588148922810
+      Galaxy_L2_Preview_048: -8920639513681513744
+      Galaxy_L2_Preview_049: -3575164481080251234
+      Galaxy_L2_Preview_050: 2307320167994496378
+      Galaxy_L2_Preview_051: 2091927892660305825
+      Galaxy_L2_Preview_052: 5868715967841123304
+      Galaxy_L2_Preview_053: 2702506278332373286
+      Galaxy_L2_Preview_054: -7844267816374714570
+      Galaxy_L2_Preview_055: 705191258991970420
+      Galaxy_L2_Preview_056: -6483594491684266135
+      Galaxy_L2_Preview_057: -6789064281129292859
+      Galaxy_L2_Preview_058: 7761708888495437061
+      Galaxy_L2_Preview_059: -4407689910643538196
+      Galaxy_L2_Preview_060: -4677335060895257480
+      Galaxy_L2_Preview_061: 1638500497089791610
+      Galaxy_L2_Preview_062: 302664616518084569
+      Galaxy_L2_Preview_063: -3000169228822117602
+      Galaxy_L2_Preview_064: 1106546494005676626
+      Galaxy_L2_Preview_065: -1759139230209223797
+      Galaxy_L2_Preview_066: -299689763563073874
+      Galaxy_L2_Preview_067: -8947348931555229079
+      Galaxy_L2_Preview_068: 3097275676869080519
+      Galaxy_L2_Preview_069: 5856852178333312113
+      Galaxy_L2_Preview_070: 4684443022302067116
+      Galaxy_L2_Preview_071: -7206741189457693489
+      Galaxy_L2_Preview_072: -368549381845446096
+      Galaxy_L2_Preview_073: 8560385413492381149
+      Galaxy_L2_Preview_074: 2209750853585876225
+      Galaxy_L2_Preview_075: 4658602209633217495
+      Galaxy_L2_Preview_076: 6591834107550163306
+      Galaxy_L2_Preview_077: -6573621584091438611
+      Galaxy_L2_Preview_078: 5651688915594049896
+      Galaxy_L2_Preview_079: -934304008278757677
+      Galaxy_L2_Preview_080: -6145531192094615897
+      Galaxy_L2_Preview_081: -768957532243437227
+      Galaxy_L2_Preview_082: -3970929724759884450
+      Galaxy_L2_Preview_083: 1995776040015672220
+      Galaxy_L2_Preview_084: -4253108390162851966
+      Galaxy_L2_Preview_085: 4046174290038741745
+      Galaxy_L2_Preview_086: 980076440078782596
+      Galaxy_L2_Preview_087: -8484917196639128118
+      Galaxy_L2_Preview_088: -3553991815150802266
+      Galaxy_L2_Preview_089: 6553388836529306921
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,184 @@
+[
+  {
+    "file": "bg_customize.png",
+    "width": 1080,
+    "height": 1920,
+    "has_alpha": false,
+    "notes": "Opaque. Horizon y=422. Indigo fade."
+  },
+  {
+    "file": "tile_aqua.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "tile_rose.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "tile_fire.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "tile_ice.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "tile_galaxy.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "tile_blackhole.png",
+    "width": 360,
+    "height": 190,
+    "has_alpha": true,
+    "notes": "Body 322x124, bottom y=178. Soft glow."
+  },
+  {
+    "file": "panel_customize.png",
+    "width": 240,
+    "height": 240,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 60,60,60,60"
+  },
+  {
+    "file": "tab_custom_on.png",
+    "width": 200,
+    "height": 110,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 44,44,44,20"
+  },
+  {
+    "file": "tab_custom_off.png",
+    "width": 200,
+    "height": 110,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 44,44,44,20"
+  },
+  {
+    "file": "shelf.png",
+    "width": 984,
+    "height": 92,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "divider_dashed.png",
+    "width": 980,
+    "height": 6,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "btn_equipped.png",
+    "width": 270,
+    "height": 74,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 36,36,32,34"
+  },
+  {
+    "file": "btn_select.png",
+    "width": 270,
+    "height": 74,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 36,36,32,34"
+  },
+  {
+    "file": "btn_ad.png",
+    "width": 270,
+    "height": 74,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 36,36,32,34"
+  },
+  {
+    "file": "btn_coin.png",
+    "width": 270,
+    "height": 74,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 36,36,32,34"
+  },
+  {
+    "file": "btn_locked.png",
+    "width": 270,
+    "height": 74,
+    "has_alpha": true,
+    "notes": "9-slice L,R,T,B 36,36,32,34"
+  },
+  {
+    "file": "icon_tab_tile.png",
+    "width": 124,
+    "height": 80,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "icon_tab_theme.png",
+    "width": 84,
+    "height": 68,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "icon_check.png",
+    "width": 56,
+    "height": 48,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "icon_video_ad.png",
+    "width": 60,
+    "height": 48,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "icon_lock_dark.png",
+    "width": 48,
+    "height": 56,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "icon_swap.png",
+    "width": 84,
+    "height": 68,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "chevron_on.png",
+    "width": 44,
+    "height": 28,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "chevron_off.png",
+    "width": 44,
+    "height": 28,
+    "has_alpha": true,
+    "notes": ""
+  },
+  {
+    "file": "tile_glow.png",
+    "width": 460,
+    "height": 280,
+    "has_alpha": true,
+    "notes": "Generated with Pillow; white, tinted in Unity"
+  }
+]

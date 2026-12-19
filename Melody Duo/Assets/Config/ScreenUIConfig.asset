@@ -33,3 +33,5 @@ MonoBehaviour:
     path: Event_Screen
   - screenUIType: 9
     path: Rank_Screen
+  - screenUIType: 10
+    path: Customize_Screen

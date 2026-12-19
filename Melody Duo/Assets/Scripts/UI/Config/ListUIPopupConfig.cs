@@ -6,6 +6,6 @@ namespace UI.Core
     [CreateAssetMenu(fileName = "PopupUIConfig", menuName = "ScriptableObjects/ListConfig/PopupUIConfig")]
     public class ListUIPopupConfig : ScriptableObject
     {
-        public List<UIScreenConfig> popupUIConfigs = new();
+        public List<PopupUIConfig> popupUIConfigs = new();
     }
 }

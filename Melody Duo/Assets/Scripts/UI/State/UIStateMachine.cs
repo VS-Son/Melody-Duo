@@ -23,8 +23,10 @@ namespace UI.State
             OpenState(state, true);
         }
 
+        /// <summary>Close the top popup if there is one, otherwise go to the previous screen.</summary>
         public static void BackState()
         {
+            if (UIManager.CloseTopPopup()) return;
             while (History.Count > 0)
             {
                 if (OpenState(History.Pop(), false)) return;

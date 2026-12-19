@@ -7,9 +7,9 @@ using UnityEngine;
 
 namespace UI.Core
 {
-    public enum UIScreenType {None = -1, HomeScreen, ActionPhaseScreen, GameplayScreen, LoadingScreen, SongsScreen, ResultScreen, ShopScreen, SettingsScreen, EventScreen, RankScreen}
+    public enum UIScreenType {None = -1, HomeScreen, ActionPhaseScreen, GameplayScreen, LoadingScreen, SongsScreen, ResultScreen, ShopScreen, SettingsScreen, EventScreen, RankScreen, CustomizeScreen}
 
-    public enum UIPopupType {}
+    public enum UIPopupType {TileUpgradePopup}
 
     // Append new values at the end: configs and screens store the enum as an int.
     public enum UICommonType {TopBar, NavBar}
@@ -60,7 +60,7 @@ namespace UI.Core
         private static readonly Dictionary<UICommonType, UICommon> CommonCache = new();
 
         private static readonly Dictionary<UIScreenType, int> OrderScreen = new();
-        private List<UIPopup> _popupStack = new();
+        private readonly List<UIPopup> _popupStack = new();
 
         public static UIScreenType? CurrentScreen;
         public static UIScreenType? PreviousScreen;
@@ -81,6 +81,11 @@ namespace UI.Core
                 ScreenPaths[ListScreenConfig[i].screenUIType] = ListScreenConfig[i].path;
                 OrderScreen[ListScreenConfig[i].screenUIType] = i;
 
+            }
+            if (popupUIConfig != null)
+            {
+                foreach (var p in popupUIConfig.popupUIConfigs)
+                    PopupPaths[p.popupUIType] = p.path;
             }
             if (commonUIConfig != null)
             {
@@ -151,6 +156,7 @@ namespace UI.Core
             }
             var screen = GetScreen(screenType);
             if (screen == null) return null;
+            CloseAllPopups();
             screen.Open();
             ApplyCommons(screen);
             PreviousScreen   = CurrentScreen;
@@ -174,6 +180,41 @@ namespace UI.Core
                 screen.Close();
             }
         }
+        // Popup
+
+        /// <summary>Open a popup on top of the current screen and of any popup already open.</summary>
+        public static UIPopup OpenPopup(UIPopupType popupType)
+        {
+            var popup = GetOrLoadUI(popupType, PopupCache, PopupPaths, FolderPopup, UIPopupRoot);
+            if (popup == null) return null;
+            var stack = Instance._popupStack;
+            stack.Remove(popup);
+            stack.Add(popup);
+            popup.transform.SetAsLastSibling();
+            popup.Open();
+            return popup;
+        }
+
+        public static void ClosePopup(UIPopup popup)
+        {
+            if (popup == null || !Instance._popupStack.Remove(popup)) return;
+            popup.Close();
+        }
+
+        /// <summary>Close the popup on top. Returns false when none is open.</summary>
+        public static bool CloseTopPopup()
+        {
+            var stack = Instance._popupStack;
+            if (stack.Count == 0) return false;
+            ClosePopup(stack[stack.Count - 1]);
+            return true;
+        }
+
+        public static void CloseAllPopups()
+        {
+            while (CloseTopPopup()) {}
+        }
+
         // Common
 
         public static UICommon OpenCommon(UICommonType commonType)
