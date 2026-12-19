@@ -162,3 +162,8 @@ GoogleService-Info.plist
 # Codex run logs and art-check reports (regenerated)
 ArtSource/UI/_Specs/*.log
 ArtSource/UI/_Specs/*.check.json
+
+# Asset Store packages: licence forbids publishing them in this public repo.
+# Each machine imports them from the Asset Store (see README, "Bắt đầu").
+**/Assets/MidiPlayer/
+**/Assets/MidiPlayer.meta
