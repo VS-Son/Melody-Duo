@@ -1115,7 +1115,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
@@ -1299,6 +1299,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8564579700320896897}
   - component: {fileID: 4757599629862118352}
+  - component: {fileID: 5763134528565840580}
   m_Layer: 5
   m_Name: SafeArea
   m_TagString: Untagged
@@ -1345,6 +1346,30 @@ MonoBehaviour:
   applyBottom: 1
   applyLeft: 1
   applyRight: 1
+--- !u!114 &5763134528565840580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3176681383644750787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271b8d4fb73ad4d4c97365819675cf87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  songConfig: {fileID: 11400000, guid: 70f2a2b178aaf99499a5b4c02ba91989, type: 2}
+  title: {fileID: 8633380394278539514}
+  artist: {fileID: 8834015306913953926}
+  cover: {fileID: 8774026216947021576}
+  difficulty: {fileID: 2967227151650696834}
+  bestScore: {fileID: 8851058206553686966}
+  stars:
+  - {fileID: 6822823795013722111}
+  - {fileID: 4518479956860585968}
+  - {fileID: 8252697811080509303}
+  starOn: {fileID: 21300000, guid: 0561dbad39eed75479fae2d352db5c12, type: 3}
+  starOff: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
 --- !u!1 &3375286889219942546
 GameObject:
   m_ObjectHideFlags: 0
@@ -1977,11 +2002,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   commons: 0100000000000000
   back: 0
+  home: 0
   avatar: 1
   coin: 1
   gem: 1
   setting: 1
   gameplayHUD: 0
+  songInfo: {fileID: 5763134528565840580}
+  prevCover: {fileID: 7828665474118998420}
+  nextCover: {fileID: 6873867319772824515}
 --- !u!1 &5052442832529335613
 GameObject:
   m_ObjectHideFlags: 0
@@ -3760,7 +3789,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1

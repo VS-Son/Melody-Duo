@@ -247,7 +247,6 @@ MonoBehaviour:
   rightPad: {fileID: 6262222794448582881}
   holdTime: 0.3
   skinConfig: {fileID: 11400000, guid: a348aea2a5883c14cb111a06e910f76a, type: 2}
-  tileWidthScale: 1
 --- !u!1 &741107200717325215
 GameObject:
   m_ObjectHideFlags: 0
@@ -468,6 +467,7 @@ GameObject:
   - component: {fileID: 588026598385149162}
   - component: {fileID: 7002655852061365758}
   - component: {fileID: 1350096029886818982}
+  - component: {fileID: 2041904288063332029}
   m_Layer: 5
   m_Name: SongCard
   m_TagString: Untagged
@@ -539,6 +539,30 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2041904288063332029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 905734765679300409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271b8d4fb73ad4d4c97365819675cf87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  songConfig: {fileID: 11400000, guid: 70f2a2b178aaf99499a5b4c02ba91989, type: 2}
+  title: {fileID: 4065994989980428060}
+  artist: {fileID: 2351880504854083467}
+  cover: {fileID: 3216404189850377201}
+  difficulty: {fileID: 2357241201439556313}
+  bestScore: {fileID: 1333422687139518391}
+  stars:
+  - {fileID: 8847205066403818951}
+  - {fileID: 8022293889086937999}
+  - {fileID: 80702021860938037}
+  starOn: {fileID: 21300000, guid: 0561dbad39eed75479fae2d352db5c12, type: 3}
+  starOff: {fileID: 21300000, guid: f9790a14ef9b92f43a564ac0bfc1bb74, type: 3}
 --- !u!1 &1299902278058895956
 GameObject:
   m_ObjectHideFlags: 0
@@ -2193,7 +2217,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
@@ -4571,7 +4595,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
