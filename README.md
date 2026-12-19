@@ -15,6 +15,10 @@ Game Unity (mobile). Repo: https://github.com/VS-Son/Melody-Duo
 4. (Tuỳ chọn) Thêm Unity MCP vào `Packages/manifest.json`:
    `"com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main"`
 
+5. Import gói Asset Store **không có trong Git** (repo công khai, giấy phép Asset Store không cho đăng lại):
+   - **Maestro - Midi Player Tool Kit - Free** (https://assetstore.unity.com/packages/tools/audio/midi-tool-kit-free-107994), bản 2.22.0 → `Assets/MidiPlayer/` (đã có trong `.gitignore`).
+   Code dùng MPTK sẽ không biên dịch được trên máy chưa import gói này.
+
 > Project đã tạo (template 2D) ngày 2026-11-29; Smart Merge đã cấu hình trên máy này.
 
 ## Cấu hình Git một lần trên máy (khi clone sang máy khác)

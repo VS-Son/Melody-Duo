@@ -7,7 +7,9 @@
 - `Assets/PlayerPrefsEditor/` (bgTools, mã nguồn mở): commit `ea70684`, push.
 - `Assets/MidiPlayer/` (Maestro MIDI Player Tool Kit Free 2.22.0, Asset Store, 51 MB, 2.827 file): **chưa commit**. Repo GitHub đang công khai, giấy phép Asset Store không cho phát tán công khai.
 
-**Còn dở:** chờ người dùng chọn cho MidiPlayer: bỏ khỏi Git (`.gitignore`, mỗi máy tự import từ Asset Store), chuyển repo sang riêng tư rồi commit, hoặc vẫn commit.
+**Quyết định:** người dùng chọn bỏ MidiPlayer khỏi Git: thêm `**/Assets/MidiPlayer/` + `.meta` vào `.gitignore`; README "Bắt đầu" bước 5 ghi mỗi máy tự import Maestro MPTK Free 2.22.0 từ Asset Store.
+
+**Còn dở:** không.
 
 ## 2026-12-20 — Đồng bộ config từ Google Sheets (bảng bài hát)
 **Yêu cầu:** sửa file config (Google Sheet) xong, vào Unity bấm Update là đồng bộ, theo cách các studio đang làm.
