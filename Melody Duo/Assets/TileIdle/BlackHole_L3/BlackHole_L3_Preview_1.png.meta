@@ -1,0 +1,910 @@
+fileFormatVersion: 2
+guid: 8c30adf7ee0d5014fa4adede58ccc596
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1706
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942c303d3d8719c60800000000000000
+      internalID: 7823166878892933705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_036
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1706
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b511ad49be5c5e5e0800000000000000
+      internalID: -1880879653752008357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_037
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1706
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69b3f0a02b6724b60800000000000000
+      internalID: 7728870417566219158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_038
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 1706
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbb66d5675ffa8c60800000000000000
+      internalID: 7821344453718076347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_039
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 1706
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22b03fb3f73ac2a0800000000000000
+      internalID: -6716494374245453269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1422
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279263e3f22297390800000000000000
+      internalID: -7820181691649611406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_041
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1422
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7849a7e08ff7ac500800000000000000
+      internalID: 417286618856723591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_042
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1422
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f4e0f146774c1f0800000000000000
+      internalID: -1025563543232163967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_043
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 1422
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1b0560937d2aaa0800000000000000
+      internalID: -6151117501115616850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_044
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 1422
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d299074ff65aed3f0800000000000000
+      internalID: -874079377402324691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1138
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd339959051653f0800000000000000
+      internalID: -912518744594235917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_046
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1138
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 032bfc01d8c247850800000000000000
+      internalID: 6373768357020152368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_047
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1138
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8957b3f5dc4e94a10800000000000000
+      internalID: 1894296689003165080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_048
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 1138
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04d06c15a9134850800000000000000
+      internalID: 6359955295713678348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_049
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 1138
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a06a6b8cfc887340800000000000000
+      internalID: 4861790814045102243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_050
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 854
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f239501f74bc5780800000000000000
+      internalID: -8692874722903772429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_051
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 854
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9d821958a13e260800000000000000
+      internalID: 7125568196398602706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_052
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 854
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82918a1e983658d0800000000000000
+      internalID: -2858034661819313521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_053
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 854
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1746de7b37be4090800000000000000
+      internalID: -8048294017905572070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_054
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 854
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b180441256c1f0d90800000000000000
+      internalID: -7129448464428824549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_055
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 570
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2d17dc768af4e280800000000000000
+      internalID: -9014805098561856210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_056
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 570
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774adaa9665bdc780800000000000000
+      internalID: -8661067056077233033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_057
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 570
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa1fb97872ced560800000000000000
+      internalID: 7340518265354918643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_058
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 570
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422852ae28179bc50800000000000000
+      internalID: 6681496329268855332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_059
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 570
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2fc90086cc91c7f0800000000000000
+      internalID: -594021299470610641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_060
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 286
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c387017dc870a30800000000000000
+      internalID: 4181465634358967309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_061
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 286
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8808f5914140d9410800000000000000
+      internalID: 1485347936473677960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_062
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 286
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65684e0a22e58820800000000000000
+      internalID: 2919988603675764078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_063
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 286
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0bd16e6d1686b6f0800000000000000
+      internalID: -669200033653859573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_064
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 286
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0506acfdc22c3dd0800000000000000
+      internalID: -2505089024622459636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_065
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04d4a7dfced080a0800000000000000
+      internalID: -6881255246364617716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_066
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 2
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c11c6bf6cb6a12e0800000000000000
+      internalID: -2154290969377500727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_067
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 2
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1e57a6ec60e7cb0800000000000000
+      internalID: -4864443063894416963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_068
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 2
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d8523f72c000520800000000000000
+      internalID: 2666144345125915942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BlackHole_L3_Preview_069
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 2
+        width: 400
+        height: 280
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad691dbed0668dab0800000000000000
+      internalID: -4983120777708464422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BlackHole_L3_Preview_035: 7823166878892933705
+      BlackHole_L3_Preview_036: -1880879653752008357
+      BlackHole_L3_Preview_037: 7728870417566219158
+      BlackHole_L3_Preview_038: 7821344453718076347
+      BlackHole_L3_Preview_039: -6716494374245453269
+      BlackHole_L3_Preview_040: -7820181691649611406
+      BlackHole_L3_Preview_041: 417286618856723591
+      BlackHole_L3_Preview_042: -1025563543232163967
+      BlackHole_L3_Preview_043: -6151117501115616850
+      BlackHole_L3_Preview_044: -874079377402324691
+      BlackHole_L3_Preview_045: -912518744594235917
+      BlackHole_L3_Preview_046: 6373768357020152368
+      BlackHole_L3_Preview_047: 1894296689003165080
+      BlackHole_L3_Preview_048: 6359955295713678348
+      BlackHole_L3_Preview_049: 4861790814045102243
+      BlackHole_L3_Preview_050: -8692874722903772429
+      BlackHole_L3_Preview_051: 7125568196398602706
+      BlackHole_L3_Preview_052: -2858034661819313521
+      BlackHole_L3_Preview_053: -8048294017905572070
+      BlackHole_L3_Preview_054: -7129448464428824549
+      BlackHole_L3_Preview_055: -9014805098561856210
+      BlackHole_L3_Preview_056: -8661067056077233033
+      BlackHole_L3_Preview_057: 7340518265354918643
+      BlackHole_L3_Preview_058: 6681496329268855332
+      BlackHole_L3_Preview_059: -594021299470610641
+      BlackHole_L3_Preview_060: 4181465634358967309
+      BlackHole_L3_Preview_061: 1485347936473677960
+      BlackHole_L3_Preview_062: 2919988603675764078
+      BlackHole_L3_Preview_063: -669200033653859573
+      BlackHole_L3_Preview_064: -2505089024622459636
+      BlackHole_L3_Preview_065: -6881255246364617716
+      BlackHole_L3_Preview_066: -2154290969377500727
+      BlackHole_L3_Preview_067: -4864443063894416963
+      BlackHole_L3_Preview_068: 2666144345125915942
+      BlackHole_L3_Preview_069: -4983120777708464422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

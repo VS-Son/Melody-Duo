@@ -1937,7 +1937,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -160.68013}
+  m_AnchoredPosition: {x: 0, y: -149.20297}
   m_SizeDelta: {x: 180, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8356929874435404344
@@ -2012,8 +2012,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -213, y: 519}
-  m_SizeDelta: {x: 225, y: 105}
+  m_AnchoredPosition: {x: -184, y: 631}
+  m_SizeDelta: {x: 190, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5719061721066821825
 CanvasRenderer:
@@ -2334,8 +2334,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 212, y: 519}
-  m_SizeDelta: {x: 225, y: 105}
+  m_AnchoredPosition: {x: 187, y: 631}
+  m_SizeDelta: {x: 190, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5530204168410591670
 CanvasRenderer:
@@ -2602,7 +2602,6 @@ MonoBehaviour:
   tileAnchors:
   - {fileID: 1949088040622449536}
   - {fileID: 6928441721048779173}
-  tileWidthScale: 1.1
 --- !u!1 &7019984688233656876
 GameObject:
   m_ObjectHideFlags: 0

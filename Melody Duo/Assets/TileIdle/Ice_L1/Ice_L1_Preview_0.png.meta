@@ -1,0 +1,1020 @@
+fileFormatVersion: 2
+guid: 7b2444be779bb0e4eb666a58c90eccde
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ice_L1_Preview_000
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1640
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdff8787aa36b4620800000000000000
+      internalID: 2759408780511346651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_001
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1640
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f74c9ec56c2fa1c0800000000000000
+      internalID: -4490321487695427599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_002
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1640
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc4e258922569d200800000000000000
+      internalID: 205306457280931019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_003
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 1640
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfbf3e9132a19f860800000000000000
+      internalID: 7564105787206007803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_004
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1640
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fcc7d98b1301500800000000000000
+      internalID: 364846238802956080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_005
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1406
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23f199d856d5c870800000000000000
+      internalID: 8702597532059038511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_006
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1406
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a9e5ddbb32a3b50800000000000000
+      internalID: 6573605895880481351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_007
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1406
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0735c95a0a124ff80800000000000000
+      internalID: -8073791258111487120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_008
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 1406
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4275e687c8447f90800000000000000
+      internalID: -6956855502581697971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_009
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1406
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b366e769debd06120800000000000000
+      internalID: 2405164014494443067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_010
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1172
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d18c7844f1ee3b30800000000000000
+      internalID: 4269097936098197975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_011
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 1172
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33fc814a7a7384830800000000000000
+      internalID: 4055552657599287091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_012
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 1172
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283a93db5cec2d420800000000000000
+      internalID: 2653410479153193858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_013
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 1172
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c63101959813b080800000000000000
+      internalID: -9172960985361598775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_014
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1172
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51483da01cd89c320800000000000000
+      internalID: 2578748121896158229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_015
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 938
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78aea0759ef872b90800000000000000
+      internalID: -7266681241388520825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_016
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 938
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b56e3b6b42e8ff210800000000000000
+      internalID: 1368969100079130203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_017
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 938
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c83b57b4e6071110800000000000000
+      internalID: 1231460602507638977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_018
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 938
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599c69c81eacef590800000000000000
+      internalID: -7638444847898637931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_019
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 938
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a708d061d45d25c50800000000000000
+      internalID: 6652614126638825594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_020
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 704
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0aef5779608c570800000000000000
+      internalID: 8487040745369149659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_021
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 704
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0069fdadf8c6cd30800000000000000
+      internalID: 4451466273573396492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_022
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 704
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38292b9496e09ef10800000000000000
+      internalID: 2299384930120143491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_023
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 704
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc539ad546c6285b0800000000000000
+      internalID: -5367608627548310067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_024
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 704
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9476578a4ddf9f00800000000000000
+      internalID: 1125861744033821850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_025
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 470
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b7356a91b692d70800000000000000
+      internalID: 9018857486694972210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_026
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 470
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8118680ee076156f0800000000000000
+      internalID: -697663153671601896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_027
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 470
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f86f98e3274c980800000000000000
+      internalID: -8519558982149959812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_028
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 470
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d0a30cd11daaed0800000000000000
+      internalID: -2401877525539451641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_029
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 470
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd89d48de97697a90800000000000000
+      internalID: -7315702187755202339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_030
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 236
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fa44179b86daae0800000000000000
+      internalID: -1536456752184905935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_031
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 236
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36726f5b729599a80800000000000000
+      internalID: -8459632397947361437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_032
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 236
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dbc05366286858e0800000000000000
+      internalID: -1704497944875447337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_033
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 236
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c784ec608ccde2bb0800000000000000
+      internalID: -4958783388022585220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_034
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 236
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c2c266aeffa2bab0800000000000000
+      internalID: -4993735528552414527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009ad9071d25e3680800000000000000
+      internalID: -8773483964580124416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_036
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 2
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aed35416d2fdd030800000000000000
+      internalID: 3521237484951559840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_037
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 2
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e47265352e854b60800000000000000
+      internalID: 7729740625911903459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_038
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 2
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef09cfc32d53117c0800000000000000
+      internalID: -4102438608475221762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ice_L1_Preview_039
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 2
+        width: 362
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fa0bb08f5866f90800000000000000
+      internalID: -6960728873660010681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Ice_L1_Preview_000: 2759408780511346651
+      Ice_L1_Preview_001: -4490321487695427599
+      Ice_L1_Preview_002: 205306457280931019
+      Ice_L1_Preview_003: 7564105787206007803
+      Ice_L1_Preview_004: 364846238802956080
+      Ice_L1_Preview_005: 8702597532059038511
+      Ice_L1_Preview_006: 6573605895880481351
+      Ice_L1_Preview_007: -8073791258111487120
+      Ice_L1_Preview_008: -6956855502581697971
+      Ice_L1_Preview_009: 2405164014494443067
+      Ice_L1_Preview_010: 4269097936098197975
+      Ice_L1_Preview_011: 4055552657599287091
+      Ice_L1_Preview_012: 2653410479153193858
+      Ice_L1_Preview_013: -9172960985361598775
+      Ice_L1_Preview_014: 2578748121896158229
+      Ice_L1_Preview_015: -7266681241388520825
+      Ice_L1_Preview_016: 1368969100079130203
+      Ice_L1_Preview_017: 1231460602507638977
+      Ice_L1_Preview_018: -7638444847898637931
+      Ice_L1_Preview_019: 6652614126638825594
+      Ice_L1_Preview_020: 8487040745369149659
+      Ice_L1_Preview_021: 4451466273573396492
+      Ice_L1_Preview_022: 2299384930120143491
+      Ice_L1_Preview_023: -5367608627548310067
+      Ice_L1_Preview_024: 1125861744033821850
+      Ice_L1_Preview_025: 9018857486694972210
+      Ice_L1_Preview_026: -697663153671601896
+      Ice_L1_Preview_027: -8519558982149959812
+      Ice_L1_Preview_028: -2401877525539451641
+      Ice_L1_Preview_029: -7315702187755202339
+      Ice_L1_Preview_030: -1536456752184905935
+      Ice_L1_Preview_031: -8459632397947361437
+      Ice_L1_Preview_032: -1704497944875447337
+      Ice_L1_Preview_033: -4958783388022585220
+      Ice_L1_Preview_034: -4993735528552414527
+      Ice_L1_Preview_035: -8773483964580124416
+      Ice_L1_Preview_036: 3521237484951559840
+      Ice_L1_Preview_037: 7729740625911903459
+      Ice_L1_Preview_038: -4102438608475221762
+      Ice_L1_Preview_039: -6960728873660010681
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

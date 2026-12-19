@@ -17,12 +17,102 @@ MonoBehaviour:
   - id: Galaxy
     displayName: Galaxy
     resourcePath: Tiles/Galaxy
+    icon: {fileID: 21300000, guid: 866083b630dee0840affa6eec0ea5d58, type: 3}
+    idlePath: 
+    unlock: 2
+    unlockValue: 210
+    tier: 2
+    levels:
+    - icon: {fileID: 21300000, guid: bdd7d7a66fa9c2942b4c7de5c39fa886, type: 3}
+      idlePath: UI/TileIdle/Galaxy_L1
+      previewPath: UI/TileIdle/Galaxy_L1_Preview
+      upgradeCost: 0
+    - icon: {fileID: 21300000, guid: 866083b630dee0840affa6eec0ea5d58, type: 3}
+      idlePath: UI/TileIdle/Galaxy_L2
+      previewPath: UI/TileIdle/Galaxy_L2_Preview
+      upgradeCost: 150
+    - icon: {fileID: 21300000, guid: 4e0c7a1ee0234be4cbe363df11a33247, type: 3}
+      idlePath: UI/TileIdle/Galaxy_L3
+      previewPath: UI/TileIdle/Galaxy_L3_Preview
+      upgradeCost: 300
   - id: Fire
     displayName: Fire
     resourcePath: Tiles/Fire
+    icon: {fileID: 21300000, guid: d4602d6572744e94f8246bf319c2fd63, type: 3}
+    idlePath: 
+    unlock: 1
+    unlockValue: 0
+    tier: 3
+    levels:
+    - icon: {fileID: 21300000, guid: 5a5717ced9d0539448a34858074e7fa3, type: 3}
+      idlePath: UI/TileIdle/Fire_L1
+      previewPath: UI/TileIdle/Fire_L1_Preview
+      upgradeCost: 0
+    - icon: {fileID: 21300000, guid: cd3384874b7190c4bb5c4cf9db912209, type: 3}
+      idlePath: UI/TileIdle/Fire_L2
+      previewPath: UI/TileIdle/Fire_L2_Preview
+      upgradeCost: 150
+    - icon: {fileID: 21300000, guid: d4602d6572744e94f8246bf319c2fd63, type: 3}
+      idlePath: UI/TileIdle/Fire_L3
+      previewPath: UI/TileIdle/Fire_L3_Preview
+      upgradeCost: 300
   - id: Ice
     displayName: Ice
     resourcePath: Tiles/Ice
+    icon: {fileID: 21300000, guid: 534c23d409993c64d9e6d32bef5d21a9, type: 3}
+    idlePath: 
+    unlock: 0
+    unlockValue: 0
+    tier: 2
+    levels:
+    - icon: {fileID: 21300000, guid: baf2ba4e736316b4f8262f112cce303a, type: 3}
+      idlePath: UI/TileIdle/Ice_L1
+      previewPath: UI/TileIdle/Ice_L1_Preview
+      upgradeCost: 0
+    - icon: {fileID: 21300000, guid: 534c23d409993c64d9e6d32bef5d21a9, type: 3}
+      idlePath: UI/TileIdle/Ice_L2
+      previewPath: UI/TileIdle/Ice_L2_Preview
+      upgradeCost: 150
+    - icon: {fileID: 21300000, guid: 8f240a510e77c4d4e83bcfd542dfd1e9, type: 3}
+      idlePath: UI/TileIdle/Ice_L3
+      previewPath: UI/TileIdle/Ice_L3_Preview
+      upgradeCost: 300
   - id: BlackHole
     displayName: Black Hole
     resourcePath: Tiles/BlackHole
+    icon: {fileID: 21300000, guid: b098ee273476db2489ef80d7d2909345, type: 3}
+    idlePath: 
+    unlock: 3
+    unlockValue: 12
+    tier: 1
+    levels:
+    - icon: {fileID: 21300000, guid: b098ee273476db2489ef80d7d2909345, type: 3}
+      idlePath: UI/TileIdle/BlackHole_L1
+      previewPath: UI/TileIdle/BlackHole_L1_Preview
+      upgradeCost: 0
+    - icon: {fileID: 21300000, guid: a95d1f50bcef66149bb63f921b0f184f, type: 3}
+      idlePath: UI/TileIdle/BlackHole_L2
+      previewPath: UI/TileIdle/BlackHole_L2_Preview
+      upgradeCost: 150
+    - icon: {fileID: 21300000, guid: 0a77c7b8c985b454e801e8988ef8462a, type: 3}
+      idlePath: UI/TileIdle/BlackHole_L3
+      previewPath: UI/TileIdle/BlackHole_L3_Preview
+      upgradeCost: 300
+  - id: Aqua
+    displayName: Aqua
+    resourcePath: 
+    icon: {fileID: 21300000, guid: 61cbcd333fbc5074989bab1695ef059d, type: 3}
+    idlePath: 
+    unlock: 0
+    unlockValue: 0
+    tier: 0
+    levels: []
+  - id: Rose
+    displayName: Rose
+    resourcePath: 
+    icon: {fileID: 21300000, guid: f2a129c138e44b84385b69f0359c1f36, type: 3}
+    idlePath: 
+    unlock: 0
+    unlockValue: 0
+    tier: 0
+    levels: []

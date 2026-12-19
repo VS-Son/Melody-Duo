@@ -3,7 +3,9 @@ using TileTrioL3;
 using UI.Base;
 using UI.Core;
 using UI.State;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace UI.Screen_Root
 {
@@ -15,15 +17,13 @@ namespace UI.Screen_Root
         [Header("Gameplay world (scene object GameplayWorld: background + lane tiles)")]
         [Tooltip("Tile skins. Each lane keeps the skin of the tile placed in the scene unless the player chose one (TileSkinSelection).")]
         [SerializeField] private TileSkinConfig skinConfig;
-        [Tooltip("UI rects marking where each tile sits (left lane, right lane).")]
+        [Tooltip("UI rects marking where each tile is centred (left lane, right lane). Keep them on the Action Phase pads so tiles do not jump between the two screens. Size: GameplayWorld.tileScale.")]
         [SerializeField] private RectTransform[] tileAnchors;
-        [Tooltip("Tile body width relative to its anchor rect width.")]
-        [SerializeField] private float tileWidthScale = 1.1f;
-
-        // Tile body width in world units at scale 1 (288 px at 100 PPU).
-        private const float TileBodyWidth = 2.88f;
 
         private GameplayWorld _world;
+        // Finger id -> lane it drags. Mouse uses MouseId.
+        private readonly Dictionary<int, int> _dragLanes = new();
+        private const int MouseId = -1;
         private float _time;
         private bool _finished;
 
@@ -42,8 +42,11 @@ namespace UI.Screen_Root
         public override void Open()
         {
             base.Open();
+            // Menu tile animations are not needed in gameplay (usually already freed by Action Phase).
+            UI.Widgets.TileIdleView.ReleaseHidden();
             _time = 0f;
             _finished = false;
+            _dragLanes.Clear();
             ShowWorld(true);
         }
 
@@ -61,109 +64,54 @@ namespace UI.Screen_Root
                 if (visible) Debug.LogError("GameplayWorld not found in the scene.", this);
                 return;
             }
-            if (visible)
-            {
-                ApplySkins(world);
-                world.gameObject.SetActive(true);
-                FitToCamera(world.background);
-                PlaceTiles(world);
-            }
-            else
-            {
-                world.gameObject.SetActive(false);
-            }
-        }
-
-        // Skin id for a lane: the player's choice, else the tile placed in the scene, else the config default.
-        private string SkinIdForLane(int lane, TrioTilePlayer current)
-        {
-            var id = TileSkinSelection.Get(lane);
-            if (string.IsNullOrEmpty(id) && current != null && current.data != null) id = current.data.skin;
-            var entry = skinConfig.Resolve(id);
-            return entry != null ? entry.id : null;
-        }
-
-        // Replaces lane tiles whose skin differs from the wanted one.
-        private void ApplySkins(GameplayWorld world)
-        {
-            if (skinConfig == null || world.tiles == null) return;
-            var changed = false;
-            for (var i = 0; i < world.tiles.Length; i++)
-            {
-                var current = world.tiles[i];
-                var id = SkinIdForLane(i, current);
-                if (id == null || (current != null && current.data != null && current.data.skin == id)) continue;
-                var entry = skinConfig.Find(id);
-                var prefab = Resources.Load<TrioTilePlayer>(entry.resourcePath);
-                if (prefab == null)
-                {
-                    Debug.LogError($"Tile skin '{id}' not found in Resources ({entry.resourcePath}).", this);
-                    continue;
-                }
-                var tile = Instantiate(prefab, world.transform);
-                if (current != null)
-                {
-                    tile.name = current.name;
-                    tile.transform.SetSiblingIndex(current.transform.GetSiblingIndex());
-                    Destroy(current.gameObject);
-                }
-                else
-                {
-                    tile.name = "Tile_" + i;
-                }
-                world.tiles[i] = tile;
-                changed = true;
-            }
-            // Release textures of skins no longer on screen.
-            if (changed) Resources.UnloadUnusedAssets();
-        }
-
-        private void PlaceTiles(GameplayWorld world)
-        {
-            if (tileAnchors == null || world.tiles == null) return;
-            Canvas.ForceUpdateCanvases();
-            for (var i = 0; i < world.tiles.Length && i < tileAnchors.Length; i++)
-                if (world.tiles[i] != null && tileAnchors[i] != null)
-                    PlaceTile(world.tiles[i].transform, tileAnchors[i]);
-        }
-
-        // Envelope fit: cover the whole camera view, centered, keeping the sprite's aspect.
-        private static void FitToCamera(SpriteRenderer sr)
-        {
-            var cam = Camera.main;
-            if (sr == null || sr.sprite == null || cam == null || !cam.orthographic) return;
-            var viewH = cam.orthographicSize * 2f;
-            var viewW = viewH * cam.aspect;
-            var size = sr.sprite.bounds.size;
-            var scale = Mathf.Max(viewW / size.x, viewH / size.y);
-            var p = cam.transform.position;
-            sr.transform.position = new Vector3(p.x, p.y, 1f);
-            sr.transform.localScale = new Vector3(scale, scale, 1f);
-        }
-
-        private void PlaceTile(Transform tile, RectTransform anchor)
-        {
-            var cam = Camera.main;
-            if (cam == null) return;
-            var corners = new Vector3[4];
-            anchor.GetWorldCorners(corners);
-            // Canvas_UI is Screen Space - Overlay: corners are screen pixels; project them onto the gameplay plane (z = 0).
-            var depth = -cam.transform.position.z;
-            for (var i = 0; i < corners.Length; i++)
-                corners[i] = cam.ScreenToWorldPoint(new Vector3(corners[i].x, corners[i].y, depth));
-            var center = (corners[0] + corners[2]) * 0.5f;
-            var width = Vector3.Distance(corners[0], corners[3]);
-            var scale = width * tileWidthScale / TileBodyWidth;
-            tile.position = center;
-            tile.rotation = Quaternion.identity;
-            tile.localScale = new Vector3(scale, scale, 1f);
+            // Coming from Action Phase (still the current screen while this one opens): keep the tiles where the player dragged them.
+            if (visible) world.Show(skinConfig, tileAnchors, UIManager.CurrentScreen == UIScreenType.ActionPhaseScreen);
+            else world.Hide();
         }
 
         private void Update()
         {
+            DragTiles();
             if (_finished || autoFinishAfter <= 0f) return;
             _time += Time.deltaTime;
             if (_time >= autoFinishAfter) Finish();
+        }
+
+        // A finger on one half of the screen drags that half's tile left and right until it lifts.
+        private void DragTiles()
+        {
+            var world = World;
+            if (world == null) return;
+            if (Input.touchCount > 0)
+            {
+                for (var i = 0; i < Input.touchCount; i++)
+                {
+                    var t = Input.GetTouch(i);
+                    Track(world, t.fingerId, t.position.x, t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled);
+                }
+            }
+            else if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
+            {
+                Track(world, MouseId, Input.mousePosition.x, Input.GetMouseButtonUp(0));
+            }
+        }
+
+        // A finger is taken the first time it is seen, also one already down when the screen opened
+        // (the player holds the Action Phase pads into Gameplay and keeps dragging).
+        private void Track(GameplayWorld world, int id, float x, bool ended)
+        {
+            if (!_dragLanes.ContainsKey(id) && !ended)
+            {
+                var lane = x < Screen.width * 0.5f ? 0 : 1;
+                // Buttons (Pause) keep their touch; a lane already dragged ignores a second finger.
+                var overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(id == MouseId ? -1 : id);
+                if (overUI || _dragLanes.ContainsValue(lane)) return;
+                _dragLanes[id] = lane;
+                world.BeginDrag(lane, x);
+            }
+            if (!_dragLanes.TryGetValue(id, out var dragged)) return;
+            world.Drag(dragged, x);
+            if (ended) _dragLanes.Remove(id);
         }
 
         /// <summary>Call when the song ends.</summary>

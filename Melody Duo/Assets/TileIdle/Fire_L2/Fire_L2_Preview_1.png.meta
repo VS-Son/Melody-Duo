@@ -1,0 +1,800 @@
+fileFormatVersion: 2
+guid: 2d254006b94b50241971d5a3fbb0e795
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 49
+    textureCompression: 1
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fire_L2_Preview_030
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1567
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 902a5e74968944130800000000000000
+      internalID: 3550129984220013065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_031
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1567
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7b4a61a5690fab0800000000000000
+      internalID: -4976312274573281291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_032
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1567
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8115833cd8e5a2ff0800000000000000
+      internalID: -60131682057432808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_033
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 1567
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1c3537e8663bca0800000000000000
+      internalID: -6002341116348481067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_034
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 1567
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ca8026915680b30800000000000000
+      internalID: 4253761007744756824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_035
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1254
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e511c70083401ee0800000000000000
+      internalID: -1292458875890362907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_036
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1254
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a112a238a9de1970800000000000000
+      internalID: 8727652444317815202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_037
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1254
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f75af88ed8389d0800000000000000
+      internalID: -2773216915548176550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_038
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 1254
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4390f78a199d4f0800000000000000
+      internalID: -803450905637079873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_039
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 1254
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e620a60a5ddcbddf0800000000000000
+      internalID: -154303444811120018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_040
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 941
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d47c6fcdfd92580800000000000000
+      internalID: -8851297452493943482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_041
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 941
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f89a4e5ff7633f860800000000000000
+      internalID: 7562448122499344783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_042
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 941
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0d59195b3f2d4c0800000000000000
+      internalID: -4264077936009293597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_043
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 941
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035da7f449f9c48f0800000000000000
+      internalID: -554893194735987408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_044
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 941
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5eb4ead740f2c840800000000000000
+      internalID: 5243017107618446943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_045
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 628
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6ff9f1b9a871970800000000000000
+      internalID: 8725595201908766426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_046
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 628
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b762a2ad2b3c21670800000000000000
+      internalID: 8508077818988078715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_047
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 628
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03caa2bec8a6f1fa0800000000000000
+      internalID: -5827822239320724432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_048
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 628
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7928c55fcdfbbc70800000000000000
+      internalID: 8988056548287195515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_049
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 628
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7644953e9762310800000000000000
+      internalID: 1379924353197828071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_050
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 315
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6028cfedaa7fd12a0800000000000000
+      internalID: -6764978751983025658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_051
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 315
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d77d66ed8a041370800000000000000
+      internalID: 8292264418468526036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_052
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 315
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e9e145e95427540800000000000000
+      internalID: 5004138682280484478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_053
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 315
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977a033be980ebd50800000000000000
+      internalID: 6754845968806487929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_054
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 315
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1761c48b749ecabc0800000000000000
+      internalID: -3770382293772003727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_055
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 388e5e199445a8350800000000000000
+      internalID: 6019716526891198595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_056
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 2
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4850c1081d6f12a0800000000000000
+      internalID: -6764568165411170226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_057
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 2
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1b6576f2b0fad00800000000000000
+      internalID: 986019141642531265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_058
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 2
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd2fce29f6196950800000000000000
+      internalID: 6442706001418202562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire_L2_Preview_059
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 2
+        width: 404
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59cec7f5832dc1b0800000000000000
+      internalID: -5634808500475475621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Fire_L2_Preview_030: 3550129984220013065
+      Fire_L2_Preview_031: -4976312274573281291
+      Fire_L2_Preview_032: -60131682057432808
+      Fire_L2_Preview_033: -6002341116348481067
+      Fire_L2_Preview_034: 4253761007744756824
+      Fire_L2_Preview_035: -1292458875890362907
+      Fire_L2_Preview_036: 8727652444317815202
+      Fire_L2_Preview_037: -2773216915548176550
+      Fire_L2_Preview_038: -803450905637079873
+      Fire_L2_Preview_039: -154303444811120018
+      Fire_L2_Preview_040: -8851297452493943482
+      Fire_L2_Preview_041: 7562448122499344783
+      Fire_L2_Preview_042: -4264077936009293597
+      Fire_L2_Preview_043: -554893194735987408
+      Fire_L2_Preview_044: 5243017107618446943
+      Fire_L2_Preview_045: 8725595201908766426
+      Fire_L2_Preview_046: 8508077818988078715
+      Fire_L2_Preview_047: -5827822239320724432
+      Fire_L2_Preview_048: 8988056548287195515
+      Fire_L2_Preview_049: 1379924353197828071
+      Fire_L2_Preview_050: -6764978751983025658
+      Fire_L2_Preview_051: 8292264418468526036
+      Fire_L2_Preview_052: 5004138682280484478
+      Fire_L2_Preview_053: 6754845968806487929
+      Fire_L2_Preview_054: -3770382293772003727
+      Fire_L2_Preview_055: 6019716526891198595
+      Fire_L2_Preview_056: -6764568165411170226
+      Fire_L2_Preview_057: 986019141642531265
+      Fire_L2_Preview_058: 6442706001418202562
+      Fire_L2_Preview_059: -5634808500475475621
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -16,10 +16,7 @@ namespace UI.Common_Root
 
         public void OnClickHome() => UIStateMachine.ChangeState(UIScreenType.HomeScreen);
 
-        // No Customize screen yet (tile skins etc.); the tab only highlights for now.
-        public void OnClickCustomize()
-        {
-        }
+        public void OnClickCustomize() => UIStateMachine.ChangeState(UIScreenType.CustomizeScreen);
 
         public void OnClickRank() => UIStateMachine.ChangeState(UIScreenType.RankScreen);
     }

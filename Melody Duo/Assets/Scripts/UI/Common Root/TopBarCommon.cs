@@ -1,3 +1,5 @@
+using Gameplay;
+using TMPro;
 using UI.Base;
 using UI.Core;
 using UI.State;
@@ -15,10 +17,24 @@ namespace UI.Common_Root
         [SerializeField] private Button setting;
         [SerializeField] private Button gem;
         [SerializeField] private GameObject gameplayHUD;
+        [SerializeField] private TextMeshProUGUI coinAmount;
 
 
 
         public override UICommonType UICommonType => UICommonType.TopBar;
+
+        private void OnEnable()
+        {
+            PlayerWallet.Changed += RefreshCoins;
+            RefreshCoins();
+        }
+
+        private void OnDisable() => PlayerWallet.Changed -= RefreshCoins;
+
+        private void RefreshCoins()
+        {
+            if (coinAmount != null) coinAmount.text = PlayerWallet.Coins.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+        }
 
         public override void Refresh(UIScreen screen)
         {
