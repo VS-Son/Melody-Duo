@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0be9b2b1b7a5e6b4881509a686d4c5a3, type: 3}
+  m_Name: ConfigSyncSettings
+  m_EditorClassIdentifier: 
+  tables:
+  - name: Songs
+    sheetUrl: https://docs.google.com/spreadsheets/d/1pETgSd60-oSiuwdtCRPXtr_QyYvPZ2LObgFsqyCgJts/edit?gid=0#gid=0
+    target: {fileID: 11400000, guid: 70f2a2b178aaf99499a5b4c02ba91989, type: 2}
+    enabled: 1

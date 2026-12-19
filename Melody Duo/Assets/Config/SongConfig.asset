@@ -1,0 +1,3741 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47583b105c8450b42b68822d6c6d3ada, type: 3}
+  m_Name: SongConfig
+  m_EditorClassIdentifier: 
+  sourceHash: 35be32a697d6c1105215acb60918932cd04eb0c0
+  updatedAt: 2026-12-19T18:25:29Z
+  rows:
+  - collection: tutorialSongs
+    category: Tutorial
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 0
+    id: Believer_ImagineDragons_Tutorial
+    name: Believer Tutorial
+    fileAudio: Believer_revamp2026_tutorial.mp3
+    filePreview: Believer_revamp2026_tutorial.mp3
+    fileData: Believer_ImaginesDragon_tutorial_easy
+    unlockType: 0
+    offlineAudio: 1
+    offlineData: 1
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 1
+    hasShortVersion: 1
+    shortAudio: Believer_revamp2026_tutorial.mp3
+    shortData: Believer_ImaginesDragon_tutorial_easy
+    shortModeOnly: 1
+    artistName: 
+    imagePreview: 
+    difficulty: 0
+    priority: 0
+    genre: 
+    isFullTutorialSong: 0
+    price: 0
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 0
+    id: Believer_ImagineDragons
+    name: Believer
+    fileAudio: Believer_revamp2026_tutorial.mp3
+    filePreview: Believer_revamp2026_tutorial.mp3
+    fileData: Believer_ImaginesDragon_hard_short
+    unlockType: 0
+    offlineAudio: 1
+    offlineData: 1
+    offlinePreviewAudio: 1
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Imagine Dragons
+    imagePreview: Believer_Imagine-Dragons
+    difficulty: 2
+    priority: 1
+    genre: Rock
+    isFullTutorialSong: 1
+    price: 0
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 1
+    id: DeathBed_Powfu
+    name: death bed (coffee for your head)
+    fileAudio: DeathBed_short_revamp2026.mp3
+    filePreview: DeathBed_short_revamp2026.mp3
+    fileData: DeathBed_Powfu_easy_short
+    unlockType: 1
+    offlineAudio: 1
+    offlineData: 1
+    offlinePreviewAudio: 1
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Powfu
+    imagePreview: Death-Bed_Powfu
+    difficulty: 0
+    priority: 1
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 2
+    id: CountingStars_OneRepublic
+    name: Counting Stars
+    fileAudio: CountingStars_OneRepublic_easy_short.mp3
+    filePreview: CountingStars_OneRepublic_easy_short.mp3
+    fileData: CountingStars_OneRepublic_easy_short
+    unlockType: 1
+    offlineAudio: 1
+    offlineData: 1
+    offlinePreviewAudio: 1
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by One Republic
+    imagePreview: Counting-Stars_One-Republic
+    difficulty: 0
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 3
+    id: BadGuy_Billie Eilish
+    name: bad guy
+    fileAudio: BadGuy_BillieEilish_normal_moodchange_fix.mp3
+    filePreview: BadGuy_BillieEilish_normal_moodchange_fix.mp3
+    fileData: BadGuy_BillieEilish_normal_fixnotes
+    unlockType: 1
+    offlineAudio: 1
+    offlineData: 1
+    offlinePreviewAudio: 1
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Billie Eilish
+    imagePreview: Bad-Guy_Billie-Eilish
+    difficulty: 1
+    priority: 1
+    genre: Alternative
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 4
+    id: Perfect_EdSheeran
+    name: Perfect
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PERFECT_revamp2026_3.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PERFECT_revamp2026_3.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Perfect_EdSheeran_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Ed Sheeran
+    imagePreview: Perfect_EdSheeran
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 5
+    id: DanceMonkey_TonesAndI
+    name: Dance Monkey
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/DanceMonkey_revamp2026.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/DanceMonkey_revamp2026.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/DanceMonkey_TonesAndI_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Tones And I
+    imagePreview: Dance-Monkey_Tones-And-I
+    difficulty: 2
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 6
+    id: PassoBemSolto_DT
+    name: PASSO BEM SOLTO
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PassoBemSolto_DT.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PassoBemSolto_DT.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PassoBemSolto_DT.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: ATLXS
+    imagePreview: Passo_s
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 7
+    id: Sunflower
+    name: Sunflower
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Sunflower_PostMalone_normal.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Sunflower_PostMalone_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Sunflower_PostMalone_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Post Malone ft Swae Lee
+    imagePreview: Sunflower_Post-Malone-x-Swae-Lee
+    difficulty: 1
+    priority: 1
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 8
+    id: BadHabits_EdSheeran
+    name: Bad Habits
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BadHabits_EdSheeran_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BadHabits_EdSheeran_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BadHabits_EdSheeran_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Ed Sheeran
+    imagePreview: Bad-Habbits_Ed-Sheeran
+    difficulty: 2
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 9
+    id: WakeMeUp_Avicii
+    name: Wake Me Up
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/WAKE_ME_UP_REVAMP_2026.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/WAKE_ME_UP_REVAMP_2026.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/WakeMeUp_Avicii_extreme_moodchange_fixstar.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Avicii
+    imagePreview: Wake-Me-Up_Avicii
+    difficulty: 3
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 10
+    id: NoBatidao
+    name: "No Batid\xE3o"
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/NoBatidao_short_hard.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/NoBatidao_short_hard.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/NoBatidao_short_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: ZXKAI
+    imagePreview: NO-BATIDAO
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: superHot
+    index: 10
+    id: NoBatidao_full
+    name: "[Deluxe] No Batid\xE3o"
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/midi_moodchange/NoBatidao_normal.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/midi_moodchange/NoBatidao_normal.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/midi_moodchange/NoBatidao_normal.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: ZXKAI
+    imagePreview: NO-BATIDAO
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 10
+    id: MontagemMiau_brasileira
+    name: Montagem Miau
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemMiau_normal.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemMiau_normal.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemMiau_normal.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Lenar
+    imagePreview: MontagenMiau
+    difficulty: 1
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 10
+    id: MontagemBailao_hard
+    name: "MONTAGEM BAIL\xC3O"
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemBailao_hard.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemBailao_hard.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemBailao_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: MXZI
+    imagePreview: Montagem-bailao
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 10
+    id: MontagemTomada_DT
+    name: Montagem Tomada
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemTomada_DT.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemTomada_DT.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MontagemTomaDa_DT_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: MXZI
+    imagePreview: MontagemTomada_s
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 11
+    id: HowYouLikeThat_BlackPink
+    name: SongData_Config_replace
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HowYouLikeThat_BlackPink_easy_full_fix.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HowYouLikeThat_BlackPink_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HowYouLikeThat_BlackPink_easy_full_fix.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: BLACKPINK
+    imagePreview: HowYouLikeThat_BlackPink
+    difficulty: 1
+    priority: 1
+    genre: KPop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 12
+    id: Wellerman_AlexanderNakarada
+    name: Wellerman
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheWellerman_AlexanderNakarada_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/Wellerman_AlexanderNakarada_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheWellerman_AlexanderNakarada_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Alexander Nakarada
+    imagePreview: Wellerman
+    difficulty: 2
+    priority: 1
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 13
+    id: HaiPhutHon_Phao
+    name: 2 Phut Hon
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HaiPhutHon_Phao_easy_full.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HaiPhutHon_Phao_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HaiPhutHon_Phao_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: "Original by Ph\xE1o, Kaiz"
+    imagePreview: 2-Phut-Hon_Phao
+    difficulty: 0
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 14
+    id: OldMacDonaldHadaFarm_TheCountdownKids
+    name: Old MacDonald Had a Farm
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OldMacDonaldHasAFarm_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OldMacDonaldHasAFarm_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OldMacDonaldHasAFarm_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Countdown Kids
+    imagePreview: Old-MacDonald-Had-a-Farm_The-Countdown-Kids
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 15
+    id: TheMeowerInTheDell_MotherGooseClub
+    name: The Meower In The Dell
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TheFarmerInTheDell_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TheFarmerInTheDell_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TheFarmerInTheDell_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Mother Goose Club
+    imagePreview: The-Meower-In-The-Dell_Mother-Goose-Club
+    difficulty: 1
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 16
+    id: LOSVOLTAJE_DT
+    name: LOS VOLTAJE
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LosVoltaje_normal.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LosVoltaje_normal.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LosVoltaje_normal.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Sayfalse, Yb Wasg'ood, Ariis
+    imagePreview: Losvoltajes_s
+    difficulty: 1
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 17
+    id: Snowman_Sia_easy
+    name: Snowman
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Snowman_Revamp2026_5.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Snowman_Revamp2026_5.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Snowman_Sia_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Sia
+    imagePreview: Snowman_Sia
+    difficulty: 0
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 18
+    id: LunaBala_normal
+    name: Luna Bala
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LunaBala_normal.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LunaBala_normal.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LunaBala_normal.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Yb Wasg'ood, Ariis
+    imagePreview: Lunabala_s
+    difficulty: 1
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: new
+    index: 19
+    id: Megalovania_hard
+    name: MEGALOVANIA
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Megalovania_hard.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Megalovania_hard.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Megalovania_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Undertale OST
+    imagePreview: Megalovania
+    difficulty: 2
+    priority: 1
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 20
+    id: Stayfora_LittleWhile
+    name: Stay for a Little While
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/StayForALittleWhile_Wildflowers_democontent.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/StayForALittleWhile_Wildflowers_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/StayForALittleWhile_Wildflowers_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Wildflowers ft. Russell Vista, Christine Smit
+    imagePreview: StayForALittleWhile_WildflowersFeat.RussellVistaChristineSmit
+    difficulty: 1
+    priority: 1
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 21
+    id: Believer_ImagineDragons_full
+    name: '[Deluxe] Believer'
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Believer_revamp2026.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Believer_revamp2026.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Believer_ImaginesDragon_fixnotes.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Imagine Dragons
+    imagePreview: Believer_Imagine-Dragons
+    difficulty: 2
+    priority: 1
+    genre: Rock
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 22
+    id: DeathBed_Powfu_full
+    name: '[Deluxe] death bed (coffee for your head)'
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Deathbed_revamp2026.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Deathbed_revamp2026.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DeathBed_Powfu_easy_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Powfu
+    imagePreview: Death-Bed_Powfu
+    difficulty: 0
+    priority: 1
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 23
+    id: CountingStars_OneRepublic_full
+    name: '[Deluxe] Counting Stars'
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CountingStars_OneRepublic_easy_full_Oct2024_addnote.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CountingStars_OneRepublic_easy_full_Oct2024_addnote.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CountingStars_OneRepublic_easy_full_Oct2024.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by One Republic
+    imagePreview: Counting-Stars_One-Republic
+    difficulty: 0
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: new
+    index: 23
+    id: Thunder_ImagineDragons
+    name: Thunder
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Thunder_revamp2026_3.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Thunder_revamp2026_3.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thunder_ImagineDragons_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Original by Imagine Dragons
+    imagePreview: Thunder_ImagineDragons
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 24
+    id: HappyBirthday_TheCountdownKids
+    name: Happy Birthday
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/HappyBirthday_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/HappyBirthday_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/HappyBirthday_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Countdown Kids
+    imagePreview: Happy-Birthday_The-Countdown-Kids
+    difficulty: 0
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 25
+    id: Dive_Into_You
+    name: Dive Into You
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DiveIntoYou_LovingCaliber_normal_moodchange_fixrule.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DiveIntoYou_LovingCaliber_medium_short.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DiveIntoYou_LovingCaliber_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Loving Caliber
+    imagePreview: Dive_Into_You
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 26
+    id: OhMyKitten
+    name: Oh My Kitten
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OhMyDarling_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OhMyDarling_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/OhMyDarling_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Countdown Kids
+    imagePreview: Oh-My-Kitten
+    difficulty: 2
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 27
+    id: Monody_TheFatRat_medium
+    name: Monody
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Monody_TheFatRat_medium.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Monody_TheFatRat_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Monody_TheFatRat_medium.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: TheFatRat, Laura Brehm
+    imagePreview: Monody_TheFatRat
+    difficulty: 1
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: hot
+    index: 28
+    id: Unity_TheFatRat_hard
+    name: Unity
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Unity_TheFatRat_hard.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Unity_TheFatRat_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Unity_TheFatRat_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: TheFatRat
+    imagePreview: Unity_TheFatRat
+    difficulty: 2
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 29
+    id: TomThePiper'sCat
+    name: Tom The Piper's Cat
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TomThePiperSon_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TomThePiperSon_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/TomThePiperSon_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Countdown Kids
+    imagePreview: Tom-The-Piper's-Cat_The-Countdown-Kids
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 30
+    id: Two_Different_Minds
+    name: Two Different Minds
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TwoDifferentMinds_EllaFaye_exteme.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TwoDifferentMinds_EllaFaye_exteme_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TwoDifferentMinds_EllaFaye_exteme_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Ella Faye ft. Le June
+    imagePreview: Two_Different _Minds
+    difficulty: 3
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 31
+    id: ThisOldCat
+    name: This Old Cat
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/ThisOldMan_DuetCats.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/ThisOldMan_DuetCats.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatSong/ThisOldMan_DuetTiles.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Countdown Kids
+    imagePreview: This-Old-Cat_The-Countdown-Kids
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 32
+    id: PlayingWithFire_BlackPink
+    name: Playing With Fire
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PlayingWithFire_BlackPink_medium_full_fix.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PlayingWithFire_BlackPink_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/PlayingWithFire_BlackPink_medium_full_fix.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: BLACKPINK
+    imagePreview: Playing-With-Fire_Blackpink
+    difficulty: 1
+    priority: 1
+    genre: KPop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 1001001
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 33
+    id: BANGBANGBANG_BigBang_hard_full
+    name: Bang Bang Bang
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BANGBANGBANG_BigBang_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BANGBANGBANG_BigBang_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BANGBANGBANG_BigBang_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: BIGBANG
+    imagePreview: BangBangBang
+    difficulty: 2
+    priority: 1
+    genre: KPop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: superHot
+    index: 34
+    id: Rush_E
+    name: Rush E
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Rush_E_normal_length.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Rush_E_normal_length.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Rush_E_normal_length_extreme_diff.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Sheet Music Boss
+    imagePreview: Rush_E
+    difficulty: 4
+    priority: 1
+    genre: Alternative
+    isFullTutorialSong: 0
+    price: 1
+    revision: 1
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 35
+    id: DeckTheHalls_JordinSparks_medium
+    name: Deck the Halls
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DeckTheHalls_JordinSparks_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DeckTheHalls_JordinSparks_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/DeckTheHalls_JordinSparks_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Jordin Sparks
+    imagePreview: DeckTheHalls_JordinSparks
+    difficulty: 1
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 36
+    id: JingleBells_AlexanderLEstrange_extreme
+    name: Jingle Bells
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JingleBells_AlexanderLEstrange_extreme_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JingleBells_AlexanderLEstrange_extreme_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JingleBells_AlexanderLEstrange_extreme_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Alexander L'Estrange
+    imagePreview: JingleBells_AlexanderLEstrange
+    difficulty: 3
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 37
+    id: ChangingTheWorld_JasonPedder
+    name: Changing The World
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ChangingTheWorld_JasonPedder_easy_full_fix.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ChangingTheWorld_JasonPedder_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ChangingTheWorld_JasonPedder_easy_full_fix.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Steve Dymond, Richard Kimmings, Jason Pedder, Barrie Gledden
+    imagePreview: ChangingTheWorld
+    difficulty: 0
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 38
+    id: Just_like_in_the_Movies
+    name: Just like in the Movies
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/JustLikeInTheMovies_ParticleHouse_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/JustLikeInTheMovies_ParticleHouse_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/JustLikeInTheMovies_ParticleHouse_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Particle House ft. Le June
+    imagePreview: Just_like_in_the_Movies
+    difficulty: 2
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 39
+    id: Xenogenesis_TheFatRat_easy
+    name: Xenogenesis
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Xenogenesis_TheFatRat_easy.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Xenogenesis_TheFatRat_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Xenogenesis_TheFatRat_easy.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: TheFatRat
+    imagePreview: Xenogenesis_TheFatRat
+    difficulty: 0
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 40
+    id: NoNoNo_TheFatRat_medium
+    name: No No No
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/NoNoNo_TheFatRat_medium.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/NoNoNo_TheFatRat_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/NoNoNo_TheFatRat_medium.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: TheFatRat
+    imagePreview: NoNoNo_TheFatRat
+    difficulty: 1
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 41
+    id: Hunger_TheFatRat_easy
+    name: Hunger
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Hunger_TheFatRat_easy.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Hunger_TheFatRat_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheFatRat/Hunger_TheFatRat_easy.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: TheFatRat
+    imagePreview: Hunger_TheFatRat
+    difficulty: 0
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 42
+    id: DeathByGlamour_TobyFox_medium
+    name: Death By Glamour
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/DeathByGlamour_TobyFox/DeathByGlamour_TobyFox_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/DeathByGlamour_TobyFox/DeathByGlamour_TobyFox_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/DeathByGlamour_TobyFox/DeathByGlamour_TobyFox_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Toby Fox
+    imagePreview: UNDERTALE
+    difficulty: 1
+    priority: 2
+    genre: Rock
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 43
+    id: WitchingHour__RandallBreneman_easy
+    name: Witching Hour
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/WitchingHour__RandallBreneman/WitchingHour__RandallBreneman_easy_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/WitchingHour__RandallBreneman/WitchingHour__RandallBreneman_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/WitchingHour__RandallBreneman/WitchingHour__RandallBreneman_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Randall Breneman, Jake Field
+    imagePreview: Surfing_The_Alligator
+    difficulty: 0
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 44
+    id: TheGhost_NIVIRO_hard
+    name: The Ghost
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/TheGhost_NIVIRO/TheGhost_NIVIRO_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/TheGhost_NIVIRO/TheGhost_NIVIRO_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/TheGhost_NIVIRO/TheGhost_NIVIRO_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: NIVIRO
+    imagePreview: The_Ghost
+    difficulty: 2
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 45
+    id: HauntedHouse_Neoni_easy
+    name: Haunted House
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/HauntedHouse_Neoni/HauntedHouse_Neoni_easy_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/HauntedHouse_Neoni/HauntedHouse_Neoni_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/HauntedHouse_Neoni/HauntedHouse_Neoni_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Neoni
+    imagePreview: Haunted_House
+    difficulty: 0
+    priority: 2
+    genre: Alternative
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 46
+    id: AnnabellesTeaParty_NIVIRO_extreme
+    name: Annabelle's Tea Party
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/AnnabellesTeaParty_NIVIRO/AnnabellesTeaParty_NIVIRO_extreme_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/AnnabellesTeaParty_NIVIRO/AnnabellesTeaParty_NIVIRO_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/AnnabellesTeaParty_NIVIRO/AnnabellesTeaParty_NIVIRO_extreme_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: NIVIRO
+    imagePreview: Annabelles_Tea_Party
+    difficulty: 3
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 47
+    id: SurfingTheAlligator_RandallBreneman_medium
+    name: Surfing The Alligator
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/SurfingTheAlligator_RandallBreneman/SurfingTheAlligator_RandallBreneman_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/SurfingTheAlligator_RandallBreneman/SurfingTheAlligator_RandallBreneman_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Halloween2024/SurfingTheAlligator_RandallBreneman/SurfingTheAlligator_RandallBreneman_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Randall Breneman, Jake Field
+    imagePreview: Surfing_The_Alligator
+    difficulty: 1
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 48
+    id: JoyToTheWorld_JordinSparks_hard
+    name: Joy to the World
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JoyToTheWorld_JordinSparks_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JoyToTheWorld_JordinSparks_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JoyToTheWorld_JordinSparks_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Jordin Sparks
+    imagePreview: JoyToTheWorld_JordinSparks
+    difficulty: 2
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 49
+    id: AuldLangSyne_LovingCaliber_medium
+    name: Auld Lang Syne
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/AuldLangSyne_LovingCaliber_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/AuldLangSyne_LovingCaliber_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/AuldLangSyne_LovingCaliber_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Loving Caliber
+    imagePreview: AuldLangSyne_LovingCaliber
+    difficulty: 1
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 50
+    id: MyPerfectChristmas_GarthBardsley_hard
+    name: My Perfect Christmas
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MyPerfectChristmas_GarthBardsley_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MyPerfectChristmas_GarthBardsley_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/MyPerfectChristmas_GarthBardsley_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Garth Bardsley
+    imagePreview: MyPerfectChristmas_GarthBardsley
+    difficulty: 2
+    priority: 2
+    genre: Jazz
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 51
+    id: DanceLikeNobodyWatching_Siine_medium
+    name: "Dance Like Nobody\u2019s Watching"
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/DanceLikeNobodysWatching_Siine_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/DanceLikeNobodysWatching_Siine_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/DanceLikeNobodysWatching_Siine_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Siine
+    imagePreview: Dance_Like_Nobodys_Watching_Siine
+    difficulty: 1
+    priority: 2
+    genre: Dance
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 52
+    id: GlitzAtTheRitz_JulesGaia_extreme
+    name: Glitz At The Ritz
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/GlitzAtTheRitz_JulesGaia_extreme_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/GlitzAtTheRitz_JulesGaia_extreme_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/GlitzAtTheRitz_JulesGaia_extreme_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Jules Gaia
+    imagePreview: Glitz_At_The_Ritz_
+    difficulty: 3
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 53
+    id: StickTogether_ElijahN_medium
+    name: Stick Together
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/StickTogether_ElijahN_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/StickTogether_ElijahN_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/StickTogether_ElijahN_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Elijah N
+    imagePreview: Stick_Together_
+    difficulty: 1
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 54
+    id: YouGotMeToo_LovingCaliber_easy
+    name: You Got Me Too
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/YouGotMeToo_LovingCaliber_easy_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/YouGotMeToo_LovingCaliber_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/YouGotMeToo_LovingCaliber_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Loving Caliber
+    imagePreview: You_Got_Me_Too
+    difficulty: 0
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 55
+    id: TransatlanticSession_TimRenwick_hard
+    name: Transatlantic Session
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/TransatlanticSession_TimRenwick_hard_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/TransatlanticSession_TimRenwick_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Thanksgiving2024/TransatlanticSession_TimRenwick_hard_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Tim Renwick
+    imagePreview: Transatlantic_Session
+    difficulty: 2
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 56
+    id: Lost_In_America
+    name: Lost In America
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/LostInAmerica_DanielKadawatha_hard_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/LostInAmerica_DanielKadawatha_hard_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/LostInAmerica_DanielKadawatha_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Daniel Kadawatha
+    imagePreview: LostInAmerica
+    difficulty: 2
+    priority: 1
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 57
+    id: We_Got_It_Covered
+    name: We Got It Covered
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/WeGotItCovered_Seralya_medium_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/WeGotItCovered_Seralya_medium_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/WeGotItCovered_Seralya_medium_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Seralya
+    imagePreview: WeGotItCovered_Seralya_AliceWendt
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 58
+    id: Feelin'It_JamesGunnarMason
+    name: Feelin' It
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/FeelinIt_JamesGunnarMason_medium_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/FeelinIt_JamesGunnarMason_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/FeelinIt_JamesGunnarMason_medium_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Ethan Kaufmann, James Gunnar Mason
+    imagePreview: FeelinIt
+    difficulty: 1
+    priority: 1
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 59
+    id: WHY_Tell_Me
+    name: WHY (Tell Me)
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/WHY_SRA_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/WHY_SRA_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/WHY_SRA_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Sra ft. Dasloe
+    imagePreview: WHY_Tell_Me
+    difficulty: 2
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 60
+    id: Boom_Boom_Boom_to_the_Beat
+    name: Boom Boom Boom (to the Beat)
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BoomBoomBoom_VickiVox_extreme.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BoomBoomBoom_VickiVox_extreme_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BoomBoomBoom_VickiVox_extreme_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Vicki Vox ft Superintendent Mccupcakes
+    imagePreview: boom_boom_boom
+    difficulty: 3
+    priority: 1
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 61
+    id: You_Are_My_Melody
+    name: You Are My Melody
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/YouAreMyMelody_CollinLim_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/YouAreMyMelody_CollinLim_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/YouAreMyMelody_CollinLim_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Collin Lim ft. Adelyn Paik
+    imagePreview: You_Are_My_Melody
+    difficulty: 2
+    priority: 1
+    genre: KPop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 62
+    id: Love_Hour
+    name: Love Hour
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LoveHour_AdelynPaik_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LoveHour_
+      AdelynPaik_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LoveHour_AdelynPaik_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Adelyn paik ft. Collin Lim
+    imagePreview: Love_Hour
+    difficulty: 1
+    priority: 1
+    genre: KPop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 63
+    id: The_One_Who_Saves_Me
+    name: The One Who Saves Me
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TheOneWhoSavesMe_LovingCaliber_normal.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TheOneWhoSavesMe_LovingCaliber_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheOneWhoSavesMe_LovingCaliber_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Loving Caliber
+    imagePreview: The_One_Who_Saves_Me
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 64
+    id: Finale_in_the_Rain
+    name: Finale in the Rain
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FinaleInTheRain_AdelynPaik_extreme.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FinaleInTheRain_AdelynPaik_extreme_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FinaleInTheRain_AdelynPaik_extreme_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Adelyn Paik ft. Dasloe
+    imagePreview: Finale_in_the_Rain
+    difficulty: 3
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 65
+    id: Heaven_Forbid
+    name: Heaven Forbid
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HeavenForbid_Pastis_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HeavenForbid_Pastis_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/HeavenForbid_Pastis_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Pastis ft. Martin Hall, Cassandra Holmquist
+    imagePreview: Heaven_Forbid
+    difficulty: 1
+    priority: 1
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 66
+    id: QueensAndKings_Curio_easy
+    name: Queens and Kings
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/QueensAndKings_Curio_easy.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/QueensAndKings_Curio_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/QueensAndKings_Curio_easy.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Curio, Paulina Froling
+    imagePreview: QueensAndKings
+    difficulty: 0
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 67
+    id: TheWinner_TapeMachines
+    name: The Winner
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/TheWinner_TapeMachines_medium.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/TheWinner_TapeMachines_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/TheWinner_TapeMachines_medium.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Tape Machines, Frigga
+    imagePreview: TheWinner
+    difficulty: 1
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 68
+    id: RazorsEdge_Gaillardia
+    name: Razors Edge
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RazorsEdge_Gaillardia_medium.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RazorsEdge_Gaillardia_medium_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RazorsEdge_Gaillardia_medium.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Gaillardia, Karolina Laang
+    imagePreview: RazorsEdge
+    difficulty: 1
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 69
+    id: He_Says_She_Says
+    name: He Says, She Says
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HeSaysSheSays_Aks_Lakshmi_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HeSaysSheSays_Aks_Lakshmi_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HeSaysSheSays_Aks_Lakshmi_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Aks ft. Lakshmi
+    imagePreview: He_Says_She_Says
+    difficulty: 2
+    priority: 2
+    genre: Filmi
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 70
+    id: EsperandoTuDM
+    name: Esperando Tu DM
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EsperandoTuDm_Lu-Ni_JuliaCarbajal_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/EsperandoTuDm_Lu-Ni_JuliaCarbajal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EsperandoTuDm_Lu-Ni_JuliaCarbajal_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Lu-Ni ft. Julia Carbajal
+    imagePreview: EsperandoTuDM_Lu-NiFtJuliaCarbajal
+    difficulty: 1
+    priority: 2
+    genre: Latin
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 71
+    id: TanCercaTanLejos_JoseDanielMiraz
+    name: Tan Cerca Tan Lejos
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TanCercaTanLejos_JoseDanielMiraz_easy_full.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TanCercaTanLejos_JoseDanielMiraz_easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TanCercaTanLejos_JoseDanielMiraz_easy_full.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Jose Daniel Miraz, Maria Gabriela Otaiza
+    imagePreview: TanCercaTanLejos
+    difficulty: 0
+    priority: 2
+    genre: Latin
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 72
+    id: LaPasoBien
+    name: La Paso Bien
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LaPasoBien_Lu-Ni_JuliaCarbajal.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LaPasoBien_Lu-Ni_JuliaCarbajal_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LaPasoBien_Lu-Ni_JuliaCarbajal.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Lu-Ni ft. Julia Carbajal
+    imagePreview: LaPasoBien_Lu-NiFtJuliaCarbajal
+    difficulty: 2
+    priority: 2
+    genre: Latin
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 73
+    id: Big_Bad_Surprise
+    name: Big Bad Surprise
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BigBadSurprise_DAJANA_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BigBadSurprise_DAJANA_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BigBadSurprise_DAJANA_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Dajana ft. Mamie, Zorro
+    imagePreview: Big_Bad_Surprise
+    difficulty: 2
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 74
+    id: Hero
+    name: Hero
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Hero_Zorro_normal.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Hero_Zorro_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Hero_Zorro_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Zorro
+    imagePreview: EsperandoTuDM_Lu-NiFtJuliaCarbajal
+    difficulty: 1
+    priority: 2
+    genre: RnB
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 75
+    id: Beautiful_Life
+    name: Beautiful Life
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BeautifulLife_RainJewels_normal.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BeautifulLife_RainJewels_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BeautifulLife_RainJewels_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Rain Jewels
+    imagePreview: FeelAboutUs_Lu-NiFtJuliaCarbajal
+    difficulty: 1
+    priority: 2
+    genre: RnB
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 76
+    id: OurOwnThing
+    name: Our Own Thing
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/OurOwnThing
+      _Binkley.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/OurOwnThing
+      _Binkley_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/OurOwnThing
+      _Binkley.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Binkley Feat. Big Girl
+    imagePreview: OurOwnThing_BinkleyFtBigGirl
+    difficulty: 2
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 1
+    enable: 0
+    label: 
+    index: 77
+    id: SoulTies
+    name: Soul Ties
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/SoulTies_XavyRusan_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/SoulTies_XavyRusan_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/SoulTies_XavyRusan_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Xavy Rusan ft. King Sis
+    imagePreview: SoulTies_XavyRusanFtKingSis
+    difficulty: 1
+    priority: 2
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 78
+    id: HelpYourself
+    name: Help Yourself
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HelpYourself_SuperintendentMcCupcakes.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HelpYourself_SuperintendentMcCupcakes_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/HelpYourself_SuperintendentMcCupcakes.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Superintendent Mccupcakes ft. Dajana
+    imagePreview: HelpYourself_SuperintendentMccupcakesFtDajana
+    difficulty: 3
+    priority: 2
+    genre: HipHop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 79
+    id: FeelaboutUs
+    name: Feel about Us
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FeelAboutUs_Lu-Ni_NeiNei.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FeelAboutUs_Lu-Ni_NeiNei_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/FeelAboutUs_Lu-Ni_NeiNei.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Lu-Ni ft. Neinei
+    imagePreview: FeelAboutUs_Lu-NiFtJuliaCarbajal
+    difficulty: 3
+    priority: 2
+    genre: Latin
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 80
+    id: IWantYou
+    name: I Want You
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/IWantYou_LovingCaliber_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/IWantYou_LovingCaliber_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/IWantYou_LovingCaliber_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Loving Caliber
+    imagePreview: IWantYou_LovingCaliber
+    difficulty: 1
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 81
+    id: Windows_Epidemic
+    name: Windows
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Windows_MiaPfrrman_RevelDay_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Windows_MiaPfrrman_RevelDay_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Windows_MiaPfrrman_RevelDay_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Mia Pfirrman ft. Revel Day
+    imagePreview: Windows
+    difficulty: 2
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 82
+    id: Epilogue
+    name: epilogue
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/epilogue_CollinLim_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/epilogue_CollinLim_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/epilogue_CollinLim_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Adelyn paik ft. Collin Lim
+    imagePreview: Epilogue
+    difficulty: 1
+    priority: 2
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 83
+    id: Good_Ol_Boys
+    name: Good Ol' Boys
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/GoodOlBoys_TerryDevine-King_medium_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/GoodOlBoys_TerryDevine-King_medium_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/GoodOlBoys_TerryDevine-King_medium_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Terry Devine-King
+    imagePreview: Good_Ol_Boys
+    difficulty: 1
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 84
+    id: Record_Breakers
+    name: Record Breakers
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/RecordBreakers_PamelaJayneWood_hard_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/RecordBreakers_PamelaJayneWood_hard_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/RecordBreakers_PamelaJayneWood_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Pamela Jayne Wood
+    imagePreview: Record_Breakers
+    difficulty: 0
+    priority: 2
+    genre: Rock
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 85
+    id: Heroes
+    name: Heroes
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Heroes_KesLoy_easy_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Heroes_KesLoy_easy_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Heroes_KesLoy_easy_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Kes Loy
+    imagePreview: Heroes
+    difficulty: 0
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 86
+    id: Star_Spangled_Banner
+    name: Star Spangled Banner
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/StarSpangledBanner_PaulMottram_easy_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/StarSpangledBanner_PaulMottram_easy_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/StarSpangledBanner_PaulMottram_easy_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Paul Mottram
+    imagePreview: Star_Spangled_Banner
+    difficulty: 0
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 87
+    id: America
+    name: America
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/America_MartiAmado_easy_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/America_MartiAmado_easy_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/US_4thofJuly/America_MartiAmado_easy_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Marti Amado
+    imagePreview: America
+    difficulty: 0
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 88
+    id: Zanobi
+    name: Zanobi
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Zanobi_Catiso_easy_moodchange.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Zanobi_Catiso_easy_moodchange_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EURO/Zanobi_Catiso_easy_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Catiso
+    imagePreview: Zanobi
+    difficulty: 0
+    priority: 2
+    genre: Electronic
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 89
+    id: ParisDreamer_LincolnGrounds
+    name: Paris Dreamer
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/ParisDreamer_LincolnGrounds_extreme.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/ParisDreamer_LincolnGrounds_extreme_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/ParisDreamer_LincolnGrounds_extreme.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Lincoln Grounds, Bob Bradley
+    imagePreview: ParisDreamer
+    difficulty: 3
+    priority: 2
+    genre: Jazz
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 90
+    id: RunAwayWithMe_Roof_hard
+    name: Run Away With Me
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RunAwayWithMe_Roof_hard.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RunAwayWithMe_Roof_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Olympic_2024/RunAwayWithMe_Roof_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Roof, Paper Twins
+    imagePreview: RunAwayWithMe_Roof_PaperTwins
+    difficulty: 2
+    priority: 2
+    genre: Rock
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 91
+    id: Jingle_With_Me
+    name: Jingle With Me
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JingleWithMe_Flickering_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/JingleWithMe_Flickering_normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/JingleWithMe_Flickering_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Flickering ft. G Curtis
+    imagePreview: Jingle_With_Me
+    difficulty: 1
+    priority: 1
+    genre: RnB
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 92
+    id: A_Christmas_Of_Our_Own
+    name: A Christmas Of Our Own
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasOfOurOwn-TheSnowyHillSingers_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasOfOurOwn-TheSnowyHillSingers_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasOfOurOwn-TheSnowyHillSingers_hard_moodchange.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Snowy Hill Singers ft. Mia Stegmar
+    imagePreview: A_Christmas_Of_Our_Own
+    difficulty: 2
+    priority: 2
+    genre: Jazz
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 93
+    id: A_Christmas_Kiss
+    name: A Christmas Kiss
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasKiss_TheSnowyHillSingers_hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasKiss_TheSnowyHillSingers_hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AChristmasKiss_TheSnowyHillSingers_hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: The Snowy Hill Singers ft. Mia Stegmar
+    imagePreview: A_Christmas_Kiss
+    difficulty: 2
+    priority: 2
+    genre: Jazz
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 94
+    id: ChristmasWillBeOnlyYouandMe
+    name: Christmas Will Be Only You and Me
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ChristmasWillBeOnlyYouandMe_Nashional_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/ChristmasWillBeOnlyYouandMe_Nashional_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ChristmasWillBeOnlyYouandMe_Nashional_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Nashional Feat. Vincent Vega, Frida Winsth
+    imagePreview: ChristmasWillBeOnlyYouAndMe_Nashional
+    difficulty: 0
+    priority: 2
+    genre: Country
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 95
+    id: TheGhostOfChristmas
+    name: The Ghost Of Christmas
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheGhostOfChristmas_InWintertime_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/TheGhostOfChristmas_InWintertime_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/TheGhostOfChristmas_InWintertime_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: In Wintertime ft. Mia Stegmar
+    imagePreview: TheGhostOfChristmas_InWintertimeFtMiaStegmar
+    difficulty: 0
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 96
+    id: EnEstaNavidad_JeffMeegan
+    name: En Esta Navidad
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EnEstaNavidad_JeffMeegan_hard_full_fix.mp3
+    filePreview: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EnEstaNavidad_JeffMeegan_hard_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/EnEstaNavidad_JeffMeegan_hard_full_fix.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: David Tobin, Malcolm Edmonstone, Jeff Meegan, James Zavaleta
+    imagePreview: EnEstaNavidad
+    difficulty: 2
+    priority: 2
+    genre: Jazz
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: softLaunchSongs
+    category: Popular
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 97
+    id: LetItGo
+    name: Let It Go
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LetItGo_Pastis_normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LetItGo_Pastis_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LetItGo_Pastis_normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: Pastis ft. Mia Stegmar
+    imagePreview: LetItGo_PastisFtMiaStegmar
+    difficulty: 1
+    priority: 2
+    genre: Folk
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 349
+    id: Ready_To_Nap
+    name: Ready To Nap
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ReadyToNap_120_Easy_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/ReadyToNap_120_Easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ReadyToNap_120_Easy_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 0
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 350
+    id: Totteringly
+    name: Totteringly
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Totteringly_95_Easy_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Totteringly_95_Easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Totteringly_95_Easy_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 0
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 352
+    id: Cute_Cute_Cute
+    name: Cute Cute Cute
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CuteCuteCute_120_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/CuteCuteCute_120_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CuteCuteCute_120_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 353
+    id: Mamamoomama
+    name: Mamamoomama
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Mamamoomama_88_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Mamamoomama_88_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Mamamoomama_88_Normal_moodchange_fixrule.mid
+    unlockType: 2
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 200
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 354
+    id: Like_A_Puppy
+    name: Like A Puppy
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LikeAPuppy_120_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LikeAPuppy_120_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/LikeAPuppy_120_Normal_moodchange_fixrule.mid
+    unlockType: 2
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 200
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 355
+    id: Spacing_Out
+    name: Spacing Out
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/SpacingOut_140_Hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/SpacingOut_140_Hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/SpacingOut_140_Hard.mid
+    unlockType: 2
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 2
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 200
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 356
+    id: Going_On_A_Blind_Date
+    name: Going On A Blind Date
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/GoingOnABlindDate_123_Easy_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/GoingOnABlindDate_123_Easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/GoingOnABlindDate_123_Easy_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 0
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 357
+    id: Cute
+    name: Cute
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Cute_100_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Cute_100_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Cute_100_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 358
+    id: Qooo
+    name: Qooo
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Qooo_120_Hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Qooo_120_Hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Qooo_120_Hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 2
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 359
+    id: Puzzled
+    name: Puzzled
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Puzzled_124_Hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Puzzled_124_Hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Puzzled_124_Hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 2
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 360
+    id: One_Two_Three
+    name: One Two Three
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/OneTwoThree_120bpm_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/OneTwoThree_120bpm_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/OneTwoThree_120bpm_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 361
+    id: Lalala_Song
+    name: Lalala Song
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LalalaSong_140_Hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LalalaSong_140_Hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/LalalaSong_140_Hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 2
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 362
+    id: A_Little_Hero
+    name: A Little Hero
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ALittleHero_130_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/ALittleHero_130_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ALittleHero_130_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 363
+    id: Alice_In_Wonderland
+    name: Alice In Wonderland
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/AliceInWonderland_95_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AliceInWonderland_95_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/AliceInWonderland_95_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 364
+    id: Bear_Man
+    name: Bear Man
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BearMan_140_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/BearMan_140_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/BearMan_140_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 365
+    id: Butterfly_Wing
+    name: Butterfly's Wing
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ButterflysWing_120_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/ButterflysWing_120_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/ButterflysWing_120_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 366
+    id: Camtono
+    name: Camtono
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Camtono_120_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/Camtono_120_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/Camtono_120_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 367
+    id: Catching_Dragonflies
+    name: Catching Dragonflies
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatchingDragonflies_120_Normal_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/CatchingDragonflies_120_Normal_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CatchingDragonflies_120_Normal_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 1
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 368
+    id: Animal_Farm
+    name: Animal Farm
+    fileAudio: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AnimalFarm_120_Hard.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/ChildrensZoo_120_Hard_preview.mp3
+    fileData: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/AnimalFarm_120_Hard.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 2
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
+  - collection: onlineSongs
+    category: Instrumental
+    order: 0
+    disable: 0
+    enable: 0
+    label: 
+    index: 369
+    id: Cutie_Of_Park
+    name: Cutie Of Park
+    fileAudio: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CutieOfPark_146_Easy_moodchange_fixrule.mp3
+    filePreview: https://cf.gsgeneral.amanotes.net/23q3duettiles/Content/CutieOfPark_146_Easy_preview.mp3
+    fileData: https://d2jyo5jq6fv6y.cloudfront.net/23q3duettiles/Content/CutieOfPark_146_Easy_moodchange_fixrule.mid
+    unlockType: 1
+    offlineAudio: 0
+    offlineData: 0
+    offlinePreviewAudio: 0
+    loadType: midi
+    tutorial: 0
+    hasShortVersion: 0
+    shortAudio: 
+    shortData: 
+    shortModeOnly: 0
+    artistName: 
+    imagePreview: Instrumental
+    difficulty: 0
+    priority: 3
+    genre: Pop
+    isFullTutorialSong: 0
+    price: 1
+    revision: 0
