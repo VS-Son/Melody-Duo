@@ -10,14 +10,14 @@
 - Cách 2: `TileIdleView.OnEnable` vẽ khung đúng thời điểm ngay.
 - Play test: đổi tab vẽ đúng khung ngay; Home → Customize tiếp tục anim từ khung đang chạy (không còn ảnh tĩnh); ở Home anim giữ 21.7 MB; vào Action Phase còn 0 MB; mở lại Customize sau đó nạp lại bình thường (ảnh tĩnh 1–2 khung). Console sạch.
 
-**Còn dở:** popup nâng cấp vẫn giải phóng khi đóng (cố ý). Chưa commit.
+**Còn dở:** popup nâng cấp vẫn giải phóng khi đóng (cố ý). Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-20 — Watch Ad mở khoá ngay (chưa có SDK)
 **Yêu cầu:** bấm Watch Ad thì mở luôn, chưa cần SDK.
 
 **Đã làm:** `CustomizeScreen.OnClickSkin`, nhánh `TileSkinUnlock.Ad`: gọi `TileSkinProgress.Unlock` rồi gắn ngay vào làn đang chọn (TODO: khi có SDK, chỉ mở trong callback thưởng). Play test: Fire → Equipped làn trái, không trừ coin, đổi làn thì Fire hiện Select, popup Fire cho dùng (Fire tier 3 nên MAX); console sạch; trả PlayerPrefs về như trước test (Coins 4.190, Galaxy/Galaxy, Fire khoá).
 
-**Còn dở:** gắn SDK quảng cáo thật; Lv. 12 (Black Hole) vẫn chờ hệ thống level. Chưa commit.
+**Còn dở:** gắn SDK quảng cáo thật; Lv. 12 (Black Hole) vẫn chờ hệ thống level. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-20 — Mua tile bằng coin ở Customize
 **Yêu cầu:** sửa nốt phần mua tiles trong Customize.
@@ -29,14 +29,14 @@
 - `TileUpgradePopup`: dùng `IsUnlocked` thay vì chỉ skin Free.
 - Play test: thiếu coin (100) → không mua, giá đỏ, nút rung rồi về 0°, popup "Unlock this tile first"; đủ coin (4.700) → còn 4.490, Galaxy Equipped làn phải, popup cho nâng cấp; mua lại → false; console sạch. Đã trả PlayerPrefs về như trước test (Coins 4.700, Ice/Ice, Galaxy khoá).
 
-**Còn dở:** Watch Ad (Fire) chưa có SDK quảng cáo; Lv. 12 (Black Hole) chưa có level người chơi (bấm chỉ rung). Khi có, gọi `TileSkinProgress.Unlock`. Prefab Customize có 100 ô trong `cells` (khoảng 84 ô Ice ở `Row_Test_5`), chưa đụng. Chưa commit.
+**Còn dở:** Watch Ad (Fire) chưa có SDK quảng cáo; Lv. 12 (Black Hole) chưa có level người chơi (bấm chỉ rung). Khi có, gọi `TileSkinProgress.Unlock`. Prefab Customize có 100 ô trong `cells` (khoảng 84 ô Ice ở `Row_Test_5`), chưa đụng. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Tài liệu logic kéo tile
 **Yêu cầu:** viết ra file các bước logic kéo tile, tại sao làm vậy, để đọc tìm hiểu (kèm so sánh với Duet Beat `GameplayControl.cs`, `HoldAndDrag.cs`).
 
 **Đã làm:** tạo `Docs/logic-keo-tile.md` (đổi toạ độ, chọn làn, khoảng lệch, kéo tuyệt đối vs cộng delta, kẹp làn, chuyển màn, hiệu năng, so sánh Duet Beat, hướng mở rộng). Không sửa code.
 
-**Còn dở:** chờ người dùng quyết định có gộp input Action Phase/Gameplay thành một component và thêm luật "giữ 2 ngón" hay không. Chưa commit.
+**Còn dở:** chờ người dùng quyết định có gộp input Action Phase/Gameplay thành một component và thêm luật "giữ 2 ngón" hay không. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Giảm giật khi chuyển Action Phase sang Gameplay
 **Yêu cầu:** tại sao chuyển màn hơi bị giật nhẹ.
@@ -54,7 +54,7 @@
 - `Gameplay_Screen.prefab`: `Decor/SakuraTopLeft` y = -149.2 như Action Phase.
 - Play test: Gameplay đã load sẵn khi ở Action Phase; khung chuyển màn 16.8 ms (bình thường); ngón giữ sẵn kéo tile -0.96 → -1.52; console sạch.
 
-**Còn dở:** chưa đo trên điện thoại (Editor có nhiễu 9–24 ms mỗi khung). TopBar đổi nút (Home/coin → Pause/HUD) là thiết kế, chưa có hiệu ứng chuyển. Chưa commit.
+**Còn dở:** chưa đo trên điện thoại (Editor có nhiễu 9–24 ms mỗi khung). TopBar đổi nút (Home/coin → Pause/HUD) là thiết kế, chưa có hiệu ứng chuyển. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Đồng bộ vị trí tile Action Phase và Gameplay
 **Yêu cầu:** tile ở Gameplay bị đẩy xuống so với Action Phase, đồng bộ lại.
@@ -64,7 +64,7 @@
 - `GameplayWorld.Show(..., keepX)`: đi từ Action Phase sang Gameplay thì tile giữ vị trí ngang người chơi vừa kéo; mở Gameplay từ màn khác thì về neo.
 - Play test: hai màn cùng vị trí (-0.96 / 0.97, -1.71); kéo tile trái về -1.58 ở Action Phase, vào Gameplay vẫn -1.58; console sạch.
 
-**Còn dở:** tile Gameplay cao hơn trước (y -2.30 → -1.71), nốt nhạc thật sau này phải rơi tới độ cao này. Chưa commit.
+**Còn dở:** tile Gameplay cao hơn trước (y -2.30 → -1.71), nốt nhạc thật sau này phải rơi tới độ cao này. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Kéo 2 tile sang trái, phải
 **Yêu cầu:** cho 2 tile di chuyển trái phải.
@@ -75,7 +75,7 @@
 - `ActionPhaseScreen` + `HoldPad` (thêm `IDragHandler`, `Position`): đang giữ pad mà kéo thì tile chạy theo.
 - Play test: kéo, chặn ở vạch giữa và mép màn, ngón thứ hai cùng làn bị bỏ qua, nhả rồi chạm lại vẫn kéo tiếp; console sạch.
 
-**Còn dở:** chưa thử trên điện thoại. Mở lại Gameplay hoặc Action Phase thì tile về vị trí neo. Chưa commit.
+**Còn dở:** chưa thử trên điện thoại. Mở lại Gameplay hoặc Action Phase thì tile về vị trí neo. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Đồng bộ cỡ tile Action Phase và Gameplay (0.35)
 **Yêu cầu:** cỡ tile ở Gameplay và Action Phase như nhau, scale 0.35.
@@ -85,7 +85,7 @@
 - Scene không phải sửa: field mới nhận giá trị mặc định 0.35.
 - Play test: cả hai màn scale 0.350; console sạch.
 
-**Còn dở:** vị trí tile hai màn vẫn khác (Action Phase theo pad, y -1.71; Gameplay theo `tileAnchors`, y -2.30). Chưa commit.
+**Còn dở:** vị trí tile hai màn vẫn khác (Action Phase theo pad, y -1.71; Gameplay theo `tileAnchors`, y -2.30). Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-19 — Action Phase: hiện 2 tile Gameplay
 **Yêu cầu:** hiển thị 2 tile gameplay ở Action Phase.
@@ -95,7 +95,7 @@
 - `ActionPhaseScreen`: Open hiện `GameplayWorld` (nền + 2 tile `TrioTilePlayer` đúng skin từng làn), tile đặt giữa `PadBlue`/`PadPink` (`tileWidthScale` 1 = rộng bằng pad); Close ẩn. Giữ pad → `BeginHold`, nhả → `EndHold`. Prefab gán `skinConfig`.
 - Play test: tile đúng chỗ, giữ pad có hiệu ứng Hold, vào Gameplay tile chuyển sang vị trí và cỡ của Gameplay, Result và Home không còn tile, quay lại Action Phase hiện lại; console sạch.
 
-**Còn dở:** chuyển từ Action Phase sang Gameplay tile nhảy cỡ và vị trí ngay (chưa có hiệu ứng chuyển). Chưa commit.
+**Còn dở:** chuyển từ Action Phase sang Gameplay tile nhảy cỡ và vị trí ngay (chưa có hiệu ứng chuyển). Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Customize: thử danh sách dài, vuốt lên xuống
 **Yêu cầu:** cho danh sách tile dài ra để thử vuốt.
@@ -105,7 +105,7 @@
 - `Page_Tile` ScrollRect: Elastic (nảy ở hai đầu), đệm cuối 24.
 - Play test: kéo từ hình tile, quán tính, cuối danh sách đều đúng, khoảng 60 fps.
 
-**Còn dở:** gỡ hàng tạm (và phần tử tương ứng trong `cells`) khi có tile thật hoặc khi thử xong, trước khi phát hành. Chưa commit.
+**Còn dở:** gỡ hàng tạm (và phần tử tương ứng trong `cells`) khi có tile thật hoặc khi thử xong, trước khi phát hành. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Popup nâng cấp: thử ảnh TileLab-UI-v2 cho nét
 **Yêu cầu:** ảnh trong popup bị mờ, thử dùng TileLab-UI-v2. Giá và coin: người dùng báo chưa cần làm.
@@ -118,7 +118,7 @@
 
 **Còn dở:**
 - Chờ người dùng duyệt. Ảnh tile cả 12 cấp: 163 MB ASTC (popup 122, kệ 41), PNG trong repo 119 MB; cần giảm nếu app quá nặng.
-- Muốn sắc hẳn: render lại từ bộ gốc ở 672 × 528. Chưa thử trên điện thoại. Chưa commit.
+- Muốn sắc hẳn: render lại từ bộ gốc ở 672 × 528. Chưa thử trên điện thoại. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Popup nâng cấp tile
 **Yêu cầu:** làm popup nâng cấp cho màn Customize.
@@ -136,7 +136,7 @@
 - Giá tạm: Lv.2 150, Lv.3 300 (chỉ 300 có trong design); coin khởi đầu 5.000. Chưa có nguồn nhận coin.
 - Mở khoá bằng Ad, coin, level chưa làm nên hiện chỉ Ice nâng cấp được.
 - Cấp nâng chỉ đổi hình trong UI, Gameplay chưa đổi theo cấp.
-- Hình xem trước hơi mềm vì ảnh nguồn rộng 224 px. Chưa thử trên điện thoại. Chưa commit.
+- Hình xem trước hơi mềm vì ảnh nguồn rộng 224 px. Chưa thử trên điện thoại. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Customize: bỏ nhấp nhô ở Idle
 **Yêu cầu:** bỏ chuyển động nhấp nhô của tile.
@@ -146,7 +146,7 @@
 - Fire, Ice: thêm `TileIdleAnimation.bodyOffsets` (độ lệch thân tile từng khung, px nguồn, đo từ viền trên rồi làm trơn); `TileIdleView` bù qua pivot. Lửa, ánh sáng vẫn động. Galaxy, Black Hole vốn không nhún.
 - Play test 3 thời điểm: viền tile lệch dưới 1 px, console sạch.
 
-**Còn dở:** chưa commit.
+**Còn dở:** không. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Customize: tile chuyển động (TileLab Full-60fps)
 **Yêu cầu:** so TileLab v2 / WebP-HQ / PNG-Full-60fps cho UI, rồi import bản Full-60fps vào màn Customize.
@@ -160,7 +160,7 @@
 
 **Còn dở:**
 - Chưa đo trên điện thoại thật. Các cấp khác của tile chưa import (chờ hệ thống nâng cấp).
-- Hình Aqua/Rose trong Gameplay vẫn chưa có. Chưa commit.
+- Hình Aqua/Rose trong Gameplay vẫn chưa có. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-17 — Màn Customize (chọn skin tile)
 **Yêu cầu:** dựng màn Customize theo design `Customize-Arrows.png`.
@@ -175,7 +175,7 @@
 - Aqua, Rose chưa có tile gameplay (`resourcePath` rỗng): chọn được trong Customize nhưng vào Gameplay làn đó giữ tile đặt trong scene.
 - Chưa có hệ thống coin, quảng cáo, level: nút Watch Ad / giá coin / Lv. chưa làm gì (TODO trong `OnClickSkin`).
 - Tab Note, Theme chỉ có chữ "Coming soon".
-- TopBar không né tai thỏ khi render giả lập (có từ trước). Chưa commit.
+- TopBar không né tai thỏ khi render giả lập (có từ trước). Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-16 — Action Phase: bỏ hình 2 tile
 **Yêu cầu:** chụp màn Home và Action Phase; bỏ 2 tile ở Action Phase.
@@ -185,7 +185,7 @@
 - Play test: tile không còn hiện, raycast vẫn trúng 2 pad, giả lập giữ cả hai pad thì vào Gameplay. Console sạch.
 
 **Còn dở:**
-- Bàn tay và `TapLines` vẫn giữ. Chưa commit.
+- Bàn tay và `TapLines` vẫn giữ. Đã commit + push `97ea7a8` (feature/ui-home).
 
 ## 2026-12-16 — Skin tile khác nhau cho từng làn
 **Yêu cầu:** dùng skin khác nhau cho 2 làn.
