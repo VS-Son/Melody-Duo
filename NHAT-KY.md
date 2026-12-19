@@ -1,5 +1,26 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-20 — Thêm thư viện MIDI (Maestro MPTK Free) và PlayerPrefs Editor
+**Yêu cầu:** người dùng thêm 2 thư viện, commit push cho gọn.
+
+**Đã làm:**
+- `Assets/PlayerPrefsEditor/` (bgTools, mã nguồn mở): commit `ea70684`, push.
+- `Assets/MidiPlayer/` (Maestro MIDI Player Tool Kit Free 2.22.0, Asset Store, 51 MB, 2.827 file): **chưa commit**. Repo GitHub đang công khai, giấy phép Asset Store không cho phát tán công khai.
+
+**Còn dở:** chờ người dùng chọn cho MidiPlayer: bỏ khỏi Git (`.gitignore`, mỗi máy tự import từ Asset Store), chuyển repo sang riêng tư rồi commit, hoặc vẫn commit.
+
+## 2026-12-20 — Đồng bộ config từ Google Sheets (bảng bài hát)
+**Yêu cầu:** sửa file config (Google Sheet) xong, vào Unity bấm Update là đồng bộ, theo cách các studio đang làm.
+
+**Đã làm:**
+- Runtime `Assets/Scripts/Config/`: `SheetTable` / `SheetTable<TRow>` (lớp nền: `sourceHash`, `updatedAt`, `Validate`), `SongConfig` + `SongData` (30 cột của bảng bài hát), enum `SongUnlockType` (Free/Ads/Currency).
+- Editor `Assets/Editor/Config/`: `ConfigSync` (menu Tools ▸ Config ▸ Update All / Force Update All / Settings; `UpdateAllBatch` cho -executeMethod), `ConfigSyncSettings` (+ asset: Songs → link tab gid=0 → `Assets/Config/SongConfig.asset`), `CsvReader`.
+- Cách lấy dữ liệu: link xuất CSV công khai (bảng phải để "ai có link đều xem được"). Khớp cột theo tên; lỗi → không ghi; dữ liệu không đổi → không ghi.
+- Tài liệu: `Docs/dong-bo-config.md`.
+- Test: nạp 124 bài (Ads 119, Currency 3, Free 2); chạy lại báo "no changes", không ghi; CSV giả có id trùng, enum lạ, số sai, Currency thiếu giá → đủ 4 lỗi; ô có dấu phẩy, xuống dòng, `""` đọc đúng. Console sạch.
+
+**Còn dở:** màn Songs chưa đọc `SongConfig`; chưa kiểm tra file nhạc/MIDI/ảnh tồn tại; bảng riêng tư cần Google Sheets API + service account (key để ngoài repo). Đã commit + push `e4d2d20` (feature/ui-home).
+
 ## 2026-12-20 — Anim tile Customize không chạy lại khi chuyển màn
 **Yêu cầu:** chuyển tab qua lại Customize thì anim bị đặt lại từ đầu; làm cách 1 + 2.
 
