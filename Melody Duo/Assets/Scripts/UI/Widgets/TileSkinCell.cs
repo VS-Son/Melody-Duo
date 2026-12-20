@@ -19,7 +19,6 @@ namespace UI.Widgets
             public Color textColor = Color.white;
         }
 
-        [SerializeField] private string skinId;
         [SerializeField] private TextMeshProUGUI nameLabel;
         [SerializeField] private TileIdleView tile;
         [Tooltip("Bottom to top.")]
@@ -41,16 +40,14 @@ namespace UI.Widgets
 
         private Coroutine _shake;
 
-        public string SkinId => skinId;
+        /// <summary>Skin shown now (cells are reused by the list, so this changes).</summary>
+        public string SkinId { get; private set; }
 
         /// <param name="unlocked">The player owns the skin: the button offers Select instead of its unlock.</param>
         public void Show(TileSkinEntry entry, bool equipped, bool unlocked)
         {
-            if (entry == null)
-            {
-                Debug.LogError($"Tile skin '{skinId}' is not in TileSkinConfig.", this);
-                return;
-            }
+            if (entry == null) return;
+            SkinId = entry.id;
             nameLabel.text = entry.displayName;
             tile.Show(entry);
             var level = entry.MaxLevel > 0 ? TileSkinProgress.Owned(entry) : entry.tier;
