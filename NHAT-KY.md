@@ -11,7 +11,7 @@
 - `Customize_Screen.prefab`: xoá Viewport cùng Row_1..3 và Row_Test_1..5; `Page_Tile` có ScrollRect + EnhancedScroller (padding trên 8, dưới 24) + RectMask2D + Image trong suốt để vuốt. Bản sao lưu prefab cũ trong scratchpad của phiên.
 - Play test: 6 skin → 3 hàng, giao diện như cũ; Select gắn skin đúng làn; 46 skin (thêm tạm trong bộ nhớ) chỉ có 4 hàng được tạo, nhảy tới hàng 11 và cuối danh sách đúng; thiếu xu: giá đỏ, nút rung, không mua; console sạch. PlayerPrefs và config đã trả về như trước.
 
-**Còn dở:** chưa commit.
+**Còn dở:** không. Đã commit + push `89a6536` (feature/ui-home).
 
 ## 2026-12-20 — Đồng bộ thông tin bài ở Home và Action Phase
 **Yêu cầu:** đồng bộ song info ở Home, Action Phase.
