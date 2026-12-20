@@ -1,5 +1,18 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-20 — Customize dùng EnhancedScroller
+**Yêu cầu:** chuyển danh sách skin ở Customize sang EnhancedScroller.
+
+**Đã làm:**
+- `UI/Widgets/TileSkinRowView` (EnhancedScrollerCellView): một kệ 2 ô; nút ô gọi `OnClickSkin/OnClickUpgrade(slot)` rồi báo lên màn qua sự kiện; vạch kẻ ẩn ở hàng cuối; ô thừa (số skin lẻ) bị ẩn.
+- Prefab mới `Prefabs/ListItems/TileSkinRow.prefab` (dựng từ Row_1: Shelf, 2 instance `TileSkinCell.prefab`, Divider; cao 322).
+- `CustomizeScreen`: bỏ mảng `cells` (trước giữ 100 tham chiếu), thêm `scroller`, `rowPrefab`, `rowHeight`; số hàng = số skin trong `TileSkinConfig` chia 2; nạp danh sách lần đầu khi trang Tile hiện; `Refresh` gọi `RefreshActiveCellViews`.
+- `TileSkinCell`: `skinId` không còn đặt trong prefab, lấy theo skin đang hiện.
+- `Customize_Screen.prefab`: xoá Viewport cùng Row_1..3 và Row_Test_1..5; `Page_Tile` có ScrollRect + EnhancedScroller (padding trên 8, dưới 24) + RectMask2D + Image trong suốt để vuốt. Bản sao lưu prefab cũ trong scratchpad của phiên.
+- Play test: 6 skin → 3 hàng, giao diện như cũ; Select gắn skin đúng làn; 46 skin (thêm tạm trong bộ nhớ) chỉ có 4 hàng được tạo, nhảy tới hàng 11 và cuối danh sách đúng; thiếu xu: giá đỏ, nút rung, không mua; console sạch. PlayerPrefs và config đã trả về như trước.
+
+**Còn dở:** chưa commit.
+
 ## 2026-12-20 — Đồng bộ thông tin bài ở Home và Action Phase
 **Yêu cầu:** đồng bộ song info ở Home, Action Phase.
 
