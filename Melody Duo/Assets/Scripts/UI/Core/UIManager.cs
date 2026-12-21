@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core;
 using UI.Base;
+using UI.Config;
 using UI.Screen_Root;
 using UnityEngine;
 

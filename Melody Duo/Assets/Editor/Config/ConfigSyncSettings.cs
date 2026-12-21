@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using MelodyDuo.Config;
+using Tools;
+using Tools.Config;
 using UnityEngine;
 
 namespace MelodyDuo.EditorTools.Config

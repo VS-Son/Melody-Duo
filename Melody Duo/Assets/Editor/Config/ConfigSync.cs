@@ -6,7 +6,6 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
-using MelodyDuo.Config;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;

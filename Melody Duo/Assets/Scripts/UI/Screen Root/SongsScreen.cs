@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using EnhancedUI.EnhancedScroller;
 using Gameplay;
-using MelodyDuo.Config;
+using Song.Config;
 using UI.Base;
 using UI.Core;
 using UI.State;

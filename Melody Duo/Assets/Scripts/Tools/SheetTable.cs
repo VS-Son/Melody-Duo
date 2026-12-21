@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace MelodyDuo.Config
+namespace Tools.Config
 {
     /// <summary>
     /// A config table filled from one Google Sheet tab by Tools > Config > Update (Editor/Config/ConfigSync).

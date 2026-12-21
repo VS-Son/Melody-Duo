@@ -1,7 +1,7 @@
 using System;
 using EnhancedUI.EnhancedScroller;
 using Gameplay;
-using MelodyDuo.Config;
+using Song.Config;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
