@@ -105,5 +105,16 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 - Ảnh chụp mặc định của `manage_camera` không có Canvas Overlay.
 - Font: Fredoka SemiBold/Bold (OFL, tách tĩnh từ variable font bằng `fonttools`), TMP dynamic; material `Fredoka-Bold SDF Outline` cho chữ viền tím.
 
+## Gameplay nốt nhạc (đang học theo bài, từ 2026-12-21)
+Khung class dựng sẵn, phần ruột viết dần theo từng bài (`TODO (Bài N)` trong code):
+- `Scripts/Song/Config/`: `SongConfig` (sheet), `SongEmbedded` (bài nhúng sẵn: id + mp3 + MIDI `.bytes`, asset `Config/SongEmbedded.asset`, file ở `Assets/Song_Embedded/`).
+- `Scripts/Song/Chart/` (bài 1–2): `NoteData`, `MidiChartReader` (MPTK, file duy nhất biết MPTK), `ChartMarker`, `ChartBuilder` (cao độ → làn: 96 trái ngoài, 98 trái trong, 99 phải trong, 101 phải ngoài; marker `STAR <cao độ>`), `SongChart`.
+- `Scripts/Song/Loading/` (bài 3): `SongFileLoader` (nhúng sẵn → cache → tải link), `SongCache`, `SongFiles`.
+- `Scripts/Gameplay/Clock/SongClock` (bài 4): giờ bài hát `Now` theo `AudioSettings.dspTime`.
+- `Scripts/Gameplay/Notes/` (bài 5): `NoteSpawner` (vị trí = hitLineY + (time − Now) × speed, nốt rơi, camera đứng), `NotePool`, `NoteView`.
+- `Scripts/Gameplay/Judge/` (bài 6): `HitJudge`, `HitGrade`, `ScoreKeeper`.
+- `Scripts/Gameplay/Flow/GameSession` (bài 7): bắt đầu, pause, thua, hồi sinh (tua lại), kết thúc.
+- Quy ước tên: không đặt namespace trùng tên class phổ biến (`Editor`, `Config` trong `UI.*`), class chart là `SongChart` (không phải `Chart`), giờ bài là `Now` (không phải `Time`).
+
 ## Lưu ý
 - Keystore Android (`*.keystore`, `*.jks`) và mật khẩu **không** commit — giữ ngoài repo.

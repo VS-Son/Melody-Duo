@@ -1,5 +1,24 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-22 — Gameplay nốt: xong bài 2
+**Yêu cầu:** code mẫu bài 2, chữa bài 2.
+
+**Đã làm:** gửi mẫu (`NoteData` thêm lane/outer/isHold/isStar, `MidiChartReader` đọc marker, `ChartBuilder`, `SongChart`, menu `Tools/Chart/Build Believer Chart`); chữa 3 vòng (lỗi cũ bài 1 trong reader, điều kiện `!=`/`||` làm 0 nốt và chặn marker, class không nên là MonoBehaviour). Người dùng tự sửa; kiểm tra: Believer 53 nốt, trái 26, phải 27, giữ 14, sao 3 (7.740s R outer, 15.420s L inner, 25.020s R outer), kết thúc 26.460s; bài 1 vẫn 10978 nốt; không warning chart.
+
+**Còn dở:** bài 3 (`SongFileLoader`). Đã commit + push `30647f4`, `f4f38b0` (feature/ui-home); file nhạc `Believer_revamp2026_tutorial.mp3` chưa commit (nhạc có bản quyền, repo công khai: chờ người dùng quyết).
+
+## 2026-12-21 — Học làm gameplay nốt: bài 1, SongEmbedded, khung class
+**Yêu cầu:** nốt rơi hay camera chạy; hướng dẫn kiểu giáo viên từ đọc MIDI; chữa bài; bài nhúng sẵn gán thẳng thay Resources; dựng sẵn tên class, thư mục để đi nhanh.
+
+**Đã làm:**
+- Chốt: nốt rơi, camera đứng; vị trí nốt tính từ giờ bài hát (tua lại chỉ là lùi giờ).
+- Bài 1 (đọc MIDI bằng MPTK `MidiLoad`), code mẫu; chữa bài người dùng (lỗi `namespace Editor.Chart` làm hỏng `ReadmeEditor` của MidiPlayer: đổi thành `MelodyDuo.EditorTools.Chart`).
+- Phân tích chart Believer: MIDI 125 BPM, 53 nốt, cao độ 96/98/99/101 (giả thuyết: trái ngoài/trong, phải trong/ngoài, cần người làm chart xác nhận), nốt giữ > 0.12 s, marker `STAR <cao độ>`.
+- Người dùng tạo `SongEmbedded` (ScriptableObject id + AudioClip + TextAsset), file chuyển ra `Assets/Song_Embedded/`, MIDI đổi sang `.bytes`, tên khớp sheet; mình kiểm tra `Find`.
+- Dựng khung: chuyển `NoteData`, `MidiChartReader` từ `Scripts/Gameplay/Chart` sang `Scripts/Song/Chart` (namespace `Song.Chart`, giữ GUID), thêm file khung cho bài 2–7 (xem README mục "Gameplay nốt nhạc"). Biên dịch không lỗi; còn cảnh báo CS0414 cho các field chưa dùng (hết khi viết ruột).
+
+**Còn dở:** bài 2 trở đi do người dùng viết; `SongEmbedded.Find("")` và list null chưa sửa; thư mục trống `Scripts/Notes/Data` của người dùng chưa dùng tới. Đã commit + push `30647f4`, `f4f38b0` (feature/ui-home); file nhạc `Believer_revamp2026_tutorial.mp3` chưa commit (nhạc có bản quyền, repo công khai: chờ người dùng quyết).
+
 ## 2026-12-20 — Customize dùng EnhancedScroller
 **Yêu cầu:** chuyển danh sách skin ở Customize sang EnhancedScroller.
 
