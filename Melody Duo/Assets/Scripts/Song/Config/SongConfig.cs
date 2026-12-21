@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Tools.Config;
 using UnityEngine;
 
-namespace MelodyDuo.Config
+namespace Song.Config
 {
     // Names must match the sheet values (case is ignored). Append new values at the end.
     public enum SongUnlockType { Free, Ads, Currency }

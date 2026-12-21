@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 47583b105c8450b42b68822d6c6d3ada, type: 3}
-  m_Name: SongConfig
+  m_Name: ListSongsConfig
   m_EditorClassIdentifier: 
   sourceHash: 35be32a697d6c1105215acb60918932cd04eb0c0
   updatedAt: 2026-12-19T18:25:29Z
