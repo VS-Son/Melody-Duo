@@ -16,3 +16,6 @@ MonoBehaviour:
   - id: Believer_ImagineDragons_Tutorial
     clip: {fileID: 8300000, guid: 81d73df332f84fd43b8b251483754461, type: 3}
     data: {fileID: 4900000, guid: 3416841fdb63fd24bb2ace429bc8b1e6, type: 3}
+  - id: Believer_ImagineDragons
+    clip: {fileID: 8300000, guid: 8578cf796b435d24ba216eee32cb1356, type: 3}
+    data: {fileID: 4900000, guid: 91bbcb6ad21da344aa65040125333526, type: 3}

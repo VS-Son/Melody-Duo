@@ -69,17 +69,43 @@ namespace Gameplay
         public void Drag(int lane, float screenX)
         {
             var tile = Tile(lane);
+            if (tile == null || !LaneRange(lane, out var min, out var max)) return;
+            var p = tile.position;
+            p.x = Mathf.Clamp(ScreenToWorldX(screenX) + _grab[lane], min, max);
+            tile.position = p;
+        }
+
+        /// <summary>
+        /// Where a lane's tile centre can be dragged (world x): its half of the screen, minus the margins.
+        /// Notes use it too, so every note column is reachable.
+        /// </summary>
+        public bool LaneRange(int lane, out float min, out float max)
+        {
+            min = max = 0f;
+            var tile = Tile(lane);
             var cam = Camera.main;
-            if (tile == null || cam == null) return;
+            if (tile == null || cam == null) return false;
             var halfView = cam.orthographicSize * cam.aspect;
             var halfTile = TileBodyWidth * tile.localScale.x * 0.5f;
             var centre = cam.transform.position.x;
             // Lane 0 = left half, lane 1 = right half.
-            var min = lane == 0 ? centre - halfView + laneMargin + halfTile : centre + laneMargin + halfTile;
-            var max = lane == 0 ? centre - laneMargin - halfTile : centre + halfView - laneMargin - halfTile;
-            var p = tile.position;
-            p.x = Mathf.Clamp(ScreenToWorldX(screenX) + _grab[lane], min, max);
-            tile.position = p;
+            min = lane == 0 ? centre - halfView + laneMargin + halfTile : centre + laneMargin + halfTile;
+            max = lane == 0 ? centre - laneMargin - halfTile : centre + halfView - laneMargin - halfTile;
+            return true;
+        }
+
+        /// <summary>World x of a lane's tile centre (0 when the lane has no tile).</summary>
+        public float TileX(int lane)
+        {
+            var tile = Tile(lane);
+            return tile != null ? tile.position.x : 0f;
+        }
+
+        /// <summary>World y of a lane's tile centre (0 when the lane has no tile).</summary>
+        public float TileY(int lane)
+        {
+            var tile = Tile(lane);
+            return tile != null ? tile.position.y : 0f;
         }
 
         private Transform Tile(int lane) =>

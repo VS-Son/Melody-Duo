@@ -1,5 +1,7 @@
 using Gameplay;
+using Gameplay.Flow;
 using TileTrioL3;
+using TMPro;
 using UI.Base;
 using UI.Core;
 using UI.State;
@@ -11,8 +13,9 @@ namespace UI.Screen_Root
 {
     public class GameplayScreen : UIScreen
     {
-        [Tooltip("Placeholder until real gameplay exists: open Result after this many seconds. 0 = off.")]
-        [SerializeField] private float autoFinishAfter = 6f;
+        [Tooltip("Plays the selected song: music, falling notes, score. Opens Result when the song ends.")]
+        [SerializeField] private GameSession session;
+        [SerializeField] private TextMeshProUGUI comboValue;
 
         [Header("Gameplay world (scene object GameplayWorld: background + lane tiles)")]
         [Tooltip("Tile skins. Each lane keeps the skin of the tile placed in the scene unless the player chose one (TileSkinSelection).")]
@@ -24,7 +27,6 @@ namespace UI.Screen_Root
         // Finger id -> lane it drags. Mouse uses MouseId.
         private readonly Dictionary<int, int> _dragLanes = new();
         private const int MouseId = -1;
-        private float _time;
         private bool _finished;
 
         /// <summary>Lane tiles (index 0 = left lane). Gameplay calls Tap / BeginHold / EndHold on them.</summary>
@@ -44,16 +46,27 @@ namespace UI.Screen_Root
             base.Open();
             // Menu tile animations are not needed in gameplay (usually already freed by Action Phase).
             UI.Widgets.TileIdleView.ReleaseHidden();
-            _time = 0f;
             _finished = false;
             _dragLanes.Clear();
             ShowWorld(true);
+            session.Finished += Finish;
+            session.Score.Changed += ShowCombo;
+            ShowCombo();
+            if (World != null) session.StartSelected(World);
         }
 
         public override void Close()
         {
+            session.Finished -= Finish;
+            session.Score.Changed -= ShowCombo;
+            session.Stop();
             ShowWorld(false);
             base.Close();
+        }
+
+        private void ShowCombo()
+        {
+            if (comboValue != null) comboValue.text = session.Score.Combo.ToString();
         }
 
         private void ShowWorld(bool visible)
@@ -69,13 +82,7 @@ namespace UI.Screen_Root
             else world.Hide();
         }
 
-        private void Update()
-        {
-            DragTiles();
-            if (_finished || autoFinishAfter <= 0f) return;
-            _time += Time.deltaTime;
-            if (_time >= autoFinishAfter) Finish();
-        }
+        private void Update() => DragTiles();
 
         // A finger on one half of the screen drags that half's tile left and right until it lifts.
         private void DragTiles()

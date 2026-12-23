@@ -1,5 +1,20 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-23 — Nốt rơi thật trong Gameplay
+**Yêu cầu:** "làm nốt phần còn lại để note rơi xuống" (sau bài 3; Claude làm thay, không còn chế độ bài tập).
+**Đã làm:**
+- Viết ruột `SongClock`, `NoteView`/`NotePool`/`NoteSpawner`, `HitJudge`/`ScoreKeeper`, `GameSession` (xem README mục Gameplay nốt nhạc).
+- `GameplayWorld` thêm `LaneRange/TileX/TileY` (Drag dùng lại `LaneRange`).
+- `GameplayScreen`: bỏ `autoFinishAfter`, Open → `session.StartSelected`, Close → `session.Stop`, combo HUD lấy từ `ScoreKeeper`.
+- Prefab mới `Prefabs/Gameplay/Note.prefab`; `Gameplay_Screen.prefab` thêm các component và tắt nốt mock (bản sao lưu ở scratchpad phiên).
+- Test Play: bài đang chọn DeathBed_Powfu tải lỗi (không kết nối được host) → tự chơi Believer. Bot kéo tile: 53/53 Perfect, 14 hold giữ trọn, chấm trễ trung bình 8 ms (tối đa 21 ms), hết bài (~33 s) → Result. Clock bám nhạc lệch < 15 ms. Console sạch. Đã xoá key điểm Believer do test tạo; SelectedSong/Coins của người dùng giữ nguyên.
+**Còn dở:**
+- Bài 7: pause (nút Pause chưa nối), thua, hồi sinh tua lại (`NoteSpawner.ResetTo`, `ScoreKeeper` snapshot).
+- Điểm HUD (score pill "125,680") và thanh tiến độ/sao vẫn là mock; chưa có hiệu ứng Perfect/Good/Miss, beam.
+- Luật sao, tốc độ rơi (4.5 u/s), khoảng cách chấm là số tạm, cần chốt với design.
+- Bài online lỗi mạng chỉ log + chơi bài dự phòng; chưa có popup báo lỗi.
+- Chưa commit.
+
 ## 2026-12-22 — Gameplay nốt: xong bài 2
 **Yêu cầu:** code mẫu bài 2, chữa bài 2.
 
