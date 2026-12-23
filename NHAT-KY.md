@@ -13,7 +13,7 @@
 - Điểm HUD (score pill "125,680") và thanh tiến độ/sao vẫn là mock; chưa có hiệu ứng Perfect/Good/Miss, beam.
 - Luật sao, tốc độ rơi (4.5 u/s), khoảng cách chấm là số tạm, cần chốt với design.
 - Bài online lỗi mạng chỉ log + chơi bài dự phòng; chưa có popup báo lỗi.
-- Chưa commit.
+- Đã commit + push `4b47277` (feature/ui-home).
 
 ## 2026-12-22 — Gameplay nốt: xong bài 2
 **Yêu cầu:** code mẫu bài 2, chữa bài 2.
