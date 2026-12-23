@@ -1,20 +1,35 @@
+using System;
+using Song.Chart;
 using UnityEngine;
 
 namespace Gameplay.Judge
 {
     /// <summary>
-    /// Decides Perfect / Good / Miss from the time difference between the note and the song clock
-    /// when the note reaches the tile, plus whether the tile is under the note.
+    /// Notes are caught, not tapped: when a note reaches the hit line, the grade comes from how far the lane's tile
+    /// is from the note sideways. Hold notes must then stay under the tile until they end.
+    /// NoteSpawner reports here; score and tile effects listen to the events.
     /// </summary>
     public sealed class HitJudge : MonoBehaviour
     {
-        [Tooltip("Seconds either side of the note time.")]
-        [SerializeField] private float perfectWindow = 0.05f;
-        [SerializeField] private float goodWindow = 0.12f;
+        [Tooltip("Tile centre within this distance (world units) of the note: Perfect.")]
+        [SerializeField] private float perfectDistance = 0.25f;
+        [Tooltip("Tile centre within this distance: caught (Good). Further: Miss. About half a tile plus half a note.")]
+        [SerializeField] private float catchDistance = 0.65f;
 
-        // TODO (Bài 6):
-        // public event System.Action<HitGrade, Song.Chart.NoteData> Judged;
-        // public HitGrade Grade(double timeError)        // |error| <= perfectWindow -> Perfect ...
-        // hold notes: judged at the start, then must stay under the tile until the end
+        /// <summary>A note reached the hit line (holds: their start).</summary>
+        public event Action<NoteData, HitGrade> Judged;
+
+        /// <summary>A caught hold ended: completed = held to the end, else the tile left it.</summary>
+        public event Action<NoteData, bool> HoldEnded;
+
+        public float CatchDistance => catchDistance;
+
+        public HitGrade Grade(float distance) =>
+            distance <= perfectDistance ? HitGrade.Perfect :
+            distance <= catchDistance ? HitGrade.Good : HitGrade.Miss;
+
+        public void Report(NoteData note, HitGrade grade) => Judged?.Invoke(note, grade);
+
+        public void ReportHoldEnd(NoteData note, bool completed) => HoldEnded?.Invoke(note, completed);
     }
 }

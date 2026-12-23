@@ -35,8 +35,8 @@ namespace MelodyDuo.EditorTools.Chart
         [MenuItem("Tools/Chart/Build Believer Chart")]
         private static void BuildBelieverChart()
         {
-            var embedded = AssetDatabase.LoadAssetAtPath<SongEmbedded>("Assets/Config/SongEmbedded.asset");
-            var song = embedded != null ? embedded.Find("Believer_ImagineDragons_Tutorial") : null;
+            var embedded = AssetDatabase.LoadAssetAtPath<SongEmbedded>("Assets/Config/Song/SongEmbedded.asset");
+            var song = embedded != null ? embedded.Find("Believer_ImagineDragons") : null;
             if (song == null || song.data == null)
             {
                 Debug.LogError("Believer is not in Config/SongEmbedded.asset.");

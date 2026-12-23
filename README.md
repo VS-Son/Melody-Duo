@@ -105,15 +105,15 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 - Ảnh chụp mặc định của `manage_camera` không có Canvas Overlay.
 - Font: Fredoka SemiBold/Bold (OFL, tách tĩnh từ variable font bằng `fonttools`), TMP dynamic; material `Fredoka-Bold SDF Outline` cho chữ viền tím.
 
-## Gameplay nốt nhạc (đang học theo bài, từ 2026-12-21)
-Khung class dựng sẵn, phần ruột viết dần theo từng bài (`TODO (Bài N)` trong code):
-- `Scripts/Song/Config/`: `SongConfig` (sheet), `SongEmbedded` (bài nhúng sẵn: id + mp3 + MIDI `.bytes`, asset `Config/SongEmbedded.asset`, file ở `Assets/Song_Embedded/`).
+## Gameplay nốt nhạc (từ 2026-12-21)
+Bài 1–3 người dùng tự viết theo bài; phần còn lại (clock, nốt rơi, chấm, session) đã làm xong ngày 2026-12-23 để nốt rơi được. Còn `TODO (Bài 7)`: pause/thua/hồi sinh (tua lại).
+- `Scripts/Song/Config/`: `SongConfig` (sheet), `SongEmbedded` (bài nhúng sẵn: id + mp3 + MIDI `.bytes`, asset `Config/Song/SongEmbedded.asset`, file ở `Assets/Song_Embedded/Believer/`).
 - `Scripts/Song/Chart/` (bài 1–2): `NoteData`, `MidiChartReader` (MPTK, file duy nhất biết MPTK), `ChartMarker`, `ChartBuilder` (cao độ → làn: 96 trái ngoài, 98 trái trong, 99 phải trong, 101 phải ngoài; marker `STAR <cao độ>`), `SongChart`.
 - `Scripts/Song/Loading/` (bài 3): `SongFileLoader` (nhúng sẵn → cache → tải link), `SongCache`, `SongFiles`.
-- `Scripts/Gameplay/Clock/SongClock` (bài 4): giờ bài hát `Now` theo `AudioSettings.dspTime`.
-- `Scripts/Gameplay/Notes/` (bài 5): `NoteSpawner` (vị trí = hitLineY + (time − Now) × speed, nốt rơi, camera đứng), `NotePool`, `NoteView`.
-- `Scripts/Gameplay/Judge/` (bài 6): `HitJudge`, `HitGrade`, `ScoreKeeper`.
-- `Scripts/Gameplay/Flow/GameSession` (bài 7): bắt đầu, pause, thua, hồi sinh (tua lại), kết thúc.
+- `Scripts/Gameplay/Clock/SongClock`: giờ bài hát `Now` theo `AudioSettings.dspTime` (nhạc `PlayScheduled` sau lead-in; mỗi frame cộng deltaTime rồi kéo nhẹ về dspTime, lệch > 50 ms thì nhảy hẳn), `Pause/Resume/Seek`, `outputLatency` để hiệu chỉnh.
+- `Scripts/Gameplay/Notes/`: `NoteSpawner` (vị trí = hitY + (time − Now) × speed; camera đứng; cột x lấy từ `GameplayWorld.LaneRange`: ngoài/trong cách mép 15%; hit line = tâm tile + 0.2), `NotePool` (prewarm 24, nốt sống dưới `GameplayWorld/Notes`), `NoteView` (SpriteRenderer, sorting âm nên nằm sau tile; hold = thân 9-slice dài duration × speed). Prefab `Prefabs/Gameplay/Note.prefab`.
+- `Scripts/Gameplay/Judge/`: nốt được **hứng**, không phải chạm: khi nốt tới hit line, `HitJudge` chấm theo khoảng cách tâm tile ↔ cột nốt (≤ 0.25 Perfect, ≤ 0.65 Good, xa hơn Miss). Hold đã hứng phải giữ tile dưới nốt tới hết, rời ra = gãy combo. `ScoreKeeper` (C# thuần): Perfect 100, Good 50, combo, sao theo độ chính xác (tạm: ≥95% 3★, ≥80% 2★, ≥50% 1★).
+- `Scripts/Gameplay/Flow/GameSession` (trên `Gameplay_Screen`, cùng AudioSource/SongClock/SongFileLoader/NotePool/HitJudge/NoteSpawner): mở màn → tải bài `SongPrefs.Selected` → build chart → chạy; hứng nốt gọi `Tap/BeginHold/EndHold` của tile; hết nhạc + 1 s → `SongPrefs.SubmitResult` → Result. Tải lỗi → chơi bài dự phòng `fallbackSongId` (Believer tutorial). Đóng màn → dừng nhạc, trả nốt, `Destroy` clip không phải nhúng sẵn. `GameplayScreen.autoFinishAfter` (placeholder 6 s) đã bỏ; mock `SampleNotes`, `Beam_Blue`, `Judgement` trong prefab đã tắt.
 - Quy ước tên: không đặt namespace trùng tên class phổ biến (`Editor`, `Config` trong `UI.*`), class chart là `SongChart` (không phải `Chart`), giờ bài là `Now` (không phải `Time`).
 
 ## Lưu ý

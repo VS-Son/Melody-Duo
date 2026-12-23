@@ -1,15 +1,61 @@
+using System;
+
 namespace Gameplay.Judge
 {
-    /// <summary>Score, combo, stars earned in one play. Plain C#: easy to reset on rewind.</summary>
+    /// <summary>Score, combo and accuracy of one play. Plain C#: easy to reset (and, later, to restore on revive).</summary>
     public sealed class ScoreKeeper
     {
+        public const int PerfectPoints = 100;
+        public const int GoodPoints = 50;
+
         public int Score { get; private set; }
         public int Combo { get; private set; }
         public int BestCombo { get; private set; }
+        public int Perfect { get; private set; }
+        public int Good { get; private set; }
+        public int Miss { get; private set; }
 
-        // TODO (Bài 6):
-        // public void Add(HitGrade grade)
-        // public void Reset()
-        // public ScoreKeeper Snapshot() / Restore(...)   // rewind (Bài 7) keeps the score from before the mistake
+        public event Action Changed;
+
+        /// <summary>0..1: Perfect counts 1, Good 0.5, Miss 0.</summary>
+        public float Accuracy
+        {
+            get
+            {
+                var judged = Perfect + Good + Miss;
+                return judged == 0 ? 0f : (Perfect + Good * 0.5f) / judged;
+            }
+        }
+
+        /// <summary>Result stars (0-3) from the accuracy. Placeholder rule until the design gives one.</summary>
+        public int Stars => Accuracy >= 0.95f ? 3 : Accuracy >= 0.8f ? 2 : Accuracy >= 0.5f ? 1 : 0;
+
+        public void Add(HitGrade grade)
+        {
+            switch (grade)
+            {
+                case HitGrade.Perfect: Perfect++; Combo++; Score += PerfectPoints; break;
+                case HitGrade.Good: Good++; Combo++; Score += GoodPoints; break;
+                default: Miss++; Combo = 0; break;
+            }
+            if (Combo > BestCombo) BestCombo = Combo;
+            Changed?.Invoke();
+        }
+
+        /// <summary>A caught hold was let go early.</summary>
+        public void BreakCombo()
+        {
+            if (Combo == 0) return;
+            Combo = 0;
+            Changed?.Invoke();
+        }
+
+        public void Reset()
+        {
+            Score = Combo = BestCombo = Perfect = Good = Miss = 0;
+            Changed?.Invoke();
+        }
+
+        // TODO (Bài 7): Snapshot() / Restore(...) so a revive keeps the score from before the mistake.
     }
 }
