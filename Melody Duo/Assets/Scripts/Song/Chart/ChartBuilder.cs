@@ -5,12 +5,14 @@ using UnityEngine;
 
 namespace Song.Chart
 {
-    /// <summary>Turns raw MIDI notes + markers into the game's notes: lane, outer/inner, hold, star.</summary>
+    /// <summary>Turns raw MIDI notes + markers into the game's notes: lane, column (3 per lane, 6 in all), hold, star.</summary>
     public static class ChartBuilder
     {
         public const int LeftOuter = 96;
+        public const int LeftMiddle = 97;
         public const int LeftInner = 98;
         public const int RightInner = 99;
+        public const int RightMiddle = 100;
         public const int RightOuter = 101;
         private const float HoldMinDuration = 0.2f;
         private const float StarTimeTolerance = 0.01f;
@@ -22,7 +24,7 @@ namespace Song.Chart
             {
                 foreach (var note in raw)
                 {
-                    if (!TryPlace(note.pitch, out note.lane, out note.outer))
+                    if (!TryPlace(note.pitch, out note.lane, out note.column))
                     {
                         Debug.LogWarning($"Chart: pitch {note.pitch} at {note.time:0.000}s is not lane, note skipped.");
                         continue;
@@ -36,15 +38,17 @@ namespace Song.Chart
             return new SongChart(notes);
         }
 
-        private static bool TryPlace(int pitch, out int lane, out bool outer)
+        private static bool TryPlace(int pitch, out int lane, out int column)
         {
             switch (pitch)
             {
-                case LeftOuter: lane = 0; outer = true; return true;
-                case LeftInner: lane = 0; outer = false; return true;
-                case RightInner: lane  = 1; outer = false; return true;
-                case RightOuter: lane = 1 ; outer = true; return true;
-                default: lane = -1; outer = false; return false;
+                case LeftOuter: lane = 0; column = NoteData.Outer; return true;
+                case LeftMiddle: lane = 0; column = NoteData.Middle; return true;
+                case LeftInner: lane = 0; column = NoteData.Inner; return true;
+                case RightInner: lane = 1; column = NoteData.Inner; return true;
+                case RightMiddle: lane = 1; column = NoteData.Middle; return true;
+                case RightOuter: lane = 1; column = NoteData.Outer; return true;
+                default: lane = -1; column = 0; return false;
             }
         }
 

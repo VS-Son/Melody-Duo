@@ -3,10 +3,7 @@ using UnityEngine;
 using System.Globalization;
 namespace Song.Loading
 {
-    /// <summary>
-    /// Downloaded song files on the device (Application.persistentDataPath/Songs/&lt;id&gt;/),
-    /// with the sheet revision they were downloaded at.
-    /// </summary>
+
     public static class SongCache
     {
         // TODO (Bài 3):

@@ -20,15 +20,14 @@ namespace Gameplay.Notes
         [SerializeField] private float speed = 4.5f;
         [Tooltip("Hit line height above the tiles' centre (world units).")]
         [SerializeField] private float hitLineOffset = 0.2f;
-        [Tooltip("Outer / inner columns, as a fraction in from each end of the range a lane's tile can be dragged.")]
+        [Tooltip("Outer / inner columns, as a fraction in from each end of the range a lane's tile can be dragged. Middle is halfway.")]
         [Range(0f, 0.5f)]
         [SerializeField] private float columnInset = 0.15f;
         [Tooltip("Notes appear / are removed this far outside the camera view (world units).")]
         [SerializeField] private float screenMargin = 0.5f;
 
         private readonly List<NoteView> _active = new();
-        private readonly float[] _outerX = new float[2];
-        private readonly float[] _innerX = new float[2];
+        private readonly float[,] _columnX = new float[2, 3]; // [lane, NoteData.Inner/Middle/Outer]
         private SongChart _chart;
         private GameplayWorld _world;
         private Transform _root;
@@ -60,10 +59,10 @@ namespace Gameplay.Notes
             {
                 world.LaneRange(lane, out var min, out var max);
                 // Left lane: outer = near the left edge. Right lane: outer = near the right edge.
-                var nearMin = Mathf.Lerp(min, max, columnInset);
-                var nearMax = Mathf.Lerp(min, max, 1f - columnInset);
-                _outerX[lane] = lane == 0 ? nearMin : nearMax;
-                _innerX[lane] = lane == 0 ? nearMax : nearMin;
+                var innerEdge = lane == 0 ? max : min;
+                var outerEdge = lane == 0 ? min : max;
+                for (var column = 0; column < 3; column++)
+                    _columnX[lane, column] = Mathf.Lerp(innerEdge, outerEdge, Mathf.Lerp(columnInset, 1f - columnInset, column * 0.5f));
             }
         }
 
@@ -77,7 +76,7 @@ namespace Gameplay.Notes
 
         // TODO (Bài 7): public void ResetTo(double songTime) for revive: clear, set _next to the first note after songTime.
 
-        private float ColumnX(NoteData note) => note.outer ? _outerX[note.lane] : _innerX[note.lane];
+        private float ColumnX(NoteData note) => _columnX[note.lane, Mathf.Clamp(note.column, 0, 2)];
 
         private void Update()
         {

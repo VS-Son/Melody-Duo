@@ -11,8 +11,13 @@ namespace Song.Chart
         public int pitch;
         public int velocity;
 
-        public int lane;
-        public bool outer;
+        public const int Inner = 0, Middle = 1, Outer = 2;
+        private static readonly string[] ColumnNames = { "inner", "middle", "outer" };
+
+        /// <summary>0 = left tile, 1 = right tile.</summary>
+        public int lane = -1;
+        /// <summary>Column inside the lane: Inner (next to the centre line), Middle, Outer (next to the screen edge).</summary>
+        public int column;
         public bool isHold;
         public bool isStar;
 
@@ -26,8 +31,8 @@ namespace Song.Chart
             this.velocity = velocity;
         }
         public override string ToString() => string.Format(CultureInfo.InvariantCulture,
-            "{0:0.000}s  {1} {2,-5}  {3}{4}",
-            time, lane == 0 ? "L" : "R", outer ? "outer" : "inner",
+            "{0:0.000}s  {1} {2,-6}  {3}{4}",
+            time, lane == 0 ? "L" : "R", column >= 0 && column < ColumnNames.Length ? ColumnNames[column] : "?",
             isHold ? string.Format(CultureInfo.InvariantCulture, "hold {0:0.00}s", duration) : "tap",
             isStar ? "  STAR" : "");    }
 }
