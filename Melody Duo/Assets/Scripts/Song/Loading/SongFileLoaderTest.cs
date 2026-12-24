@@ -31,10 +31,9 @@ namespace Song.Loading
         private void Run(SongData song)
         {
             var start = Time.realtimeSinceStartup;
-            StartCoroutine(loader.Load(song,
-                files => Debug.Log($"{song.id}: {files.source}, chart {files.chart.Length} bytes " +
-                                   $"({MidiChartReader.Read(files.chart).Count} notes), audio {files.audio.length:0.00}s, " +
-                                   $"{(Time.realtimeSinceStartup - start) * 1000:0} ms"),
+            StartCoroutine(loader.Load(song, files => Debug.Log($"{song.id}: {files.source}, chart {files.chart.Length} bytes " +
+                                                                $"({MidiChartReader.Read(files.chart).Count} notes), audio {files.audio.length:0.00}s, " +
+                                                                $"{(Time.realtimeSinceStartup - start) * 1000:0} ms"),
                 error => Debug.LogWarning("FAILED " + error)));
         }
     }

@@ -13,7 +13,7 @@ namespace Gameplay.Notes
     }
 
     /// <summary>
-    /// One falling note (world sprites, drawn behind the lane tiles). Pooled: Bind gives it new data,
+    /// One falling note (world sprites, sorting order 1000+ so they draw over the lane tiles, which use 0..~120). Pooled: Bind gives it new data,
     /// nothing is created or destroyed while playing. The transform sits on the head; a hold's body grows upwards.
     /// </summary>
     public sealed class NoteView : MonoBehaviour

@@ -8,10 +8,6 @@ using UnityEngine.Networking;
 
 namespace Song.Loading
 {
-    /// <summary>
-    /// Gets a song's files from the best place: embedded in the build (SongEmbedded), the download cache,
-    /// or the link in the sheet (then caches it). The rest of the game only sees SongFiles.
-    /// </summary>
     public sealed class SongFileLoader : MonoBehaviour
     { private const string ChartFile = "chart.bytes";
         private const string AudioFile = "audio.mp3";
@@ -31,6 +27,18 @@ namespace Song.Loading
             if (local != null && local.data != null && local.clip != null)
             {
                 done?.Invoke(new SongFiles { chart = local.data.bytes, audio = local.clip, source = SongSource.Embedded });
+                yield break;
+            }
+
+            // Songs meant to ship in the build have file names, not links, in the sheet: say so instead of trying to download.
+            if (!IsLink(song.fileData) || !IsLink(song.fileAudio))
+            {
+                var why = local == null
+                    ? "is not in SongEmbedded"
+                    : "has an entry in SongEmbedded without its " + (local.clip == null ? "audio clip" : "chart (.bytes)");
+                failed?.Invoke($"{song.id}: {why}, and the sheet gives no download link " +
+                               $"(fileData '{song.fileData}', fileAudio '{song.fileAudio}'). Add its mp3 + chart to Config/Song/SongEmbedded " +
+                               "(Tools/Song/Check Embedded Songs lists every such song).");
                 yield break;
             }
 
@@ -64,6 +72,10 @@ namespace Song.Loading
 
             done?.Invoke(new SongFiles { chart = File.ReadAllBytes(chartPath), audio = clip, source = source });
         }
+        public static bool IsLink(string path) =>
+            !string.IsNullOrEmpty(path) &&
+            (path.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || path.StartsWith("http://", StringComparison.OrdinalIgnoreCase));
+
         private IEnumerator Download(string url, Action<byte[]> ok, Action<string> fail)
         {
             if (string.IsNullOrEmpty(url))

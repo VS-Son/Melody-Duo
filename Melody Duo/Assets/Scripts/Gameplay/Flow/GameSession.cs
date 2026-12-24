@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Audio;
 using Gameplay.Clock;
 using Gameplay.Judge;
 using Gameplay.Notes;
@@ -17,7 +18,6 @@ namespace Gameplay.Flow
     public sealed class GameSession : MonoBehaviour
     {
         [SerializeField] private SongConfig songConfig;
-        [SerializeField] private SongFileLoader loader;
         [SerializeField] private SongClock clock;
         [SerializeField] private NoteSpawner spawner;
         [SerializeField] private HitJudge judge;
@@ -29,8 +29,8 @@ namespace Gameplay.Flow
         [SerializeField] private string fallbackSongId = "Believer_ImagineDragons_Tutorial";
 
         private GameplayWorld _world;
-        private SongFiles _files;
-        private Coroutine _loading;
+        private SongLease _lease;
+        private int _generation; // drops callbacks of a song that was stopped or replaced
         private double _endTime;
         private bool _playing;
 
@@ -61,29 +61,33 @@ namespace Gameplay.Flow
             _world = world;
             Song = song;
             Score.Reset();
-            _loading = StartCoroutine(loader.Load(song, OnLoaded, OnLoadFailed));
+            var audio = AudioManager.Instance;
+            audio.StopPreview();
+            var generation = _generation;
+            var lease = audio.Songs.Acquire(song,
+                l => { if (generation == _generation) OnLoaded(l); },
+                e => { if (generation == _generation) OnLoadFailed(e); });
+            if (generation == _generation) _lease = lease;
         }
 
-        /// <summary>Stop the music, remove the notes, free a downloaded clip.</summary>
+        /// <summary>Stop the music, remove the notes, give the song back to the library.</summary>
         public void Stop()
         {
-            if (_loading != null) StopCoroutine(_loading);
-            _loading = null;
+            _generation++;
             _playing = false;
             clock.Stop();
             spawner.Clear();
             if (_world != null)
                 foreach (var tile in _world.tiles)
                     if (tile != null) tile.EndHold();
-            // Clips opened from the cache are new objects; embedded ones are assets and must not be destroyed.
-            if (_files != null && _files.source != SongSource.Embedded && _files.audio != null) Destroy(_files.audio);
-            _files = null;
+            if (AudioManager.Instance != null) AudioManager.Instance.Songs.Release(_lease);
+            _lease = null;
         }
 
-        private void OnLoaded(SongFiles files)
+        private void OnLoaded(SongLease lease)
         {
-            _loading = null;
-            _files = files;
+            _lease = lease;
+            var files = lease.Files;
             var markers = new List<ChartMarker>();
             var chart = ChartBuilder.Build(MidiChartReader.Read(files.chart, markers), markers);
             if (chart.Count == 0)
@@ -101,7 +105,7 @@ namespace Gameplay.Flow
 
         private void OnLoadFailed(string error)
         {
-            _loading = null;
+            _lease = null;
             Debug.LogError("[GameSession] " + error, this);
             var fallback = songConfig.Find(fallbackSongId);
             if (fallback == null || fallback == Song) return;

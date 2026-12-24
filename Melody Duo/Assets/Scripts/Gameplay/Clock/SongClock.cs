@@ -1,4 +1,5 @@
 using System;
+using Audio;
 using UnityEngine;
 
 namespace Gameplay.Clock
@@ -11,6 +12,7 @@ namespace Gameplay.Clock
     /// </summary>
     public sealed class SongClock : MonoBehaviour
     {
+        [Tooltip("Empty = AudioManager.GameplayMusic, the source kept for the gameplay music.")]
         [SerializeField] private AudioSource source;
         [Tooltip("Player calibration, seconds: positive when the sound reaches the ears late (e.g. Bluetooth).")]
         [SerializeField] private float outputLatency;
@@ -32,7 +34,7 @@ namespace Gameplay.Clock
 
         private void Awake()
         {
-            if (source == null) source = GetComponent<AudioSource>();
+            if (source == null && AudioManager.Instance != null) source = AudioManager.Instance.GameplayMusic;
         }
 
         /// <summary>Start the song after a lead-in (seconds of silence, so the first notes can fall in).</summary>

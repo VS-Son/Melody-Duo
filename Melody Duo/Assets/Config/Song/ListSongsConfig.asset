@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47583b105c8450b42b68822d6c6d3ada, type: 3}
   m_Name: ListSongsConfig
   m_EditorClassIdentifier: 
-  sourceHash: 35be32a697d6c1105215acb60918932cd04eb0c0
-  updatedAt: 2026-12-19T18:25:29Z
+  sourceHash: 0ecc816fa648b58e0f57a83d1609c82325a3215e
+  updatedAt: 2026-12-24T15:11:39Z
   rows:
   - collection: tutorialSongs
     category: Tutorial
@@ -78,7 +78,7 @@ MonoBehaviour:
   - collection: softLaunchSongs
     category: Popular
     order: 0
-    disable: 0
+    disable: 1
     enable: 0
     label: 
     index: 1
@@ -108,7 +108,7 @@ MonoBehaviour:
   - collection: softLaunchSongs
     category: Popular
     order: 0
-    disable: 0
+    disable: 1
     enable: 0
     label: 
     index: 2
@@ -138,7 +138,7 @@ MonoBehaviour:
   - collection: softLaunchSongs
     category: Popular
     order: 0
-    disable: 0
+    disable: 1
     enable: 0
     label: 
     index: 3

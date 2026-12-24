@@ -12,9 +12,10 @@ namespace Gameplay.Judge
     public sealed class HitJudge : MonoBehaviour
     {
         [Tooltip("Tile centre within this distance (world units) of the note: Perfect.")]
-        [SerializeField] private float perfectDistance = 0.25f;
-        [Tooltip("Tile centre within this distance: caught (Good). Further: Miss. About half a tile plus half a note.")]
-        [SerializeField] private float catchDistance = 0.65f;
+        [SerializeField] private float perfectDistance = 0.15f;
+        [Tooltip("Tile centre within this distance: caught (Good). Further: Miss. " +
+                 "Keep it above half the column spacing (~0.28) and below the spacing (~0.57), so the next column misses.")]
+        [SerializeField] private float catchDistance = 0.35f;
 
         /// <summary>A note reached the hit line (holds: their start).</summary>
         public event Action<NoteData, HitGrade> Judged;

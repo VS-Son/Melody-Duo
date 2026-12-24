@@ -1,5 +1,21 @@
 # Nhật ký — Melody-Duo
 
+## 2026-12-23 (2) — AudioManager: tách nhạc gameplay, preview, SFX
+**Yêu cầu:** "tại sao để audio chung gameplay, sau này còn có preview, sfx thì sao" → làm theo đề xuất (AudioManager + SongLibrary dùng chung).
+**Đã làm:**
+- `Scripts/Audio/AudioManager` + prefab `Resources/Audio/AudioManager` (GameplayMusic, Preview, 6 voice SFX, volume lưu PlayerPrefs), tự tạo trước scene, DontDestroyOnLoad.
+- `Scripts/Song/Loading/SongLibrary` + `SongLease`: tải một lần, đếm người dùng, giữ 2 bài rảnh, `Destroy` clip tải về khi bị bỏ.
+- `GameSession` mượn bài từ `SongLibrary` (bộ đếm generation bỏ callback cũ), dừng preview khi bắt đầu; `SongClock` lấy source từ AudioManager. Gỡ AudioSource + SongFileLoader khỏi `Gameplay_Screen.prefab`.
+- Test Play (2 bài từ cache của người dùng + Believer nhúng sẵn): đổi preview 3 lần → bài cũ được nhả, bài quá hạn bị bỏ và clip YouGotMeToo được giải phóng (0 clip còn trong bộ nhớ); vào gameplay → preview dừng; StartSong bài đang rảnh → chạy ngay cùng frame; về Home → nhạc tắt, bài thành rảnh. Console sạch (chỉ cảnh báo pitch 0/1/2 của chart online, đã biết).
+- Lỗi tự phát hiện khi test và đã sửa: fade-in của preview mới huỷ fade-out cũ nên bài cũ không bao giờ được nhả (giờ fade bị ngắt thì chạy nốt bước cuối); giữ 1 bài rảnh làm `StartSong` đẩy luôn bài sắp chơi ra (giờ giữ 2).
+**Còn dở:**
+- Gắn preview vào Home/Songs (đổi bài → `PlayPreview`), nút âm lượng trong Settings, clip SFX.
+- Sau đó: nốt vẽ đè lên tile theo yêu cầu (Note.prefab sorting order Body/Head/Star = 1000/1001/1002, trước là -12..-10; tile tự cấp 0..108 với Fire).
+- Lỗi người dùng gửi "BadGuy_Billie Eilish: chart: Cannot connect to destination host": 5 bài offline trong sheet chỉ ghi tên file (không link), mà `SongEmbedded` mới có 2 (Believer tutorial, Believer hard). Thiếu: DeathBed_Powfu (có chart `.bytes`, thiếu mp3 `DeathBed_short_revamp2026.mp3`), CountingStars_OneRepublic, BadGuy_Billie Eilish (thiếu cả chart + mp3, không tìm thấy trên máy). `SongFileLoader` giờ báo lỗi rõ ngay (không gửi request) khi bài không có link mà không nhúng; thêm menu `Tools/Song/Check Embedded Songs` (`Editor/Song/EmbeddedSongCheck.cs`). Sau đó người dùng disable 3 bài trong sheet và đồng bộ (`ListSongsConfig` disable: 1). Đã biên dịch sạch; menu kiểm tra báo "2 ready, 0 cannot be loaded". SelectedSong của người dùng (BadGuy, giờ bị ẩn) tự rơi về bài hiện đầu tiên: Believer_ImagineDragons.
+- "lane note tại sao có 4, t nhớ có 6 lane": đúng là 6. Bài 2 suy từ chart Believer (chỉ có 96/98/99/101) nên thiếu cột giữa 97/100; LunaBala, MontagemBailao có dùng → trước đây bị bỏ (MontagemBailao mất 65 nốt). Sửa: `ChartBuilder` thêm LeftMiddle 97/RightMiddle 100, `NoteData.outer` → `column` (Inner/Middle/Outer, `lane` mặc định -1), `NoteSpawner` 3 cột mỗi làn, `HitJudge` thu hẹp 0.15/0.35 (cả trong prefab) để cột kề là Miss. Test: MontagemBailao 367 nốt (chỉ bỏ 5 pitch 0), bot 30 s 107/107 Perfect, ảnh 6 cột ở scratchpad `six_lanes.png`.
+- Hỏi design: điểm bắt đầu preview (sheet chưa có cột), `filePreview` có link riêng không.
+- Chưa commit.
+
 ## 2026-12-23 — Nốt rơi thật trong Gameplay
 **Yêu cầu:** "làm nốt phần còn lại để note rơi xuống" (sau bài 3; Claude làm thay, không còn chế độ bài tập).
 **Đã làm:**

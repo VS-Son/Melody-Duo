@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace Gameplay.Notes
 {
-    /// <summary>Reuses NoteViews instead of Instantiate/Destroy while playing (no garbage, no hitches).</summary>
     public sealed class NotePool : MonoBehaviour
     {
         [SerializeField] private NoteView prefab;
@@ -13,7 +12,6 @@ namespace Gameplay.Notes
         private readonly Stack<NoteView> _free = new();
         private Transform _root;
 
-        /// <summary>Where the notes live (under the gameplay world, so they hide with it).</summary>
         public void SetRoot(Transform root)
         {
             if (_root == root) return;
