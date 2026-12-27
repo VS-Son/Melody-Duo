@@ -106,15 +106,23 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 - Font: Fredoka SemiBold/Bold (OFL, tách tĩnh từ variable font bằng `fonttools`), TMP dynamic; material `Fredoka-Bold SDF Outline` cho chữ viền tím.
 
 ## Gameplay nốt nhạc (từ 2026-12-21)
-Bài 1–3 người dùng tự viết theo bài; phần còn lại (clock, nốt rơi, chấm, session) đã làm xong ngày 2026-12-23 để nốt rơi được. Còn `TODO (Bài 7)`: pause/thua/hồi sinh (tua lại).
+Bài 1–3 người dùng tự viết theo bài; phần còn lại (clock, nốt rơi, chấm, session) đã làm xong ngày 2026-12-23 để nốt rơi được. Còn `TODO (Bài 7)`: pause/thua/hồi sinh (tua lại). Giải thích công thức nốt rơi: `Docs/cong-thuc-not-roi.md`.
 - `Scripts/Song/Config/`: `SongConfig` (sheet), `SongEmbedded` (bài nhúng sẵn: id + mp3 + MIDI `.bytes`, asset `Config/Song/SongEmbedded.asset`, file ở `Assets/Song_Embedded/Believer/`).
 - `Scripts/Song/Chart/` (bài 1–2): `NoteData`, `MidiChartReader` (MPTK, file duy nhất biết MPTK), `ChartMarker`, `ChartBuilder` (cao độ → 6 cột, 3 mỗi làn: 96 trái ngoài, 97 trái giữa, 98 trái trong, 99 phải trong, 100 phải giữa, 101 phải ngoài; `NoteData.lane` 0/1 + `column` Inner/Middle/Outer; marker `STAR <cao độ>`; pitch 0/1/2 chưa rõ nghĩa, bị bỏ qua), `SongChart`.
 - `Scripts/Song/Loading/` (bài 3): `SongFileLoader` (nhúng sẵn → cache → tải link), `SongCache`, `SongFiles`.
 - `Scripts/Gameplay/Clock/SongClock`: giờ bài hát `Now` theo `AudioSettings.dspTime` (nhạc `PlayScheduled` sau lead-in; mỗi frame cộng deltaTime rồi kéo nhẹ về dspTime, lệch > 50 ms thì nhảy hẳn), `Pause/Resume/Seek`, `outputLatency` để hiệu chỉnh.
-- `Scripts/Gameplay/Notes/`: `NoteSpawner` (vị trí = hitY + (time − Now) × speed; camera đứng; cột x lấy từ `GameplayWorld.LaneRange`: ngoài/trong cách mép 15%, giữa ở chính giữa (cách nhau ~0.57); hit line = tâm tile + 0.2), `NotePool` (prewarm 24, nốt sống dưới `GameplayWorld/Notes`), `NoteView` (SpriteRenderer, sorting order 1000–1002 nên vẽ đè lên tile (tile dùng 0..~120, cấp lúc chạy); hold = thân 9-slice dài duration × speed). Prefab `Prefabs/Gameplay/Note.prefab`.
-- `Scripts/Gameplay/Judge/`: nốt được **hứng**, không phải chạm: khi nốt tới hit line, `HitJudge` chấm theo khoảng cách tâm tile ↔ cột nốt (≤ 0.15 Perfect, ≤ 0.35 Good, xa hơn Miss; đứng ở cột bên cạnh là Miss). Hold đã hứng phải giữ tile dưới nốt tới hết, rời ra = gãy combo. `ScoreKeeper` (C# thuần): Perfect 100, Good 50, combo, sao theo độ chính xác (tạm: ≥95% 3★, ≥80% 2★, ≥50% 1★).
+- `Scripts/Gameplay/Notes/`: `NoteSpawner` (vị trí = hitY + (time − Now) × speed; camera đứng; màn hình chia 6 làn đều nhau như gói skin nốt (180 px mỗi làn, tâm x = ±0.47/±1.41/±2.34), nốt giữa mỗi bên đứng yên ở tâm làn 1/4, 2 nốt cạnh cách nó laneWidth × (2 − `laneOffset`) (thanh kéo 0.5–1.5 trong Inspector, mặc định 1 = làn đều, tăng = co vào, giảm = giãn ra; vùng bắt nốt chỉnh riêng bằng `HitJudge.catchWidth`, tỉ lệ so với bề rộng tile, có khung Gizmos khi Play); hit line = tâm tile + 0.2; `SpriteMask` dưới hit line ẩn phần nốt dài đã trôi qua khi đang giữ; lúc chấm có nội suy vị trí tile giữa hai frame, `HitDistance`, để máy khựng ít Miss oan), `NotePool` (prewarm 24, nốt sống dưới `GameplayWorld/Notes`), `NoteView` (SpriteRenderer, sorting order 1000–1002 nên vẽ đè lên tile; ảnh lấy từ skin nốt đang dùng: Small, Strong cho nốt sao, Hold là một dải liền 9-slice chọn ảnh 450/600/750 gần nhất). Prefab `Prefabs/Gameplay/Note.prefab`.
+- `Scripts/Gameplay/Judge/`: nốt được **hứng**, không phải chạm: khi nốt tới hit line, `HitJudge` chấm theo làn của tâm tile (≤ 0.2 bề rộng làn Perfect, còn trong làn Good, ngoài làn Miss). Hold đã hứng phải giữ tâm tile trong làn tới hết, rời ra = gãy combo. `ScoreKeeper` (C# thuần): Perfect 100, Good 50, combo, sao theo độ chính xác (tạm: ≥95% 3★, ≥80% 2★, ≥50% 1★).
 - `Scripts/Gameplay/Flow/GameSession` (trên `Gameplay_Screen`, cùng SongClock/NotePool/HitJudge/NoteSpawner): mở màn → dừng preview → mượn bài `SongPrefs.Selected` từ `SongLibrary` → build chart → chạy; hứng nốt gọi `Tap/BeginHold/EndHold` của tile; hết nhạc + 1 s → `SongPrefs.SubmitResult` → Result. Tải lỗi → chơi bài dự phòng `fallbackSongId` (Believer tutorial). Đóng màn → dừng nhạc, trả nốt, trả bài cho `SongLibrary`. `GameplayScreen.autoFinishAfter` (placeholder 6 s) đã bỏ; mock `SampleNotes`, `Beam_Blue`, `Judgement` trong prefab đã tắt.
 - Quy ước tên: không đặt namespace trùng tên class phổ biến (`Editor`, `Config` trong `UI.*`), class chart là `SongChart` (không phải `Chart`), giờ bài là `Now` (không phải `Time`).
+
+## Skin nốt (từ 2026-12-24)
+- Ảnh từ 2 gói của designer (`Downloads/Melody-Duo-Gameplay`, `Melody-Duo-UI-Preview`), chép vào `Assets/Art/Notes/` (ngoài `Art/UI/` để `UISpriteImporter` không ghi đè `.meta` gốc: Full Rect, 100 PPU, hold có viền 9-slice 44 px):
+  - `Gameplay/<Skin>/{L,R}/`: Small, Strong, Hold450/600/750 (8 skin). **Chưa nhập** 2.858 khung hình vỡ khi miss (~150 MB): người dùng chọn làm sau, khi đã tính dung lượng build.
+  - `UI/<Skin>/`: `_Shelf` (cặp trên kệ, 204×116) và `_Stage` (cặp trên sân khấu, 368×272) cho Small/Strong/Hold; `UI/Parts/`: `Stage`, `Shelf_Focus`.
+- `Gameplay/NoteSkinConfig` (asset `Config/NoteSkin/NoteSkinConfig.asset`, mặc định CoralTide) + `NoteSkinProgress` (PlayerPrefs `NoteSkin`, `NoteSkinUnlocked_<id>`, `NoteSkinAds_<id>`). Mở khóa dùng lại enum `TileSkinUnlock`; Ad = xem đủ N quảng cáo (`unlockValue`, nút hiện `x/N`; hiện mỗi lần bấm tính 1 lượt, chờ SDK). Giá tạm theo ảnh mẫu: CoralTide, Candy miễn phí; BerryPop, SnowBell, VioletSun 3 quảng cáo; Galaxy 300, MintPeach, LimePop 100 xu.
+- Nốt mạnh (Strong) = nốt sao của chart (3 nốt velocity 127 / marker STAR) — người dùng chốt 2026-12-24.
+- Customize ▸ Note: `UI/Widgets/NoteSkinPage` trên `Page_Note` (EnhancedScroller, hàng `Prefabs/ListItems/NoteSkinRow.prefab` dựng từ `TileSkinRow`, ô `NoteSkinCell`). Ở trang Note, `LanePreview` ẩn và `NotePreview` hiện cặp nốt `_Stage`, luôn là Small (đã bỏ nút Small/Strong/Hold 2026-12-27; ảnh Strong/Hold vẫn dùng trong gameplay). Chạm cặp nốt = xem trước trên sân khấu; nút dưới = mở khóa / chọn.
 
 ## Âm thanh (từ 2026-12-23)
 - `Scripts/Audio/AudioManager` sống suốt game: prefab `Resources/Audio/AudioManager` được tạo trước scene đầu tiên (`RuntimeInitializeOnLoadMethod`) và để DontDestroyOnLoad, nên không cần sửa scene. Các kênh tách riêng để không giẫm lên nhau:
@@ -126,3 +134,6 @@ Bài 1–3 người dùng tự viết theo bài; phần còn lại (clock, nốt
 
 ## Lưu ý
 - Keystore Android (`*.keystore`, `*.jks`) và mật khẩu **không** commit — giữ ngoài repo.
+
+## Dự án phụ
+- `Collision-Demo/`: project Unity riêng so sánh cách bắt nốt theo thời gian với Physics2D (có build Windows, tài liệu). Không dùng chung code với game.

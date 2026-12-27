@@ -25,6 +25,8 @@ namespace UI.Screen_Root
 
         [Header("Pages (Tile, Note, Theme)")]
         [SerializeField] private GameObject[] pages;
+        [Tooltip("Hidden on the Note page, which shows its own stage there (NoteSkinPage).")]
+        [SerializeField] private GameObject lanePreview;
 
         [Header("Tile page list")]
         [SerializeField] private EnhancedScroller scroller;
@@ -128,6 +130,8 @@ namespace UI.Screen_Root
 
         public void OnTabSelected(int index)
         {
+            // Lane preview off first: the Note page turns its stage on when it is enabled.
+            if (lanePreview != null) lanePreview.SetActive(index != 1);
             for (var i = 0; i < pages.Length; i++) pages[i].SetActive(i == index);
             LoadList();
         }

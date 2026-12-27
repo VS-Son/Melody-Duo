@@ -149,7 +149,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294948553
   m_fontColor: {r: 0.7882353, g: 0.7137255, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -162,7 +162,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -371,7 +371,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2649,8 +2649,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad37c7e7a62b16543a683c7b15bf97c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  perfectDistance: 0.15
-  catchDistance: 0.35
+  catchWidth: 1
+  perfectFraction: 0.2
 --- !u!114 &2761479609641530165
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2668,7 +2668,9 @@ MonoBehaviour:
   judge: {fileID: 1181321528694126115}
   speed: 4.5
   hitLineOffset: 0.2
-  columnInset: 0.15
+  artLaneWidth: 180
+  laneOffset: 1.307
+  spawnMargin: 3
   screenMargin: 0.5
 --- !u!114 &4923588083393121089
 MonoBehaviour:
@@ -2686,6 +2688,7 @@ MonoBehaviour:
   clock: {fileID: 2387750607135852332}
   spawner: {fileID: 2761479609641530165}
   judge: {fileID: 1181321528694126115}
+  noteSkins: {fileID: 11400000, guid: 1edbd2cd6b703d043b49e3c1fb7698ca, type: 2}
   minLeadIn: 0.5
   endDelay: 1
   fallbackSongId: Believer_ImagineDragons_Tutorial

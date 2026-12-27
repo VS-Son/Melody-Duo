@@ -1,0 +1,224 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69b026a9987d3284d991a7df0608eecd, type: 3}
+  m_Name: NoteSkinConfig
+  m_EditorClassIdentifier: 
+  defaultSkinId: CoralTide
+  skins:
+  - id: BerryPop
+    displayName: Berry Pop
+    unlock: 1
+    unlockValue: 3
+    left:
+      small: {fileID: 21300000, guid: e236c3660df7a9302a663c077366f8b0, type: 3}
+      strong: {fileID: 21300000, guid: a47e7ae6465ee9bb03a698d9cb97e167, type: 3}
+      holds:
+      - {fileID: 21300000, guid: b1314cbc9f3defbb708b3ad350a176f4, type: 3}
+      - {fileID: 21300000, guid: 41f61536ff86d70992e268b89dd2b57a, type: 3}
+      - {fileID: 21300000, guid: 38942e32a579fcd5097f0d76c7100732, type: 3}
+    right:
+      small: {fileID: 21300000, guid: 3e576162483d4f44e34b3a7fca0daab5, type: 3}
+      strong: {fileID: 21300000, guid: 156ff2a377b0606dab6faab9981c9232, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 16dfbfcad2056cd785beed3ea37184d1, type: 3}
+      - {fileID: 21300000, guid: 4c6dec2b24abb22eedc92975054bf11f, type: 3}
+      - {fileID: 21300000, guid: 857e44cd0f41a32b472f4a315a79819e, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: ca38190fdbaab8fba1b4e94fa37f1237, type: 3}
+    - {fileID: 21300000, guid: bd23ca74417ee0a5d7d5f33866990edb, type: 3}
+    - {fileID: 21300000, guid: b4c0798a766fc89adfea9313319c8d75, type: 3}
+    stage:
+    - {fileID: 21300000, guid: e786687003f2c174f79fc267f7f72d94, type: 3}
+    - {fileID: 21300000, guid: 87aee1d5f2ac92fdb583fa61abfe4c1b, type: 3}
+    - {fileID: 21300000, guid: de44f707f276629e62359e6f57808ec4, type: 3}
+  - id: CoralTide
+    displayName: Coral Tide
+    unlock: 0
+    unlockValue: 0
+    left:
+      small: {fileID: 21300000, guid: d735f042c345eda74a1ed2c8cc0c3b9b, type: 3}
+      strong: {fileID: 21300000, guid: 66bd312c830c50d26e3e7114f561dcdd, type: 3}
+      holds:
+      - {fileID: 21300000, guid: c50b90b3dcd5e629d5ea00e19b48cb36, type: 3}
+      - {fileID: 21300000, guid: 7b44d12a14cbd5c9a18b2d845abffef6, type: 3}
+      - {fileID: 21300000, guid: 6c22f242b739d3b0b27b1dc113d7b9f1, type: 3}
+    right:
+      small: {fileID: 21300000, guid: 5d7a910f287b578d2cb45cd98caea27d, type: 3}
+      strong: {fileID: 21300000, guid: dc2be345cd76757c2f36f04ec79b4bd2, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 12e53384fe9f6fb78102d8e8aa10d247, type: 3}
+      - {fileID: 21300000, guid: c0755de8754ee74c90a2f8378de0b339, type: 3}
+      - {fileID: 21300000, guid: e2cb8334897ddf3aa28d8e858052dde4, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: 53903552aefc0325235719d817c8a60d, type: 3}
+    - {fileID: 21300000, guid: 80ef90fc75a222baa514ddc6905bba35, type: 3}
+    - {fileID: 21300000, guid: 2c733c9572de15dc9df0c5d7014177c2, type: 3}
+    stage:
+    - {fileID: 21300000, guid: 29c7a21fe5a53e68000d554837f50a44, type: 3}
+    - {fileID: 21300000, guid: 81cad948d6ddf881c66ce5dd32fb209e, type: 3}
+    - {fileID: 21300000, guid: 4f6e7b428040d3ee28ab6675e534603a, type: 3}
+  - id: SnowBell
+    displayName: Snow Bell
+    unlock: 1
+    unlockValue: 3
+    left:
+      small: {fileID: 21300000, guid: 0eead1bf4b0174563bd2a376d983aee3, type: 3}
+      strong: {fileID: 21300000, guid: b6db591bd0e649d29b09f78954f10180, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 96ea66fb0c5146e36e75f1ee4cafc418, type: 3}
+      - {fileID: 21300000, guid: 5eacce827f1de653aa489274dd98c5de, type: 3}
+      - {fileID: 21300000, guid: 8ca519827d94e340300efacaf4bc5e04, type: 3}
+    right:
+      small: {fileID: 21300000, guid: 97156f12f30712360541da7d7ecf6d66, type: 3}
+      strong: {fileID: 21300000, guid: 9da0d4876847e3ee834674f8298c2d78, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 13ff863b459952b11acaed636bb6f178, type: 3}
+      - {fileID: 21300000, guid: 4ff23ec01eb7e0a107801a53e1d8055d, type: 3}
+      - {fileID: 21300000, guid: 7227a6f70921adad0bb8adee429ff207, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: c602ed9b565740b761dcd123b19b8ad0, type: 3}
+    - {fileID: 21300000, guid: 78c26120fe6264b29cfb9e55cd4832f7, type: 3}
+    - {fileID: 21300000, guid: c200ccd3ea1031c6f336d4939f9a423d, type: 3}
+    stage:
+    - {fileID: 21300000, guid: ae1d7d34f37c03024b182e8c3c12349b, type: 3}
+    - {fileID: 21300000, guid: 94a45555580604cb1d7bc18c73fcd322, type: 3}
+    - {fileID: 21300000, guid: 78977b6c0ab13b7f2400c399062c58b1, type: 3}
+  - id: Galaxy
+    displayName: Galaxy
+    unlock: 2
+    unlockValue: 300
+    left:
+      small: {fileID: 21300000, guid: ca8af747250896ceac2d3f5731fceab4, type: 3}
+      strong: {fileID: 21300000, guid: d709956100aaa1cd9d32efaaa5438622, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 3f7cbac85a30f74b0f944fec7a4a188a, type: 3}
+      - {fileID: 21300000, guid: 6747317e9cbade35a774950bbc1cbc5d, type: 3}
+      - {fileID: 21300000, guid: 5fb50c7bb00c8a0c92c0a22bfeb8b472, type: 3}
+    right:
+      small: {fileID: 21300000, guid: bc7b81069f013327bff2b2c2e5f19000, type: 3}
+      strong: {fileID: 21300000, guid: a8ae8562638c2ec8c47dd3c29e4a792e, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 26444839fee1ff353242790bbe9646e6, type: 3}
+      - {fileID: 21300000, guid: 21d0ec089b39df51bfb19acb25616b54, type: 3}
+      - {fileID: 21300000, guid: bee057c071a5e5e608a5f55b1feff52c, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: 34e6fb2ff562e7c21c1435a826e528f2, type: 3}
+    - {fileID: 21300000, guid: 1c87310cc2d54a95ec2b0b5995bb2bfe, type: 3}
+    - {fileID: 21300000, guid: 54b882fe1eb5617402f1917e6c8e0d23, type: 3}
+    stage:
+    - {fileID: 21300000, guid: 69704459af5e31af206b2fbabaf60c81, type: 3}
+    - {fileID: 21300000, guid: 33315af49b001056e53a4f24508dc476, type: 3}
+    - {fileID: 21300000, guid: 1975ac9e8a28c3ac51d63e2981706b3b, type: 3}
+  - id: Candy
+    displayName: Candy
+    unlock: 0
+    unlockValue: 0
+    left:
+      small: {fileID: 21300000, guid: 8ba623e38f2918878e6110d9e4acb329, type: 3}
+      strong: {fileID: 21300000, guid: 644b61e9a53ae0f3c378500690ece5aa, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 2e29e4779485e1c97d77476b2df1b846, type: 3}
+      - {fileID: 21300000, guid: a17a7bc80357c7545436c94634982583, type: 3}
+      - {fileID: 21300000, guid: f4b485982c26e28fc7cd6d81cafa1459, type: 3}
+    right:
+      small: {fileID: 21300000, guid: 58d51401554d92113d1e2c64764c903d, type: 3}
+      strong: {fileID: 21300000, guid: fb6dfae825d53ac9f8e243486d7a2c4a, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 495280f2abbbdca3b334a99df5b2f313, type: 3}
+      - {fileID: 21300000, guid: b5bcdeb550d6d2957148c909829b69c0, type: 3}
+      - {fileID: 21300000, guid: ad041ebbcfea9313f7d2fbce179168fc, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: 0e133d4baa6d7bdd8129fff67c2a1e7b, type: 3}
+    - {fileID: 21300000, guid: a15f1a01e99e3aa50ed89abe8920e4a5, type: 3}
+    - {fileID: 21300000, guid: 0f66c9dcd5a87d1cf210ed18326ad700, type: 3}
+    stage:
+    - {fileID: 21300000, guid: b82dd017d417f538f0e61ff6385ed62c, type: 3}
+    - {fileID: 21300000, guid: 4f4584bf76f6d253bc8d94e7bddbe70f, type: 3}
+    - {fileID: 21300000, guid: 42f43be26915bc47ba78c155e869eab5, type: 3}
+  - id: MintPeach
+    displayName: Mint Peach
+    unlock: 2
+    unlockValue: 100
+    left:
+      small: {fileID: 21300000, guid: e5834366e0cd05c4e1866a00962c5054, type: 3}
+      strong: {fileID: 21300000, guid: 77598310900a81d0e85293ed08a2e6fe, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 9739a3a995f8a022a51e92ba67c67944, type: 3}
+      - {fileID: 21300000, guid: b98cdc5b4cde5d2e6707583b88dc7ee0, type: 3}
+      - {fileID: 21300000, guid: 66b5e8b715ee4f53872476893ecd7627, type: 3}
+    right:
+      small: {fileID: 21300000, guid: b15e964ee47e2a3d6f7da749ffbbfb5b, type: 3}
+      strong: {fileID: 21300000, guid: 5e916ad32c83bd38795431bcc9a89d3c, type: 3}
+      holds:
+      - {fileID: 21300000, guid: c7eaf560ff672525c84dbc169e089aba, type: 3}
+      - {fileID: 21300000, guid: 73e6d0a94173a42a5c4cfbaed304a786, type: 3}
+      - {fileID: 21300000, guid: fa95d96f9b10c56d3bad546c145aa46f, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: 05e65604cffaf703ec35514b9343eae5, type: 3}
+    - {fileID: 21300000, guid: 6ed8937bc9c9d1ac27cc78c12725f806, type: 3}
+    - {fileID: 21300000, guid: 036c39a803a93a6413d3019b71df7480, type: 3}
+    stage:
+    - {fileID: 21300000, guid: b60fe43dba12a4d8a7f7c0087110697c, type: 3}
+    - {fileID: 21300000, guid: d074f30b135d6a3d2c4ec0667e87501a, type: 3}
+    - {fileID: 21300000, guid: 429a0aebece21fcb7216f7e856ad5580, type: 3}
+  - id: VioletSun
+    displayName: Violet Sun
+    unlock: 1
+    unlockValue: 3
+    left:
+      small: {fileID: 21300000, guid: 5f33b20437df2d6c886cdd5b8fc490b5, type: 3}
+      strong: {fileID: 21300000, guid: a8b141f661e0d92de33e27c55de95251, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 4ca3462ea9d4f9f624c84c2f73a3ea89, type: 3}
+      - {fileID: 21300000, guid: f9c4c35d26b8d9af03f2e79518732b15, type: 3}
+      - {fileID: 21300000, guid: 0462ba419daccd3a315b83eeaa4c8336, type: 3}
+    right:
+      small: {fileID: 21300000, guid: 3d94973793139e24fffff854d2a989a7, type: 3}
+      strong: {fileID: 21300000, guid: 29c0eb1df24e71f60dc8f54692c9afcd, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 4eb15cc824ebb6a8ab9609616d85b9b1, type: 3}
+      - {fileID: 21300000, guid: 0a9cd1aba62fef213660b9a8454011cd, type: 3}
+      - {fileID: 21300000, guid: a5492b6974bda9b17cb40db6c7e091c2, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: 23811e357ace62dc80c15e05fe87fea0, type: 3}
+    - {fileID: 21300000, guid: d9fda6103347222ac4b1d7f83abfbb9a, type: 3}
+    - {fileID: 21300000, guid: 25262528430a3fb6ec2c2498a9a77d34, type: 3}
+    stage:
+    - {fileID: 21300000, guid: 79aa852ea03931e2a209f48dac7fa47c, type: 3}
+    - {fileID: 21300000, guid: 3053dcc050c19c0358f4a05f3b87aead, type: 3}
+    - {fileID: 21300000, guid: 0f750fb952a4aa6d45a24bb33538b01d, type: 3}
+  - id: LimePop
+    displayName: Lime Pop
+    unlock: 2
+    unlockValue: 100
+    left:
+      small: {fileID: 21300000, guid: e10b9b01c5ad81ff87e1e442ebe49455, type: 3}
+      strong: {fileID: 21300000, guid: 7c2b608d8ef563fbdab67c5c68c45e3d, type: 3}
+      holds:
+      - {fileID: 21300000, guid: e3c46c827525f93da8bfa839381254ff, type: 3}
+      - {fileID: 21300000, guid: 31f1450d52ed589e5539ff0e5cd117df, type: 3}
+      - {fileID: 21300000, guid: fbb048fa55f9cdacf64c9470e775d674, type: 3}
+    right:
+      small: {fileID: 21300000, guid: b9d73823b056377a03b4b5808ec941ec, type: 3}
+      strong: {fileID: 21300000, guid: 77df8a54e671faaeb2bf905ec13518d8, type: 3}
+      holds:
+      - {fileID: 21300000, guid: 3c6630293eef0e828e5e5ae19efd6dea, type: 3}
+      - {fileID: 21300000, guid: 9697fd87d8330f2677e2ba8d71252321, type: 3}
+      - {fileID: 21300000, guid: 6f7e4bea8b8183d53caab758c5cfaa11, type: 3}
+    shelf:
+    - {fileID: 21300000, guid: b94ec09dcf73e96025dddbc7831793a9, type: 3}
+    - {fileID: 21300000, guid: 470677dcf2761cf352ee0c69ae5aacce, type: 3}
+    - {fileID: 21300000, guid: 586a83de59c27bca5b6441ac1994a8e8, type: 3}
+    stage:
+    - {fileID: 21300000, guid: 8a7c080253b5c14a69a7d477b70ba5a3, type: 3}
+    - {fileID: 21300000, guid: 955d43b730c44c7b5a30f767a4c6627c, type: 3}
+    - {fileID: 21300000, guid: 1d4e6dca2b3aed3167d4acef19fbeff1, type: 3}

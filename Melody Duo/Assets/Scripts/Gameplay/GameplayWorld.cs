@@ -101,6 +101,13 @@ namespace Gameplay
             return tile != null ? tile.position.x : 0f;
         }
 
+        /// <summary>World width of a lane's tile body, without its effects (0 when the lane has no tile).</summary>
+        public float TileWidth(int lane)
+        {
+            var tile = Tile(lane);
+            return tile != null ? TileBodyWidth * tile.localScale.x : 0f;
+        }
+
         /// <summary>World y of a lane's tile centre (0 when the lane has no tile).</summary>
         public float TileY(int lane)
         {

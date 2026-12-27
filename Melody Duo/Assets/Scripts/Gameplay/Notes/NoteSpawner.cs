@@ -9,39 +9,51 @@ namespace Gameplay.Notes
     /// <summary>
     /// Shows the notes near the hit line and places them from the song time every frame:
     /// y = hitY + (note.time - clock.Now) * speed. Notes are never moved step by step, so pause and rewind need no extra work.
-    /// When a note reaches the line it is judged by where the lane's tile is (HitJudge).
+    /// The screen width is split into 6 equal lanes (left tile: 0-2, right tile: 3-5); a note sits in the middle of its lane.
+    /// When a note reaches the line it is judged by its distance from the tile (HitJudge). See Docs/cong-thuc-not-roi.md.
     /// </summary>
     public sealed class NoteSpawner : MonoBehaviour
     {
+        public const int LaneCount = 6;
+
         [SerializeField] private SongClock clock;
         [SerializeField] private NotePool pool;
         [SerializeField] private HitJudge judge;
         [Tooltip("World units per second.")]
         [SerializeField] private float speed = 4.5f;
         [Tooltip("Hit line height above the tiles' centre (world units).")]
-        [SerializeField] private float hitLineOffset = 0.2f;
-        [Tooltip("Outer / inner columns, as a fraction in from each end of the range a lane's tile can be dragged. Middle is halfway.")]
-        [Range(0f, 0.5f)]
-        [SerializeField] private float columnInset = 0.15f;
-        [Tooltip("Notes appear / are removed this far outside the camera view (world units).")]
+        [SerializeField] private float hitLineOffset = 0.4f;
+        [Tooltip("Lane width in the skin art (px). Note sprites are drawn at the size they have in a lane this wide.")]
+        [SerializeField] private float artLaneWidth = 180f;
+        [Tooltip("Pulls the two outer notes of each side towards its middle note. 1 = even lanes, higher = closer, lower = further apart (distance = lane width x (2 - value)). The middle note stays in place. The catch zone is set apart, on HitJudge.")]
+        [SerializeField, Range(0.5f, 1.5f)] private float laneOffset = 1f;
+        [Tooltip("Notes appear this far above the top of the camera view (world units). Higher = created earlier; when they reach the hit line does not change.")]
+        [SerializeField, Min(0f)] private float spawnMargin = 1.5f;
+        [Tooltip("Missed notes are removed this far below the camera view (world units).")]
         [SerializeField] private float screenMargin = 0.5f;
 
         private readonly List<NoteView> _active = new();
-        private readonly float[,] _columnX = new float[2, 3]; // [lane, NoteData.Inner/Middle/Outer]
         private SongChart _chart;
+        private NoteSkinEntry _skin;
         private GameplayWorld _world;
         private Transform _root;
+        private SpriteMask _hitMask;
+        private readonly float[] _previousTileX = new float[2]; // per tile, at _previousNow
+        private double _previousNow;
         private int _next;
-        private float _hitY, _topY, _bottomY;
+        private float _hitY, _topY, _bottomY, _left, _laneWidth, _scale;
 
-        /// <summary>Seconds a note takes from the top of the screen to the hit line.</summary>
+        /// <summary>Seconds a note takes from where it appears (above the screen) to the hit line.</summary>
         public float TravelTime => (_topY - _hitY) / speed;
 
-        public void Begin(SongChart chart, GameplayWorld world)
+        public float LaneWidth => _laneWidth;
+
+        public void Begin(SongChart chart, GameplayWorld world, NoteSkinEntry skin)
         {
             Clear();
             _chart = chart;
             _world = world;
+            _skin = skin;
             _next = 0;
 
             if (_root == null)
@@ -52,18 +64,17 @@ namespace Gameplay.Notes
             pool.SetRoot(_root);
 
             var cam = Camera.main;
-            _topY = cam.transform.position.y + cam.orthographicSize + screenMargin;
-            _bottomY = cam.transform.position.y - cam.orthographicSize - screenMargin;
-            _hitY = (world.TileY(0) + world.TileY(1)) * 0.5f + hitLineOffset;
-            for (var lane = 0; lane < 2; lane++)
-            {
-                world.LaneRange(lane, out var min, out var max);
-                // Left lane: outer = near the left edge. Right lane: outer = near the right edge.
-                var innerEdge = lane == 0 ? max : min;
-                var outerEdge = lane == 0 ? min : max;
-                for (var column = 0; column < 3; column++)
-                    _columnX[lane, column] = Mathf.Lerp(innerEdge, outerEdge, Mathf.Lerp(columnInset, 1f - columnInset, column * 0.5f));
-            }
+            var camPos = cam.transform.position;
+            var halfWidth = cam.orthographicSize * cam.aspect;
+            _topY = camPos.y + cam.orthographicSize + spawnMargin;
+            _bottomY = camPos.y - cam.orthographicSize - screenMargin;
+            _left = camPos.x - halfWidth;
+            _laneWidth = halfWidth * 2f / LaneCount;
+            _scale = 100f * _laneWidth / artLaneWidth;
+            _hitY = HitLineY();
+            PlaceHitMask();
+            _previousNow = clock.Now;
+            RememberTiles();
         }
 
         /// <summary>Remove every note from the screen.</summary>
@@ -76,11 +87,28 @@ namespace Gameplay.Notes
 
         // TODO (Bài 7): public void ResetTo(double songTime) for revive: clear, set _next to the first note after songTime.
 
-        private float ColumnX(NoteData note) => _columnX[note.lane, Mathf.Clamp(note.column, 0, 2)];
+        /// <summary>Lane 0..5 from left to right. Left tile: outer, middle, inner; right tile: inner, middle, outer.</summary>
+        public static int ScreenLane(NoteData note) => note.lane == 0 ? 2 - note.column : 3 + note.column;
+
+        private float LaneX(NoteData note)
+        {
+            var lane = ScreenLane(note);
+            var middle = note.lane == 0 ? 1 : 4; // middle lane of this side: the fixed centre
+            return _left + (middle + 0.5f) * _laneWidth + (lane - middle) * LaneSpacing;
+        }
+
+        /// <summary>Distance between neighbouring notes of one side.</summary>
+        private float LaneSpacing => _laneWidth * (2f - laneOffset);
 
         private void Update()
         {
-            if (_chart == null || !clock.IsRunning) return; // paused: notes stay where they are
+            if (_chart == null) return;
+            FollowTiles();
+            if (!clock.IsRunning) // paused: notes stay where they are
+            {
+                RememberTiles(); // a tile moved during the pause did not slide there while the song played
+                return;
+            }
             var now = clock.Now;
             var notes = _chart.notes;
             while (_next < notes.Count && notes[_next].time <= now + TravelTime) Spawn(notes[_next++]);
@@ -91,12 +119,45 @@ namespace Gameplay.Notes
                 pool.Release(_active[i]);
                 _active.RemoveAt(i);
             }
+            _previousNow = now;
+            RememberTiles();
+        }
+
+        private float HitLineY() => (_world.TileY(0) + _world.TileY(1)) * 0.5f + hitLineOffset;
+
+        // The line is tied to the tiles all the time, not only when a song starts: a changed Hit Line Offset or a tile
+        // placed again shows at once, instead of making the line jump at the next replay.
+        private void FollowTiles()
+        {
+            var y = HitLineY();
+            if (Mathf.Approximately(y, _hitY)) return;
+            _hitY = y;
+            PlaceHitMask();
+        }
+
+        private void RememberTiles()
+        {
+            for (var lane = 0; lane < _previousTileX.Length; lane++) _previousTileX[lane] = _world.TileX(lane);
+        }
+
+        /// <summary>
+        /// Distance from the tile to the note at the exact moment the note met the line, which is between the previous frame
+        /// and this one: after a freeze the tile may already have left. The tile is assumed to slide evenly in between.
+        /// The position now counts too (the nearer one wins), because the real finger path during a freeze is unknown.
+        /// </summary>
+        private float HitDistance(NoteData note, float x, double now)
+        {
+            var tileX = _world.TileX(note.lane);
+            var distance = Mathf.Abs(tileX - x);
+            if (now <= _previousNow || note.time < _previousNow) return distance; // first frame or a rewind
+            var t = (float)((note.time - _previousNow) / (now - _previousNow));
+            return Mathf.Min(distance, Mathf.Abs(Mathf.Lerp(_previousTileX[note.lane], tileX, t) - x));
         }
 
         private void Spawn(NoteData note)
         {
             var view = pool.Get();
-            view.Bind(note);
+            view.Bind(note, _skin.Side(note.lane), _scale, note.duration * speed);
             _active.Add(view);
         }
 
@@ -104,18 +165,18 @@ namespace Gameplay.Notes
         private bool Step(NoteView view, double now)
         {
             var note = view.Data;
-            var x = ColumnX(note);
-            var headY = _hitY + (float)(note.time - now) * speed;
-            var endY = note.isHold ? _hitY + (float)(note.EndTime - now) * speed : headY;
+            var x = LaneX(note);
+            var y = _hitY + (float)(note.time - now) * speed;
+            var distance = Mathf.Abs(_world.TileX(note.lane) - x);
 
             switch (view.State)
             {
                 case NoteState.Falling when now >= note.time:
                 {
-                    var grade = judge.Grade(Mathf.Abs(_world.TileX(note.lane) - x));
+                    var grade = judge.Grade(HitDistance(note, x, now), _world.TileWidth(note.lane));
                     judge.Report(note, grade);
                     if (grade == HitGrade.Miss) view.SetMissed();
-                    else if (note.isHold) view.State = NoteState.Holding;
+                    else if (note.isHold) view.SetHolding();
                     else return true; // caught tap: gone into the tile
                     break;
                 }
@@ -125,19 +186,64 @@ namespace Gameplay.Notes
                         judge.ReportHoldEnd(note, true);
                         return true;
                     }
-                    if (Mathf.Abs(_world.TileX(note.lane) - x) > judge.CatchDistance)
+                    if (!judge.InCatchZone(distance, _world.TileWidth(note.lane)))
                     {
                         judge.ReportHoldEnd(note, false);
                         view.SetMissed();
                     }
                     break;
-                case NoteState.Missed when endY < _bottomY:
+                case NoteState.Missed when view.Top(y) < _bottomY:
                     return true;
             }
 
-            if (view.State == NoteState.Holding) view.Place(x, _hitY, endY, false);
-            else view.Place(x, headY, endY, true);
+            view.Place(x, y);
             return false;
         }
+
+        // Everything below the hit line, so a held strip slides into the tile instead of being squashed.
+        private void PlaceHitMask()
+        {
+            var halfWidth = _laneWidth * LaneCount * 0.5f;
+            var centreX = _left + halfWidth;
+            if (_hitMask == null)
+            {
+                var texture = Texture2D.whiteTexture;
+                var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), texture.width);
+                sprite.name = "HitMask";
+                _hitMask = new GameObject("HitMask").AddComponent<SpriteMask>();
+                _hitMask.sprite = sprite;
+                _hitMask.transform.SetParent(_root, false);
+            }
+            var height = _hitY - _bottomY;
+            _hitMask.transform.position = new Vector3(centreX, _bottomY + height * 0.5f, 0f);
+            _hitMask.transform.localScale = new Vector3(halfWidth * 2f + 1f, height, 1f);
+        }
+
+#if UNITY_EDITOR
+        // Play mode, Gizmos on: each tile's catch zone (green) and Perfect zone (yellow) on the hit line, and the 6 note centres (white).
+        // A note is caught when its white line is inside the green frame.
+        private void OnDrawGizmos()
+        {
+            if (!Application.isPlaying || _chart == null || _world == null || judge == null) return;
+            const float height = 0.6f;
+            for (var lane = 0; lane < 2; lane++)
+            {
+                var width = _world.TileWidth(lane);
+                var centre = new Vector3(_world.TileX(lane), _hitY, 0f);
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireCube(centre, new Vector3(judge.CatchReach(width) * 2f, height, 0f));
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireCube(centre, new Vector3(judge.PerfectReach(width) * 2f, height * 0.8f, 0f));
+
+                Gizmos.color = Color.white;
+                var middle = _left + ((lane == 0 ? 1 : 4) + 0.5f) * _laneWidth;
+                for (var side = -1; side <= 1; side++)
+                {
+                    var x = middle + side * LaneSpacing;
+                    Gizmos.DrawLine(new Vector3(x, _hitY - height * 0.5f), new Vector3(x, _hitY + height * 0.5f));
+                }
+            }
+        }
+#endif
     }
 }

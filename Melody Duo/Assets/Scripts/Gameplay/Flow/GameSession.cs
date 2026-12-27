@@ -21,6 +21,7 @@ namespace Gameplay.Flow
         [SerializeField] private SongClock clock;
         [SerializeField] private NoteSpawner spawner;
         [SerializeField] private HitJudge judge;
+        [SerializeField] private NoteSkinConfig noteSkins;
         [Tooltip("Seconds of silence at least before the music, so the first notes can fall in.")]
         [SerializeField] private float minLeadIn = 0.5f;
         [Tooltip("Seconds after the music and the last note before the result.")]
@@ -96,7 +97,7 @@ namespace Gameplay.Flow
                 return;
             }
 
-            spawner.Begin(chart, _world);
+            spawner.Begin(chart, _world, noteSkins.Resolve(NoteSkinProgress.Selected));
             var leadIn = Mathf.Max(minLeadIn, spawner.TravelTime - chart.notes[0].time + 0.2f);
             _endTime = Mathf.Max(chart.EndTime, files.audio.length) + endDelay;
             clock.Play(files.audio, leadIn);

@@ -6,69 +6,90 @@ namespace Gameplay.Notes
     public enum NoteState
     {
         Falling,
-        /// <summary>A caught hold: the head is gone, the body shrinks into the tile.</summary>
+        /// <summary>A caught hold: keeps falling, the part below the hit line is hidden by the hit mask.</summary>
         Holding,
         /// <summary>Not caught: keeps falling, faded, until it leaves the screen.</summary>
         Missed,
     }
 
     /// <summary>
-    /// One falling note (world sprites, sorting order 1000+ so they draw over the lane tiles, which use 0..~120). Pooled: Bind gives it new data,
-    /// nothing is created or destroyed while playing. The transform sits on the head; a hold's body grows upwards.
+    /// One falling note (world sprites, sorting order 1000+ so they draw over the lane tiles, which use 0..~120).
+    /// Pooled: Bind gives it new data and skin, nothing is created or destroyed while playing.
+    /// The transform sits where the note meets the hit line: the centre of a tap, the bottom cap of a hold.
+    /// A hold is one sliced strip with rounded ends (no tap note at its bottom).
     /// </summary>
     public sealed class NoteView : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer head;
-        [Tooltip("Sliced sprite, pivot in the centre.")]
+        [Tooltip("Sliced hold strip, pivot in the centre.")]
         [SerializeField] private SpriteRenderer body;
+        [Tooltip("Shown on star holds (star taps use the Strong sprite instead).")]
         [SerializeField] private SpriteRenderer star;
-
-        [Header("Lane art (index 0 = left)")]
-        [SerializeField] private Sprite[] heads = new Sprite[2];
-        [SerializeField] private Sprite[] bodies = new Sprite[2];
+        [Tooltip("Note opacity (the skin designer's demo uses 0.96).")]
+        [SerializeField] private float alpha = 0.96f;
         [SerializeField] private float missedAlpha = 0.35f;
 
-        public NoteData Data { get; private set; }
-        public NoteState State { get; set; }
+        private float _length;   // hold strip length, world units
+        private float _halfTap;  // half the height of a tap note, world units
 
-        public void Bind(NoteData data)
+        public NoteData Data { get; private set; }
+        public NoteState State { get; private set; }
+
+        /// <summary>Top of the note (world y) for a given y of its time line.</summary>
+        public float Top(float y) => Data.isHold ? y - _halfTap + _length : y + _halfTap;
+
+        /// <param name="scale">World units per sprite unit (sprites are 100 px per unit).</param>
+        /// <param name="holdLength">speed x duration, world units.</param>
+        public void Bind(NoteData data, NoteSkinSide skin, float scale, float holdLength)
         {
             Data = data;
             State = NoteState.Falling;
-            var lane = Mathf.Clamp(data.lane, 0, 1);
-            head.sprite = heads[lane];
-            body.sprite = bodies[lane];
+            head.sprite = data.isStar ? skin.strong : skin.small;
+            head.transform.localScale = Vector3.one * scale;
+            _halfTap = head.sprite != null ? head.sprite.bounds.extents.y * scale : 0.25f;
+
+            head.gameObject.SetActive(!data.isHold);
             body.gameObject.SetActive(data.isHold);
-            star.gameObject.SetActive(data.isStar);
-            SetAlpha(1f);
+            star.gameObject.SetActive(data.isHold && data.isStar);
+            body.maskInteraction = SpriteMaskInteraction.None;
+            if (data.isHold)
+            {
+                // A hold is never shorter than a tap note, so its rounded ends always fit.
+                _length = Mathf.Max(holdLength, _halfTap * 2f);
+                var strip = skin.HoldFor(_length / scale * 100f);
+                body.sprite = strip;
+                body.transform.localScale = Vector3.one * scale;
+                var width = strip != null ? strip.bounds.size.x : 0.9f;
+                body.size = new Vector2(width, _length / scale);
+                body.transform.localPosition = new Vector3(0f, -_halfTap + _length * 0.5f, 0f);
+                star.transform.localPosition = new Vector3(0f, -_halfTap + Mathf.Min(_length, _halfTap * 2f) * 0.5f, 0f);
+            }
+            SetAlpha(alpha);
         }
 
-        /// <param name="bottomY">The head, or the hit line while a hold is held.</param>
-        /// <param name="topY">The end of a hold (same as bottomY for a tap).</param>
-        public void Place(float x, float bottomY, float topY, bool showHead)
+        /// <param name="y">Where the note's time is now: hitY + (time - Now) x speed.</param>
+        public void Place(float x, float y) => transform.position = new Vector3(x, y, transform.position.z);
+
+        /// <summary>The hold is being held: hide its part below the hit line (the scene's hit mask).</summary>
+        public void SetHolding()
         {
-            transform.position = new Vector3(x, bottomY, transform.position.z);
-            head.enabled = showHead;
-            star.enabled = showHead && Data.isStar;
-            if (!Data.isHold) return;
-            var length = Mathf.Max(0f, topY - bottomY);
-            var scale = body.transform.localScale.y;
-            body.transform.localPosition = new Vector3(0f, length * 0.5f, 0f);
-            body.size = new Vector2(body.size.x, length / scale);
+            State = NoteState.Holding;
+            body.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
         }
 
         public void SetMissed()
         {
             State = NoteState.Missed;
+            body.maskInteraction = SpriteMaskInteraction.None;
             SetAlpha(missedAlpha);
         }
 
-        private void SetAlpha(float alpha)
+        private void SetAlpha(float value)
         {
             foreach (var r in new[] { head, body, star })
             {
                 var c = r.color;
-                c.a = alpha;
+                c.a = value;
                 r.color = c;
             }
         }
