@@ -167,3 +167,6 @@ ArtSource/UI/_Specs/*.check.json
 # Each machine imports them from the Asset Store (see README, "Bắt đầu").
 **/Assets/MidiPlayer/
 **/Assets/MidiPlayer.meta
+
+# Session logs stay on this machine only
+NHAT-KY.md

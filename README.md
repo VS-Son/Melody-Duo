@@ -35,7 +35,7 @@ Trong Unity: **Edit → Project Settings → Editor**: *Version Control* = Visib
 | `.gitignore` | Bỏ qua file sinh tự động của Unity/IDE, keystore. Pattern dùng `**/` nên chạy đúng cả khi project ở thư mục con. |
 | `.gitattributes` | Chuẩn hoá xuống dòng, Smart Merge cho YAML, đánh dấu binary. Git LFS đang **tắt** (xem ghi chú trong file). |
 | `.editorconfig` | Định dạng code C# (4 space, UTF-8, LF). |
-| `NHAT-KY.md` | Nhật ký các phiên làm việc. |
+| `NHAT-KY.md` | Nhật ký các phiên làm việc (chỉ có trên máy, không đưa lên Git). |
 
 ## Dùng Codex cùng Claude
 - Codex CLI đi kèm app Codex (Microsoft Store), **không** có trong PATH. Lấy đường dẫn (thư mục có số phiên bản, đổi khi app cập nhật):
