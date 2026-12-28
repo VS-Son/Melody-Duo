@@ -38,7 +38,7 @@ namespace UI.Widgets
             if (entry == null) return;
             SkinId = entry.id;
             nameLabel.text = entry.displayName;
-            notes.sprite = entry.Shelf(NoteKind.Small);
+            notes.sprite = entry.shelf;
             notes.enabled = notes.sprite != null;
             if (notes.sprite != null) notes.SetNativeSize();
             if (focus != null) focus.SetActive(equipped);

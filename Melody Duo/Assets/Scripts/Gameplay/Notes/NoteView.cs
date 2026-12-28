@@ -40,7 +40,7 @@ namespace Gameplay.Notes
 
         /// <param name="scale">World units per sprite unit (sprites are 100 px per unit).</param>
         /// <param name="holdLength">speed x duration, world units.</param>
-        public void Bind(NoteData data, NoteSkinSide skin, float scale, float holdLength)
+        public void Bind(NoteData data, NoteSkinSide skin, HoldFill holdFill, float scale, float holdLength)
         {
             Data = data;
             State = NoteState.Falling;
@@ -56,8 +56,10 @@ namespace Gameplay.Notes
             {
                 // A hold is never shorter than a tap note, so its rounded ends always fit.
                 _length = Mathf.Max(holdLength, _halfTap * 2f);
-                var strip = skin.HoldFor(_length / scale * 100f);
+                var strip = skin.hold;
                 body.sprite = strip;
+                body.drawMode = holdFill == HoldFill.Tile ? SpriteDrawMode.Tiled : SpriteDrawMode.Sliced;
+                body.tileMode = SpriteTileMode.Adaptive; // whole repeats only, so the pattern always meets the rounded ends
                 body.transform.localScale = Vector3.one * scale;
                 var width = strip != null ? strip.bounds.size.x : 0.9f;
                 body.size = new Vector2(width, _length / scale);

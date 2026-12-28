@@ -4,33 +4,24 @@ using UnityEngine;
 
 namespace Gameplay
 {
-    /// <summary>The three looks of a note. Strong (double border) marks the chart's star notes.</summary>
-    public enum NoteKind { Small, Strong, Hold }
+    /// <summary>How the one hold strip of a skin is made as long as the note.</summary>
+    public enum HoldFill
+    {
+        /// <summary>Plain colours: the middle is stretched.</summary>
+        Stretch,
+        /// <summary>Patterns: the middle is repeated (whole repeats, resized a little to fit). Needs a seamless middle: scripts/make_hold_tile.py.</summary>
+        Tile,
+    }
 
     /// <summary>Gameplay sprites of one side (left = blue lane, right = pink lane).</summary>
     [Serializable]
     public class NoteSkinSide
     {
         public Sprite small;
+        [Tooltip("Double border: the chart's star notes.")]
         public Sprite strong;
-        [Tooltip("One-piece hold strips with rounded ends (450 / 600 / 750 px), sliced 44 px top and bottom. The closest length is used.")]
-        public Sprite[] holds = Array.Empty<Sprite>();
-
-        /// <summary>Hold strip whose own height is closest to the wanted one (in sprite pixels), so the pattern stretches least.</summary>
-        public Sprite HoldFor(float heightPixels)
-        {
-            Sprite best = null;
-            var bestGap = float.MaxValue;
-            foreach (var sprite in holds)
-            {
-                if (sprite == null) continue;
-                var gap = Mathf.Abs(sprite.rect.height - heightPixels);
-                if (gap >= bestGap) continue;
-                best = sprite;
-                bestGap = gap;
-            }
-            return best;
-        }
+        [Tooltip("Hold strip with rounded ends, for every length: 44 px border top and bottom, the middle is stretched or repeated (Hold Fill).")]
+        public Sprite hold;
     }
 
     [Serializable]
@@ -41,22 +32,18 @@ namespace Gameplay
         [Tooltip("Coin: Unlock Value = price. Ad: Unlock Value = rewarded ads to watch. Level: player level.")]
         public TileSkinUnlock unlock;
         public int unlockValue;
+        [Tooltip("Stretch: plain colours. Tile: patterns, the hold sprite's middle must be seamless.")]
+        public HoldFill holdFill;
         public NoteSkinSide left = new();
         public NoteSkinSide right = new();
 
-        [Header("Customize screen (index = NoteKind: Small, Strong, Hold)")]
+        [Header("Customize screen (pair of Small notes)")]
         [Tooltip("Pair on the shelf, 204 x 116.")]
-        public Sprite[] shelf = new Sprite[3];
+        public Sprite shelf;
         [Tooltip("Pair on the stage, 368 x 272.")]
-        public Sprite[] stage = new Sprite[3];
+        public Sprite stage;
 
         public NoteSkinSide Side(int lane) => lane == 0 ? left : right;
-
-        public Sprite Shelf(NoteKind kind) => Pick(shelf, kind);
-        public Sprite Stage(NoteKind kind) => Pick(stage, kind);
-
-        private static Sprite Pick(Sprite[] sprites, NoteKind kind) =>
-            sprites != null && (int)kind < sprites.Length ? sprites[(int)kind] : null;
     }
 
     /// <summary>List of note skins (one pair of colours per skin, the same for both lanes' tiles).</summary>

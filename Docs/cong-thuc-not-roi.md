@@ -101,7 +101,7 @@ Nốt 90 × 104 px chiếm nửa bề rộng làn, ở mọi tỉ lệ màn hìn
 
 ## 4. Nốt hold
 
-Nốt dài là **một dải liền, đầu bo sẵn** (ảnh `Hold450/600/750`, cắt 9-slice 44 px trên dưới); không có nốt nhỏ ở đáy.
+Nốt dài là **một dải liền, đầu bo sẵn** (một ảnh mỗi bên, viền 44 px trên dưới giữ nguyên; phần giữa **lặp** với skin hoa văn, **kéo giãn** với skin màu trơn, chọn ở `NoteSkinConfig ▸ Hold Fill`); không có nốt nhỏ ở đáy.
 
 ```
 length = max(duration × speed, chiều cao một nốt tap)

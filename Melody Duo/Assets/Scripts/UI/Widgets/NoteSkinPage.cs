@@ -142,7 +142,7 @@ namespace UI.Widgets
             var shown = config.Resolve(_previewId);
             if (stageNotes != null)
             {
-                stageNotes.sprite = shown?.Stage(NoteKind.Small);
+                stageNotes.sprite = shown?.stage;
                 stageNotes.enabled = stageNotes.sprite != null;
                 if (stageNotes.sprite != null) stageNotes.SetNativeSize();
             }

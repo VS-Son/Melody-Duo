@@ -157,7 +157,7 @@ namespace Gameplay.Notes
         private void Spawn(NoteData note)
         {
             var view = pool.Get();
-            view.Bind(note, _skin.Side(note.lane), _scale, note.duration * speed);
+            view.Bind(note, _skin.Side(note.lane), _skin.holdFill, _scale, note.duration * speed);
             _active.Add(view);
         }
 
