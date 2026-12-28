@@ -519,6 +519,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7468881431135331764}
+  - component: {fileID: 1066592751291363598}
   m_Layer: 5
   m_Name: GameplayHUD
   m_TagString: Untagged
@@ -550,6 +551,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1016, y: 150}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &1066592751291363598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011517642046025041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d311bc99990c47f995b26dadf657465a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bar: {fileID: 5665972945320564579}
 --- !u!1 &6519884125487382076
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,3 +1048,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 29860186189490756, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
   m_PrefabInstance: {fileID: 2945801137403934025}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5665972945320564579 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7367892122166977066, guid: 5509e9f99362d5648a00dd7ab8f6098e, type: 3}
+  m_PrefabInstance: {fileID: 2945801137403934025}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

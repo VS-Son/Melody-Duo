@@ -123,6 +123,7 @@ Bài 1–3 người dùng tự viết theo bài; phần còn lại (clock, nốt
 - `Gameplay/NoteSkinConfig` (asset `Config/NoteSkin/NoteSkinConfig.asset`, mặc định CoralTide) + `NoteSkinProgress` (PlayerPrefs `NoteSkin`, `NoteSkinUnlocked_<id>`, `NoteSkinAds_<id>`). Mở khóa dùng lại enum `TileSkinUnlock`; Ad = xem đủ N quảng cáo (`unlockValue`, nút hiện `x/N`; hiện mỗi lần bấm tính 1 lượt, chờ SDK). Giá tạm theo ảnh mẫu: CoralTide, Candy miễn phí; BerryPop, SnowBell, VioletSun 3 quảng cáo; Galaxy 300, MintPeach, LimePop 100 xu.
 - Nốt mạnh (Strong) = nốt sao của chart (3 nốt velocity 127 / marker STAR) — người dùng chốt 2026-12-24.
 - Cỡ hạt bắn ra khi ăn/giữ nốt: `Fragment Size` trên `TrioTilePlayer` (prefab trong `Resources/Tiles/`), mặc định 1.5, 1 = bản gốc; đường bay nằm trong `Motion.json`.
+- Thanh tiến trình khi chơi: `UI/Widgets/SongProgressView` trên `GameplayHUD.prefab` đọc `GameSession.Progress`, tính theo note ăn được (`Gameplay/Judge/NoteProgress`): mỗi note 1 bước, note dài tăng dần khi giữ; note hụt/ăn dở được bù khi ăn được note kế tiếp. Điểm và 3 sao trên HUD chưa nối.
 - Customize ▸ Note: `UI/Widgets/NoteSkinPage` trên `Page_Note` (EnhancedScroller, hàng `Prefabs/ListItems/NoteSkinRow.prefab` dựng từ `TileSkinRow`, ô `NoteSkinCell`). Ở trang Note, `LanePreview` ẩn và `NotePreview` hiện cặp nốt `_Stage`, luôn là Small (đã bỏ nút Small/Strong/Hold 2026-12-27; ảnh Strong/Hold vẫn dùng trong gameplay). Chạm cặp nốt = xem trước trên sân khấu; nút dưới = mở khóa / chọn.
 
 ## Âm thanh (từ 2026-12-23)

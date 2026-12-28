@@ -32,6 +32,8 @@ namespace UI.Screen_Root
         /// <summary>Lane tiles (index 0 = left lane). Gameplay calls Tap / BeginHold / EndHold on them.</summary>
         public TrioTilePlayer[] Tiles => World != null ? World.tiles : null;
 
+        public GameSession Session => session;
+
         private GameplayWorld World
         {
             get

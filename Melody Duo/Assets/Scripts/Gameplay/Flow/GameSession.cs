@@ -33,10 +33,14 @@ namespace Gameplay.Flow
         private SongLease _lease;
         private int _generation; // drops callbacks of a song that was stopped or replaced
         private double _endTime;
+        private readonly NoteProgress _progress = new();
         private bool _playing;
 
         public ScoreKeeper Score { get; } = new();
         public SongData Song { get; private set; }
+
+        /// <summary>Eaten notes of the song, 0..1 (see NoteProgress: a lost note is made up for by the next caught one).</summary>
+        public float Progress => _progress.At(clock.Now);
 
         /// <summary>The song ended (result saved).</summary>
         public event Action Finished;
@@ -61,6 +65,7 @@ namespace Gameplay.Flow
             Stop();
             _world = world;
             Song = song;
+            _progress.Reset(0);
             Score.Reset();
             var audio = AudioManager.Instance;
             audio.StopPreview();
@@ -99,6 +104,7 @@ namespace Gameplay.Flow
 
             spawner.Begin(chart, _world, noteSkins.Resolve(NoteSkinProgress.Selected));
             var leadIn = Mathf.Max(minLeadIn, spawner.TravelTime - chart.notes[0].time + 0.2f);
+            _progress.Reset(chart.Count);
             _endTime = Mathf.Max(chart.EndTime, files.audio.length) + endDelay;
             clock.Play(files.audio, leadIn);
             _playing = true;
@@ -137,6 +143,7 @@ namespace Gameplay.Flow
         private void OnJudged(NoteData note, HitGrade grade)
         {
             Score.Add(grade);
+            _progress.Judged(note, grade);
             if (grade == HitGrade.Miss) return;
             var tile = _world.tiles[note.lane];
             if (tile == null) return;
@@ -146,6 +153,7 @@ namespace Gameplay.Flow
 
         private void OnHoldEnded(NoteData note, bool completed)
         {
+            _progress.HoldEnded(note, completed, clock.Now);
             var tile = _world.tiles[note.lane];
             if (tile != null) tile.EndHold();
             if (!completed) Score.BreakCombo();
