@@ -10,6 +10,8 @@ namespace Gameplay.Notes
         Holding,
         /// <summary>Not caught: keeps falling, faded, until it leaves the screen.</summary>
         Missed,
+        /// <summary>A hold let go before its end: fades out where it is, then goes back to the pool.</summary>
+        Dropped,
     }
 
     /// <summary>
@@ -28,9 +30,12 @@ namespace Gameplay.Notes
         [Tooltip("Note opacity (the skin designer's demo uses 0.96).")]
         [SerializeField] private float alpha = 0.96f;
         [SerializeField] private float missedAlpha = 0.35f;
+        [Tooltip("Seconds a hold takes to disappear when the tile leaves it before its end. 0 = at once.")]
+        [SerializeField, Range(0f, 1f)] private float dropFade = 0.12f;
 
         private float _length;   // hold strip length, world units
         private float _halfTap;  // half the height of a tap note, world units
+        private double _droppedAt;
 
         public NoteData Data { get; private set; }
         public NoteState State { get; private set; }
@@ -84,6 +89,21 @@ namespace Gameplay.Notes
             State = NoteState.Missed;
             body.maskInteraction = SpriteMaskInteraction.None;
             SetAlpha(missedAlpha);
+        }
+
+        /// <summary>The tile left the hold before its end. The eaten part stays hidden by the hit mask while the rest fades out.</summary>
+        public void SetDropped(double now)
+        {
+            State = NoteState.Dropped;
+            _droppedAt = now;
+        }
+
+        /// <summary>Fade a dropped hold. True when it is gone.</summary>
+        public bool FadeDropped(double now)
+        {
+            var t = dropFade > 0f ? (float)(now - _droppedAt) / dropFade : 1f;
+            SetAlpha(alpha * (1f - Mathf.Clamp01(t)));
+            return t >= 1f;
         }
 
         private void SetAlpha(float value)

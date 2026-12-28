@@ -131,8 +131,8 @@ còn lại                    → Miss    (mất combo)
 Vùng bắt chỉnh bằng `HitJudge.catchWidth`, không phụ thuộc `laneOffset`; giá trị 0.93 ≈ đúng một làn như bản demo của designer. Khi Play và bật Gizmos: khung xanh = vùng bắt, khung vàng = Perfect, vạch trắng = tâm 6 làn.
 
 - Tap hứng được → nốt về pool ngay.
-- Hold hứng được → chuyển sang đang giữ; tâm tile ra khỏi làn → mất combo, nốt mờ đi.
-- Miss → nốt mờ đi, rơi tiếp; khi đỉnh nốt xuống dưới `bottomY = −5.5` thì về pool. (Chuỗi vỡ khi miss chưa nhập vào project.)
+- Hold hứng được → chuyển sang đang giữ; tâm tile ra khỏi vùng bắt trước khi hết nốt → mất combo, phần còn lại **biến mất ngay tại chỗ** trong `NoteView.dropFade` 0.12 s (phần đã ăn vẫn bị che), không hứng lại được.
+- Miss (không hứng được từ đầu) → nốt mờ đi, rơi tiếp; khi đỉnh nốt xuống dưới `bottomY = −5.5` thì về pool. (Chuỗi vỡ khi miss chưa nhập vào project.)
 
 **Ảnh nốt** lấy từ skin đang dùng (`NoteSkinConfig`, chọn ở Customize ▸ Note): bên trái dùng ảnh L, bên phải ảnh R; nốt sao dùng ảnh **Strong** (viền đôi), nốt thường dùng **Small**. Nốt dài là nốt sao thì hiện thêm icon sao ở đáy.
 
@@ -179,6 +179,7 @@ Mọi số trên chỉnh được trong Inspector của prefab `Assets/Resources
 | `HitJudge` | `perfectFraction` | 0.2 | Perfect khi lệch tâm ≤ tỉ lệ này × bề rộng tile; còn lại trong vùng bắt là Good |
 | `HitJudge` | `catchWidth` | 1 (0.2–3) | bề rộng vùng bắt so với bề rộng tile |
 | `NoteView` (prefab `Note`) | `alpha` / `missedAlpha` | 0.96 / 0.35 | độ trong của nốt / nốt bị miss |
+| `NoteView` (prefab `Note`) | `dropFade` | 0.12 (0–1) | nốt dài bị bỏ dở biến mất trong bao lâu (giây); 0 = mất ngay |
 | `SongClock` | `outputLatency` | 0 | bù độ trễ âm thanh |
 | `SongClock` | `snapDrift` | 0.05 | lệch bao nhiêu thì nhảy thẳng về đồng hồ âm thanh |
 | `GameSession` | `minLeadIn` / `endDelay` | 0.5 / 1 | lặng đầu bài / chờ sau bài trước khi sang Result |

@@ -37,6 +37,9 @@ namespace TileTrioL3
         [Header("Layer visibility")]
         public bool frame = true, ornament = true, idleEffect = true, tap = true;
         public bool hold = true, release = true, fragments = true, dust = true;
+        [Header("Burst")]
+        [Tooltip("Size of the particles thrown by a tap or a hold. 1 = the original art; their paths do not change.")]
+        [Range(.5f,3f)] public float fragmentSize = 1.5f;
         public float Speed { get; private set; } = 1;
         const int Count=3;
         struct Burst { public double time; public float scale, mirror, lift; }
@@ -217,6 +220,7 @@ namespace TileTrioL3
             float w=Mathf.Lerp(v[k+2],v[next+2],mix)*weight*mirror;
             float h=Mathf.Lerp(v[k+3],v[next+3],mix)*weight;
             float angle=Mathf.Lerp(v[k+4],v[next+4],mix)*mirror;
+            if(c==5){w*=fragmentSize;h*=fragmentSize;}
             if(c==6)
             {
                 float m=.46f+.54f*strength;

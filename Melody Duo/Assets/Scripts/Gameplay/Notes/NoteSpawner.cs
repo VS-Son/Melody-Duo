@@ -189,9 +189,11 @@ namespace Gameplay.Notes
                     if (!judge.InCatchZone(distance, _world.TileWidth(note.lane)))
                     {
                         judge.ReportHoldEnd(note, false);
-                        view.SetMissed();
+                        view.SetDropped(now);
                     }
                     break;
+                case NoteState.Dropped when view.FadeDropped(now):
+                    return true;
                 case NoteState.Missed when view.Top(y) < _bottomY:
                     return true;
             }
