@@ -44,6 +44,9 @@ namespace Gameplay.Judge
             _owed += 1f - part;
         }
 
+        /// <summary>A hold that was being held will fall again: its part so far does not count.</summary>
+        public void Uncatch(NoteData note) => _held.Remove(note);
+
         /// <summary>0..1 at a song time (seconds).</summary>
         public float At(double now)
         {

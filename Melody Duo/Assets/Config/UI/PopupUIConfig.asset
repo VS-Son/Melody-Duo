@@ -15,3 +15,5 @@ MonoBehaviour:
   popupUIConfigs:
   - popupUIType: 0
     path: TileUpgrade_Popup
+  - popupUIType: 1
+    path: Revive_Popup

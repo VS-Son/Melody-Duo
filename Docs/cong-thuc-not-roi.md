@@ -132,7 +132,7 @@ Vùng bắt chỉnh bằng `HitJudge.catchWidth`, không phụ thuộc `laneOffs
 
 - Tap hứng được → nốt về pool ngay.
 - Hold hứng được → chuyển sang đang giữ; tâm tile ra khỏi vùng bắt trước khi hết nốt → mất combo, phần còn lại **biến mất ngay tại chỗ** trong `NoteView.dropFade` 0.12 s (phần đã ăn vẫn bị che), không hứng lại được.
-- Miss (không hứng được từ đầu) → nốt mờ đi, rơi tiếp; khi đỉnh nốt xuống dưới `bottomY = −5.5` thì về pool. (Chuỗi vỡ khi miss chưa nhập vào project.)
+- Miss (không hứng được từ đầu) → bài dừng và hỏi hồi sinh; hồi sinh thì nốt trượt ngược lên 0.8 s (`NoteSpawner.ShowAt` với giờ bài chạy lùi từ lúc hụt về `note.time − 3`), sau đó đồng hồ `Seek(note.time − 3)` và nốt đơn bị hụt rơi lại; nốt dài bị hụt thì mất luôn; nốt dài tay kia đang giữ thì rơi lại từ đầu (mốc tua = đầu nốt sớm nhất trong số đó − 3 s). Khi tắt `GameSession.missEndsSong`: nốt mờ đi, rơi tiếp; khi đỉnh nốt xuống dưới `bottomY = −5.5` thì về pool. (Chuỗi vỡ khi miss chưa nhập vào project.)
 
 **Ảnh nốt** lấy từ skin đang dùng (`NoteSkinConfig`, chọn ở Customize ▸ Note): bên trái dùng ảnh L, bên phải ảnh R; nốt sao dùng ảnh **Strong** (viền đôi), nốt thường dùng **Small**. Nốt dài là nốt sao thì hiện thêm icon sao ở đáy.
 

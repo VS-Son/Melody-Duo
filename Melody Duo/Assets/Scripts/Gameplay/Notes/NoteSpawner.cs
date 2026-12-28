@@ -62,6 +62,7 @@ namespace Gameplay.Notes
                 _root.SetParent(world.transform, false);
             }
             pool.SetRoot(_root);
+            SetVisible(true);
 
             var cam = Camera.main;
             var camPos = cam.transform.position;
@@ -85,7 +86,38 @@ namespace Gameplay.Notes
             _chart = null;
         }
 
-        // TODO (Bài 7): public void ResetTo(double songTime) for revive: clear, set _next to the first note after songTime.
+        /// <summary>Hide or show every note at once (behind the revive popup).</summary>
+        public void SetVisible(bool visible)
+        {
+            if (_root != null) _root.gameObject.SetActive(visible);
+        }
+
+        /// <summary>
+        /// Revive: a missed tap can be caught again, like the notes not judged yet; a missed hold is gone for good.
+        /// A hold that was being held at the mistake falls again from its start. Notes already eaten do not come back.
+        /// </summary>
+        public void ForgetMiss()
+        {
+            for (var i = _active.Count - 1; i >= 0; i--)
+            {
+                var view = _active[i];
+                if (view.State == NoteState.Holding || (view.State == NoteState.Missed && !view.Data.isHold)) view.SetFalling();
+                if (view.State == NoteState.Falling) continue;
+                pool.Release(view);
+                _active.RemoveAt(i);
+            }
+        }
+
+        /// <summary>Place the notes for a song time without judging them (they slide back up while the clock is stopped).</summary>
+        public void ShowAt(double songTime)
+        {
+            foreach (var view in _active)
+            {
+                var y = _hitY + (float)(view.Data.time - songTime) * speed;
+                view.Place(LaneX(view.Data), y);
+                if (view.Bottom(y) >= _hitY) view.ShowWhole();
+            }
+        }
 
         /// <summary>Lane 0..5 from left to right. Left tile: outer, middle, inner; right tile: inner, middle, outer.</summary>
         public static int ScreenLane(NoteData note) => note.lane == 0 ? 2 - note.column : 3 + note.column;
@@ -113,7 +145,8 @@ namespace Gameplay.Notes
             var notes = _chart.notes;
             while (_next < notes.Count && notes[_next].time <= now + TravelTime) Spawn(notes[_next++]);
 
-            for (var i = _active.Count - 1; i >= 0; i--)
+            // A miss stops the clock: the notes left in this frame wait too and are judged after the revive.
+            for (var i = _active.Count - 1; i >= 0 && clock.IsRunning; i--)
             {
                 if (!Step(_active[i], now)) continue;
                 pool.Release(_active[i]);

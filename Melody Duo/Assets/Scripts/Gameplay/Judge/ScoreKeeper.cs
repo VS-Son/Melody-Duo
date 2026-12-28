@@ -42,6 +42,24 @@ namespace Gameplay.Judge
             Changed?.Invoke();
         }
 
+        /// <summary>Take back a caught note that will be judged again.</summary>
+        public void Undo(HitGrade grade)
+        {
+            if (grade == HitGrade.Perfect)
+            {
+                Perfect--;
+                Score -= PerfectPoints;
+            }
+            else if (grade == HitGrade.Good)
+            {
+                Good--;
+                Score -= GoodPoints;
+            }
+            else return;
+            if (Combo > 0) Combo--;
+            Changed?.Invoke();
+        }
+
         /// <summary>A caught hold was let go early.</summary>
         public void BreakCombo()
         {
@@ -56,6 +74,29 @@ namespace Gameplay.Judge
             Changed?.Invoke();
         }
 
-        // TODO (Bài 7): Snapshot() / Restore(...) so a revive keeps the score from before the mistake.
+        /// <summary>The numbers at one moment, to go back to after a revive (the best combo is a record and is never lost).</summary>
+        public readonly struct Snapshot
+        {
+            public readonly int Score, Combo, Perfect, Good, Miss;
+
+            public Snapshot(ScoreKeeper from)
+            {
+                Score = from.Score;
+                Combo = from.Combo;
+                Perfect = from.Perfect;
+                Good = from.Good;
+                Miss = from.Miss;
+            }
+        }
+
+        public void Restore(Snapshot s)
+        {
+            Score = s.Score;
+            Combo = s.Combo;
+            Perfect = s.Perfect;
+            Good = s.Good;
+            Miss = s.Miss;
+            Changed?.Invoke();
+        }
     }
 }

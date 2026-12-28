@@ -91,6 +91,19 @@ namespace Gameplay.Notes
             SetAlpha(missedAlpha);
         }
 
+        /// <summary>Revive: a missed or held note falls again. The eaten part of a held one stays hidden until ShowWhole.</summary>
+        public void SetFalling()
+        {
+            State = NoteState.Falling;
+            SetAlpha(alpha);
+        }
+
+        /// <summary>The note is above the hit line again: nothing of it has to be hidden.</summary>
+        public void ShowWhole() => body.maskInteraction = SpriteMaskInteraction.None;
+
+        /// <summary>Bottom of the note (world y) for a given y of its time line.</summary>
+        public float Bottom(float y) => y - _halfTap;
+
         /// <summary>The tile left the hold before its end. The eaten part stays hidden by the hit mask while the rest fades out.</summary>
         public void SetDropped(double now)
         {

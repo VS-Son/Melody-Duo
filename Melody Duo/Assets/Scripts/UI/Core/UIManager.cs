@@ -10,7 +10,8 @@ namespace UI.Core
 {
     public enum UIScreenType {None = -1, HomeScreen, ActionPhaseScreen, GameplayScreen, LoadingScreen, SongsScreen, ResultScreen, ShopScreen, SettingsScreen, EventScreen, RankScreen, CustomizeScreen}
 
-    public enum UIPopupType {TileUpgradePopup}
+    // Append new values at the end: PopupUIConfig stores the enum as an int.
+    public enum UIPopupType {TileUpgradePopup, RevivePopup}
 
     // Append new values at the end: configs and screens store the enum as an int.
     public enum UICommonType {TopBar, NavBar}

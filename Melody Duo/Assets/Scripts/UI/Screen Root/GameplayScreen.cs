@@ -4,6 +4,7 @@ using TileTrioL3;
 using TMPro;
 using UI.Base;
 using UI.Core;
+using UI.Popup_Root;
 using UI.State;
 using System.Collections.Generic;
 using UnityEngine;
@@ -52,6 +53,7 @@ namespace UI.Screen_Root
             _dragLanes.Clear();
             ShowWorld(true);
             session.Finished += Finish;
+            session.Failed += AskRevive;
             session.Score.Changed += ShowCombo;
             ShowCombo();
             if (World != null) session.StartSelected(World);
@@ -60,6 +62,7 @@ namespace UI.Screen_Root
         public override void Close()
         {
             session.Finished -= Finish;
+            session.Failed -= AskRevive;
             session.Score.Changed -= ShowCombo;
             session.Stop();
             ShowWorld(false);
@@ -91,6 +94,11 @@ namespace UI.Screen_Root
         {
             var world = World;
             if (world == null) return;
+            if (session.IsFailed)
+            {
+                _dragLanes.Clear(); // fingers still down take their tile again after the revive
+                return;
+            }
             if (Input.touchCount > 0)
             {
                 for (var i = 0; i < Input.touchCount; i++)
@@ -128,7 +136,40 @@ namespace UI.Screen_Root
         {
             if (_finished) return;
             _finished = true;
+            ShowResult(true);
+        }
+
+        private void AskRevive()
+        {
+            var popup = UIManager.OpenPopup(UIPopupType.RevivePopup) as RevivePopup;
+            if (popup != null) popup.Ask(session.Revive, EndSong);
+            else EndSong();
+        }
+
+        private void EndSong()
+        {
+            if (_finished) return;
+            _finished = true;
+            session.GiveUp();
+            ShowResult(false);
+        }
+
+        private void ShowResult(bool cleared)
+        {
+            var score = session.Score.Score;
+            var data = new ResultData
+            {
+                cleared = cleared,
+                stars = cleared ? session.Score.Stars : 0,
+                score = score,
+                bestScore = Mathf.Max(score, session.PreviousBest),
+                progress = session.Progress,
+                isNewRecord = score > session.PreviousBest,
+                coinReward = 0, // TODO: no reward rule yet
+            };
             UIStateMachine.ChangeState(UIScreenType.ResultScreen);
+            var result = UIManager.GetScreen<ResultScreen>();
+            if (result != null) result.Show(data);
         }
     }
 }
