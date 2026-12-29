@@ -16,4 +16,22 @@ MonoBehaviour:
   - popupUIType: 0
     path: TileUpgrade_Popup
   - popupUIType: 1
-    path: Revive_Popup
+    path: Loading_Popup
+  - popupUIType: 2
+    path: Pause_Popup
+  - popupUIType: 3
+    path: Quit_Popup
+  - popupUIType: 4
+    path: Sure_Popup
+  - popupUIType: 5
+    path: Restart_Popup
+  - popupUIType: 6
+    path: NoInternet_Popup
+  - popupUIType: 7
+    path: Coins_Popup
+  - popupUIType: 8
+    path: AdUnavailable_Popup
+  - popupUIType: 9
+    path: CoinsAdded_Popup
+  - popupUIType: 10
+    path: Unlock_Popup

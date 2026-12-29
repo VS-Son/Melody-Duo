@@ -14,6 +14,14 @@ namespace Gameplay
 
         public static int Coins => PlayerPrefs.GetInt(CoinsKey, StartingCoins);
 
+        public static void Add(int amount)
+        {
+            if (amount <= 0) return;
+            PlayerPrefs.SetInt(CoinsKey, Coins + amount);
+            PlayerPrefs.Save();
+            Changed?.Invoke();
+        }
+
         public static bool TrySpend(int amount)
         {
             if (amount < 0 || amount > Coins) return false;

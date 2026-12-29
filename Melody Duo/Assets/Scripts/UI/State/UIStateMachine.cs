@@ -39,11 +39,12 @@ namespace UI.State
 
         private static bool OpenState(UIScreenType state, bool addToHistory)
         {
-            var from = CurrentScreen;
+            // Overlay screens are not places to go back to.
+            var from = UIManager.BaseScreen;
             if (UIManager.OpenScreen(state) == null) return false;
 
             if (state == RootScreen) History.Clear();
-            else if (addToHistory && from.HasValue && from.Value != state) History.Push(from.Value);
+            else if (addToHistory && !UIManager.IsOverlay(state) && from.HasValue && from.Value != state) History.Push(from.Value);
             return true;
         }
 

@@ -2,6 +2,7 @@ using Gameplay;
 using TMPro;
 using UI.Base;
 using UI.Core;
+using UI.Screen_Root;
 using UI.State;
 using UnityEngine;
 using UnityEngine.UI;
@@ -50,6 +51,13 @@ namespace UI.Common_Root
         public void OnClickBack() => UIStateMachine.BackState();
 
         public void OnClickHome() => UIStateMachine.ChangeState(UIScreenType.HomeScreen);
+
+        /// <summary>Pause button of the gameplay HUD.</summary>
+        public void OnClickPause()
+        {
+            var screen = UIManager.GetScreen<GameplayScreen>();
+            if (screen != null) screen.Pause();
+        }
 
         // No profile screen yet.
         public void OnClickAvatar()

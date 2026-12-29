@@ -21,9 +21,14 @@ namespace UI.Screen_Root
         [Header("Gameplay world (scene object GameplayWorld: background + lane tiles)")]
         [Tooltip("Tile skins. Each lane keeps the skin of the tile placed in the scene unless the player chose one (TileSkinSelection).")]
         [SerializeField] private TileSkinConfig skinConfig;
-        [Tooltip("UI rects marking where each tile is centred (left lane, right lane). Keep them on the Action Phase pads so tiles do not jump between the two screens. Size: GameplayWorld.tileScale.")]
-        [SerializeField] private RectTransform[] tileAnchors;
 
+        [Header("Popups")]
+        [Tooltip("The Loading popup only opens when the song takes longer than this to load (seconds).")]
+        [SerializeField, Min(0f)] private float loadingDelay = 0.25f;
+
+        private LoadingPopup _loading;
+        private float _loadTime;
+        private bool _retried;
         private GameplayWorld _world;
         // Finger id -> lane it drags. Mouse uses MouseId.
         private readonly Dictionary<int, int> _dragLanes = new();
@@ -49,11 +54,13 @@ namespace UI.Screen_Root
             base.Open();
             // Menu tile animations are not needed in gameplay (usually already freed by Action Phase).
             UI.Widgets.TileIdleView.ReleaseHidden();
-            _finished = false;
+            _finished = _retried = false;
+            _loadTime = 0f;
             _dragLanes.Clear();
             ShowWorld(true);
             session.Finished += Finish;
             session.Failed += AskRevive;
+            session.NoConnection += AskRetry;
             session.Score.Changed += ShowCombo;
             ShowCombo();
             if (World != null) session.StartSelected(World);
@@ -63,6 +70,8 @@ namespace UI.Screen_Root
         {
             session.Finished -= Finish;
             session.Failed -= AskRevive;
+            session.NoConnection -= AskRetry;
+            _loading = null; // closed with every popup when the screen changes
             session.Score.Changed -= ShowCombo;
             session.Stop();
             ShowWorld(false);
@@ -82,21 +91,40 @@ namespace UI.Screen_Root
                 if (visible) Debug.LogError("GameplayWorld not found in the scene.", this);
                 return;
             }
-            // Coming from Action Phase (still the current screen while this one opens): keep the tiles where the player dragged them.
-            if (visible) world.Show(skinConfig, tileAnchors, UIManager.CurrentScreen == UIScreenType.ActionPhaseScreen);
+            // Action Phase always comes first and places the tiles: they stay where the player dragged them.
+            if (visible) world.Show(skinConfig);
             else world.Hide();
         }
 
-        private void Update() => DragTiles();
+        private void Update()
+        {
+            ShowLoading();
+            DragTiles();
+        }
+
+        private void ShowLoading()
+        {
+            if (!session.IsLoading)
+            {
+                _loadTime = 0f;
+                if (_loading != null) UIManager.ClosePopup(_loading);
+                _loading = null;
+                return;
+            }
+            _loadTime += Time.unscaledDeltaTime;
+            if (_loading != null || _loadTime < loadingDelay) return;
+            _loading = UIManager.OpenPopup(UIPopupType.LoadingPopup) as LoadingPopup;
+            if (_loading != null) _loading.Show(session.Song.name, () => session.LoadProgress);
+        }
 
         // A finger on one half of the screen drags that half's tile left and right until it lifts.
         private void DragTiles()
         {
             var world = World;
             if (world == null) return;
-            if (session.IsFailed)
+            if (session.IsFailed || session.IsPaused)
             {
-                _dragLanes.Clear(); // fingers still down take their tile again after the revive
+                _dragLanes.Clear(); // fingers still down take their tile again when the song goes on
                 return;
             }
             if (Input.touchCount > 0)
@@ -139,11 +167,52 @@ namespace UI.Screen_Root
             ShowResult(true);
         }
 
+        /// <summary>Pause button of the HUD.</summary>
+        public void Pause()
+        {
+            if (session.Pause()) AskPause();
+        }
+
+        private void AskPause()
+        {
+            var popup = UIManager.OpenPopup(UIPopupType.PausePopup) as PausePopup;
+            if (popup != null) popup.Ask(session.Resume, AskQuit);
+            else session.Resume();
+        }
+
+        private void AskQuit()
+        {
+            if (MessagePopup.Ask(UIPopupType.QuitPopup, OpenSongs, AskPause) == null) AskPause();
+        }
+
+        private void AskRetry()
+        {
+            var popup = MessagePopup.Ask(UIPopupType.NoInternetPopup, session.Retry, OpenSongs);
+            if (popup != null)
+                popup.Lines(_retried ? "Still offline." : "Check your connection", _retried ? "Check your connection and retry." : "and try again.");
+            else OpenSongs();
+            _retried = true;
+        }
+
+        // Through Home, so Back in the song list goes there and not into the song that was left.
+        private static void OpenSongs()
+        {
+            UIStateMachine.ChangeState(UIScreenType.HomeScreen);
+            UIStateMachine.ChangeState(UIScreenType.SongsScreen);
+        }
+
         private void AskRevive()
         {
-            var popup = UIManager.OpenPopup(UIPopupType.RevivePopup) as RevivePopup;
-            if (popup != null) popup.Ask(session.Revive, EndSong);
+            UIStateMachine.ChangeState(UIScreenType.ReviveScreen);
+            var screen = UIManager.GetScreen<ReviveScreen>();
+            if (screen != null) screen.Ask(Revive, EndSong);
             else EndSong();
+        }
+
+        private void Revive()
+        {
+            UIStateMachine.ChangeState(UIScreenType.GameplayScreen);
+            session.Revive();
         }
 
         private void EndSong()

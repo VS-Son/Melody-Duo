@@ -272,6 +272,55 @@
             "r": 60,
             "t": 60,
             "b": 70
+        },
+        {
+            "path": "Popup/msg_panel.png",
+            "l": 90,
+            "r": 90,
+            "t": 192,
+            "b": 96
+        },
+        {
+            "path": "Popup/btn_msg_green.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
+        },
+        {
+            "path": "Popup/btn_msg_gold.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
+        },
+        {
+            "path": "Popup/btn_msg_hot.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
+        },
+        {
+            "path": "Popup/btn_msg_violet.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
+        },
+        {
+            "path": "Popup/btn_msg_pale.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
+        },
+        {
+            "path": "Popup/btn_msg_quit.png",
+            "l": 54,
+            "r": 54,
+            "t": 54,
+            "b": 66
         }
     ]
 }

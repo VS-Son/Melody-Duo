@@ -11,10 +11,15 @@ namespace Song.Loading
     public sealed class SongFileLoader : MonoBehaviour
     { private const string ChartFile = "chart.bytes";
         private const string AudioFile = "audio.mp3";
+        /// <summary>In the error text when the server could not be reached at all.</summary>
+        public const string NoConnection = "no connection";
+        // Shares of the load progress: chart, then audio, then opening the clip.
+        private const float ChartPart = 0.05f, AudioPart = 0.95f;
+
         [SerializeField] private SongEmbedded embedded;
         [SerializeField] private int timeoutSeconds = 30;
-        /// <summary>Run with StartCoroutine. Calls exactly one of done / failed.</summary>
-        public IEnumerator Load(SongData song, Action<SongFiles> done, Action<string> failed)
+        /// <summary>Run with StartCoroutine. Calls exactly one of done / failed; progress (0..1) while it runs.</summary>
+        public IEnumerator Load(SongData song, Action<SongFiles> done, Action<string> failed, Action<float> progress = null)
         {
             if (song == null)
             {
@@ -53,18 +58,19 @@ namespace Song.Loading
                 byte[] chart = null, audio = null;
                 string error = null;
 
-                yield return Download(song.fileData, b => chart = b, e => error = e);
+                yield return Download(song.fileData, b => chart = b, e => error = e, p => progress?.Invoke(p * ChartPart));
                 if (error != null) { Fail(song, "chart: " + error, failed); yield break; }
                 // A wrong link often answers with an HTML error page: never cache what is not a chart.
                 if (MidiChartReader.Read(chart).Count == 0) { Fail(song, "chart has no notes: " + song.fileData, failed); yield break; }
                 chartPath = SongCache.Write(song.id, ChartFile, chart);
 
-                yield return Download(song.fileAudio, b => audio = b, e => error = e);
+                yield return Download(song.fileAudio, b => audio = b, e => error = e, p => progress?.Invoke(Mathf.Lerp(ChartPart, AudioPart, p)));
                 if (error != null) { Fail(song, "audio: " + error, failed); yield break; }
                 audioPath = SongCache.Write(song.id, AudioFile, audio);
 
                 SongCache.MarkComplete(song.id, song.revision); // last: the folder is now complete
             }
+            progress?.Invoke(AudioPart);
             AudioClip clip = null;
             string clipError = null;
             yield return LoadClip(audioPath, c => clip = c, e => clipError = e);
@@ -76,7 +82,7 @@ namespace Song.Loading
             !string.IsNullOrEmpty(path) &&
             (path.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || path.StartsWith("http://", StringComparison.OrdinalIgnoreCase));
 
-        private IEnumerator Download(string url, Action<byte[]> ok, Action<string> fail)
+        private IEnumerator Download(string url, Action<byte[]> ok, Action<string> fail, Action<float> progress)
         {
             if (string.IsNullOrEmpty(url))
             {
@@ -86,8 +92,14 @@ namespace Song.Loading
             using (var req = UnityWebRequest.Get(url))
             {
                 req.timeout = timeoutSeconds;
-                yield return req.SendWebRequest();
+                var sending = req.SendWebRequest();
+                while (!sending.isDone)
+                {
+                    progress(Mathf.Clamp01(req.downloadProgress));
+                    yield return null;
+                }
                 if (req.result == UnityWebRequest.Result.Success) ok(req.downloadHandler.data);
+                else if (req.result == UnityWebRequest.Result.ConnectionError) fail($"{NoConnection}: {req.error} ({url})");
                 else fail($"{req.error} ({url})");
             }
         }

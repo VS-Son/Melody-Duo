@@ -1,6 +1,7 @@
 using EnhancedUI.EnhancedScroller;
 using Gameplay;
 using TMPro;
+using UI.Popup_Root;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -71,12 +72,14 @@ namespace UI.Widgets
                 switch (entry.unlock)
                 {
                     case TileSkinUnlock.Coin:
-                        if (!NoteSkinProgress.TryBuy(entry))
+                        Refresh();
+                        CoinPurchase.Ask(entry.displayName, entry.unlockValue, () =>
                         {
-                            cell.Deny();
-                            return;
-                        }
-                        break;
+                            if (!NoteSkinProgress.TryBuy(entry)) return;
+                            NoteSkinProgress.Selected = entry.id;
+                            Refresh();
+                        });
+                        return;
                     case TileSkinUnlock.Ad:
                         // Placeholder until an ad SDK exists: each tap counts as one watched ad.
                         // TODO: show a rewarded ad and count it only in its reward callback.

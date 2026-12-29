@@ -3,11 +3,6 @@ using UnityEngine;
 
 namespace Gameplay
 {
-    /// <summary>
-    /// Scene root for gameplay objects drawn outside the overlay canvas (background, lane tiles).
-    /// Screens that show it (Action Phase, Gameplay) call Show on Open and Hide on Close.
-    /// In Edit mode it builds a temporary, unsaved preview of the tiles so they can be seen in the Scene view.
-    /// </summary>
     [ExecuteAlways]
     public class GameplayWorld : MonoBehaviour
     {
@@ -42,9 +37,9 @@ namespace Gameplay
 
         /// <summary>
         /// Show the background and the lane tiles, with the skins the player chose, each tile centred on its anchor at Tile Scale.
-        /// keepX: leave each tile where the player dragged it sideways (only its height follows the anchor).
+        /// No anchors: the tiles stay where they are.
         /// </summary>
-        public void Show(TileSkinConfig config, RectTransform[] anchors, bool keepX = false)
+        public void Show(TileSkinConfig config, RectTransform[] anchors = null)
         {
             ApplySkins(config);
             gameObject.SetActive(true);
@@ -53,7 +48,7 @@ namespace Gameplay
             Canvas.ForceUpdateCanvases();
             for (var i = 0; i < tiles.Length && i < anchors.Length; i++)
                 if (tiles[i] != null && anchors[i] != null)
-                    PlaceTile(tiles[i].transform, anchors[i], tileScale, keepX);
+                    PlaceTile(tiles[i].transform, anchors[i], tileScale);
         }
 
         public void Hide() => gameObject.SetActive(false);
@@ -175,7 +170,7 @@ namespace Gameplay
             sr.transform.localScale = new Vector3(scale, scale, 1f);
         }
 
-        private static void PlaceTile(Transform tile, RectTransform anchor, float scale, bool keepX)
+        private static void PlaceTile(Transform tile, RectTransform anchor, float scale)
         {
             var cam = Camera.main;
             if (cam == null) return;
@@ -186,7 +181,6 @@ namespace Gameplay
             for (var i = 0; i < corners.Length; i++)
                 corners[i] = cam.ScreenToWorldPoint(new Vector3(corners[i].x, corners[i].y, depth));
             var center = (corners[0] + corners[2]) * 0.5f;
-            if (keepX) center.x = tile.position.x;
             tile.position = center;
             tile.rotation = Quaternion.identity;
             tile.localScale = new Vector3(scale, scale, 1f);

@@ -31,6 +31,8 @@ namespace Gameplay.Notes
         [SerializeField, Min(0f)] private float spawnMargin = 1.5f;
         [Tooltip("Missed notes are removed this far below the camera view (world units).")]
         [SerializeField] private float screenMargin = 0.5f;
+        [Tooltip("For checking: a green line on each tile, at the height where notes are judged and as wide as its catch zone. A note is caught when its centre is within the line. Editor and Development Build only.")]
+        [SerializeField] private bool showHitLines = true;
 
         private readonly List<NoteView> _active = new();
         private SongChart _chart;
@@ -242,17 +244,52 @@ namespace Gameplay.Notes
             var centreX = _left + halfWidth;
             if (_hitMask == null)
             {
-                var texture = Texture2D.whiteTexture;
-                var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), texture.width);
-                sprite.name = "HitMask";
                 _hitMask = new GameObject("HitMask").AddComponent<SpriteMask>();
-                _hitMask.sprite = sprite;
+                _hitMask.sprite = UnitSquare("HitMask");
                 _hitMask.transform.SetParent(_root, false);
             }
             var height = _hitY - _bottomY;
             _hitMask.transform.position = new Vector3(centreX, _bottomY + height * 0.5f, 0f);
             _hitMask.transform.localScale = new Vector3(halfWidth * 2f + 1f, height, 1f);
         }
+
+        // White 1 x 1 world unit sprite.
+        private static Sprite UnitSquare(string spriteName)
+        {
+            var texture = Texture2D.whiteTexture;
+            var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), texture.width);
+            sprite.name = spriteName;
+            return sprite;
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private const float HitLineThickness = 0.04f;
+        private const int HitLineOrder = 2000; // above the tiles and the notes
+        private readonly SpriteRenderer[] _hitLines = new SpriteRenderer[2];
+
+        // After the tiles were dragged this frame.
+        private void LateUpdate()
+        {
+            var visible = showHitLines && _chart != null;
+            for (var lane = 0; lane < _hitLines.Length; lane++)
+            {
+                var line = _hitLines[lane];
+                if (line == null)
+                {
+                    if (!visible) continue;
+                    line = _hitLines[lane] = new GameObject("HitLine_" + lane).AddComponent<SpriteRenderer>();
+                    line.transform.SetParent(_world.transform, false);
+                    line.sprite = UnitSquare("HitLine");
+                    line.color = Color.green;
+                    line.sortingOrder = HitLineOrder;
+                }
+                line.enabled = visible;
+                if (!visible) continue;
+                line.transform.position = new Vector3(_world.TileX(lane), _hitY, 0f);
+                line.transform.localScale = new Vector3(judge.CatchReach(_world.TileWidth(lane)) * 2f, HitLineThickness, 1f);
+            }
+        }
+#endif
 
 #if UNITY_EDITOR
         // Play mode, Gizmos on: each tile's catch zone (green) and Perfect zone (yellow) on the hit line, and the 6 note centres (white).

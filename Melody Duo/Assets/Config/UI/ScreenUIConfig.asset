@@ -35,3 +35,6 @@ MonoBehaviour:
     path: Rank_Screen
   - screenUIType: 10
     path: Customize_Screen
+  - screenUIType: 11
+    path: Revive_Screen
+    overlay: 1

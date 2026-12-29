@@ -95,13 +95,15 @@ namespace UI.Screen_Root
                 switch (entry.unlock)
                 {
                     case TileSkinUnlock.Coin:
-                        // Buy, then equip right away on the lane being edited.
-                        if (!TileSkinProgress.TryBuy(entry))
+                        // Ask, buy, then equip right away on the lane being edited.
+                        var lane = _lane;
+                        CoinPurchase.Ask(entry.displayName, entry.unlockValue, () =>
                         {
-                            cell.Deny();
-                            return;
-                        }
-                        break;
+                            if (!TileSkinProgress.TryBuy(entry)) return;
+                            Equip(lane, entry.id);
+                            Refresh();
+                        });
+                        return;
                     case TileSkinUnlock.Ad:
                         // Placeholder until an ad SDK exists: unlock at once.
                         // TODO: show a rewarded ad and unlock + equip only in its reward callback.

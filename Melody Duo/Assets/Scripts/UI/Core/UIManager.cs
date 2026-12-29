@@ -8,10 +8,10 @@ using UnityEngine;
 
 namespace UI.Core
 {
-    public enum UIScreenType {None = -1, HomeScreen, ActionPhaseScreen, GameplayScreen, LoadingScreen, SongsScreen, ResultScreen, ShopScreen, SettingsScreen, EventScreen, RankScreen, CustomizeScreen}
+    public enum UIScreenType {None = -1, HomeScreen, ActionPhaseScreen, GameplayScreen, LoadingScreen, SongsScreen, ResultScreen, ShopScreen, SettingsScreen, EventScreen, RankScreen, CustomizeScreen, ReviveScreen}
 
     // Append new values at the end: PopupUIConfig stores the enum as an int.
-    public enum UIPopupType {TileUpgradePopup, RevivePopup}
+    public enum UIPopupType {TileUpgradePopup, LoadingPopup, PausePopup, QuitPopup, SurePopup, RestartPopup, NoInternetPopup, CoinsPopup, AdUnavailablePopup, CoinsAddedPopup, UnlockPopup}
 
     // Append new values at the end: configs and screens store the enum as an int.
     public enum UICommonType {TopBar, NavBar}
@@ -21,6 +21,8 @@ namespace UI.Core
     {
         public UIScreenType screenUIType;
         public string path;
+        [Tooltip("Opens on top of the current screen, which stays open below (Revive over Gameplay).")]
+        public bool overlay;
     }
     [Serializable]
     public class PopupUIConfig
@@ -67,6 +69,14 @@ namespace UI.Core
         public static UIScreenType? CurrentScreen;
         public static UIScreenType? PreviousScreen;
 
+        private static readonly HashSet<UIScreenType> OverlayScreens = new();
+        private static UIScreenType? _below; // the screen kept open under an overlay screen
+
+        /// <summary>The current screen, or the one below it when the current one is an overlay.</summary>
+        public static UIScreenType? BaseScreen => _below ?? CurrentScreen;
+
+        public static bool IsOverlay(UIScreenType screenType) => OverlayScreens.Contains(screenType);
+
 
         private void Awake()
         {
@@ -76,12 +86,15 @@ namespace UI.Core
         private void InitConfig()
         {
             ScreenPaths.Clear();
+            OverlayScreens.Clear();
+            _below = null;
             PopupPaths.Clear();
             CommonUIPaths.Clear();
             for (var i = 0; i <ListScreenConfig.Count; i++)
             {
                 ScreenPaths[ListScreenConfig[i].screenUIType] = ListScreenConfig[i].path;
                 OrderScreen[ListScreenConfig[i].screenUIType] = i;
+                if (ListScreenConfig[i].overlay) OverlayScreens.Add(ListScreenConfig[i].screenUIType);
 
             }
             if (popupUIConfig != null)
@@ -152,14 +165,26 @@ namespace UI.Core
 
         public static UIScreen OpenScreen(UIScreenType screenType)
         {
-            if (CurrentScreen.HasValue && CurrentScreen.Value != screenType)
+            var overlay = IsOverlay(screenType);
+            var below = BaseScreen;
+            if (CurrentScreen.HasValue && CurrentScreen.Value != screenType && !(overlay && CurrentScreen == below))
             {
                 CloseScreen (CurrentScreen.Value);
             }
+            // Back from an overlay to the screen below it: that one never closed, so it is not opened again.
+            var stillOpen = !overlay && _below == screenType;
+            if (!overlay && _below.HasValue && !stillOpen) CloseScreen(_below.Value);
+            _below = null;
+
             var screen = GetScreen(screenType);
             if (screen == null) return null;
             CloseAllPopups();
-            screen.Open();
+            if (overlay)
+            {
+                _below = below;
+                screen.transform.SetAsLastSibling();
+            }
+            if (!stillOpen) screen.Open();
             ApplyCommons(screen);
             PreviousScreen   = CurrentScreen;
             CurrentScreen = screenType;

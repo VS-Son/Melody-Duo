@@ -27,7 +27,7 @@ namespace Gameplay.Flow
         [SerializeField] private float minLeadIn = 0.5f;
         [Tooltip("Seconds after the music and the last note before the result.")]
         [SerializeField] private float endDelay = 1f;
-        [Tooltip("Played instead when the chosen song cannot be loaded (no network, broken link). Empty = none.")]
+        [Tooltip("Played instead when the chosen song cannot be loaded (broken link, bad file; without a connection the player is asked to retry). Empty = none.")]
         [SerializeField] private string fallbackSongId = "Believer_ImagineDragons_Tutorial";
 
         [Header("Revive")]
@@ -64,11 +64,22 @@ namespace Gameplay.Flow
         /// <summary>Stopped by a missed note, until Revive or GiveUp.</summary>
         public bool IsFailed { get; private set; }
 
+        /// <summary>The song is being loaded; nothing plays yet.</summary>
+        public bool IsLoading { get; private set; }
+
+        public float LoadProgress => AudioManager.Instance != null ? AudioManager.Instance.Songs.Progress(Song) : 0f;
+
+        /// <summary>Stopped by the player, until Resume.</summary>
+        public bool IsPaused { get; private set; }
+
         /// <summary>The song ended (result saved).</summary>
         public event Action Finished;
 
         /// <summary>A note was missed: answer with Revive or GiveUp.</summary>
         public event Action Failed;
+
+        /// <summary>The song has to be downloaded and the server cannot be reached: Retry or leave.</summary>
+        public event Action NoConnection;
 
         private void OnEnable()
         {
@@ -97,10 +108,30 @@ namespace Gameplay.Flow
             var audio = AudioManager.Instance;
             audio.StopPreview();
             var generation = _generation;
+            IsLoading = true;
             var lease = audio.Songs.Acquire(song,
                 l => { if (generation == _generation) OnLoaded(l); },
                 e => { if (generation == _generation) OnLoadFailed(e); });
             if (generation == _generation) _lease = lease;
+        }
+
+        /// <summary>Load the same song again after NoConnection.</summary>
+        public void Retry() => StartSong(Song, _world);
+
+        /// <summary>False when there is nothing to pause (loading, missed note, end of the song).</summary>
+        public bool Pause()
+        {
+            if (!_playing || IsFailed || _slidingUp || IsPaused) return false;
+            IsPaused = true;
+            clock.Pause();
+            return true;
+        }
+
+        public void Resume()
+        {
+            if (!IsPaused) return;
+            IsPaused = false;
+            clock.Resume();
         }
 
         /// <summary>Stop the music, remove the notes, give the song back to the library.</summary>
@@ -108,7 +139,7 @@ namespace Gameplay.Flow
         {
             _generation++;
             _playing = false;
-            IsFailed = _slidingUp = false;
+            IsFailed = _slidingUp = IsPaused = IsLoading = false;
             StopAllCoroutines();
             clock.Stop();
             spawner.Clear();
@@ -122,6 +153,7 @@ namespace Gameplay.Flow
         private void OnLoaded(SongLease lease)
         {
             _lease = lease;
+            IsLoading = false;
             var files = lease.Files;
             var markers = new List<ChartMarker>();
             var chart = ChartBuilder.Build(MidiChartReader.Read(files.chart, markers), markers);
@@ -142,6 +174,13 @@ namespace Gameplay.Flow
         private void OnLoadFailed(string error)
         {
             _lease = null;
+            IsLoading = false;
+            if (error.Contains(SongFileLoader.NoConnection))
+            {
+                Debug.LogWarning("[GameSession] " + error, this);
+                NoConnection?.Invoke();
+                return;
+            }
             Debug.LogError("[GameSession] " + error, this);
             var fallback = songConfig.Find(fallbackSongId);
             if (fallback == null || fallback == Song) return;
@@ -228,7 +267,7 @@ namespace Gameplay.Flow
         // Phone call, home button: the music stops with the app, so the song must wait too.
         private void OnApplicationPause(bool paused)
         {
-            if (!_playing || IsFailed || _slidingUp) return;
+            if (!_playing || IsFailed || _slidingUp || IsPaused) return;
             if (paused) clock.Pause();
             else clock.Resume();
         }

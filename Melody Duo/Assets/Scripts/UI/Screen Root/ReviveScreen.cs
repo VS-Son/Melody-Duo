@@ -1,13 +1,12 @@
 using System;
 using TMPro;
 using UI.Base;
-using UI.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI.Popup_Root
+namespace UI.Screen_Root
 {
-    public class RevivePopup : UIPopup
+    public class ReviveScreen : UIScreen
     {
         [Tooltip("Seconds to answer.")]
         [SerializeField, Min(1f)] private float seconds = 5f;
@@ -63,7 +62,6 @@ namespace UI.Popup_Root
         {
             if (!_waiting) return;
             _waiting = false;
-            UIManager.ClosePopup(this);
             action?.Invoke();
         }
 

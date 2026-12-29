@@ -30,12 +30,19 @@ namespace Gameplay.Notes
         [Tooltip("Note opacity (the skin designer's demo uses 0.96).")]
         [SerializeField] private float alpha = 0.96f;
         [SerializeField] private float missedAlpha = 0.35f;
+        [Tooltip("Times a missed note blinks, so the player sees which one it was. 0 = no blinking.")]
+        [SerializeField, Range(0, 10)] private int missedBlinks = 3;
+        [Tooltip("Seconds of one blink. All blinks together should fit in GameSession's Ask Delay, after which the notes are hidden.")]
+        [SerializeField, Range(0.05f, 1f)] private float blinkTime = 0.2f;
         [Tooltip("Seconds a hold takes to disappear when the tile leaves it before its end. 0 = at once.")]
         [SerializeField, Range(0f, 1f)] private float dropFade = 0.12f;
+
+        private const float BlinkLow = 0.1f;
 
         private float _length;   // hold strip length, world units
         private float _halfTap;  // half the height of a tap note, world units
         private double _droppedAt;
+        private float _missedFor; // real seconds: the song clock stands still after a miss
 
         public NoteData Data { get; private set; }
         public NoteState State { get; private set; }
@@ -88,7 +95,18 @@ namespace Gameplay.Notes
         {
             State = NoteState.Missed;
             body.maskInteraction = SpriteMaskInteraction.None;
-            SetAlpha(missedAlpha);
+            _missedFor = 0f;
+            SetAlpha(missedBlinks > 0 ? alpha : missedAlpha);
+        }
+
+        private void Update()
+        {
+            if (State != NoteState.Missed || _missedFor >= missedBlinks * blinkTime) return;
+            _missedFor += Time.unscaledDeltaTime;
+            var blinking = _missedFor < missedBlinks * blinkTime;
+            // Full, almost gone, full again in each blink.
+            var bright = 0.5f + 0.5f * Mathf.Cos(_missedFor / blinkTime * 2f * Mathf.PI);
+            SetAlpha(blinking ? Mathf.Lerp(BlinkLow, alpha, bright) : missedAlpha);
         }
 
         /// <summary>Revive: a missed or held note falls again. The eaten part of a held one stays hidden until ShowWhole.</summary>

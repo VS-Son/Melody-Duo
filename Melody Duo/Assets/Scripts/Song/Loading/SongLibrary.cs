@@ -37,6 +37,7 @@ namespace Song.Loading
             public SongFiles files;
             public int users;
             public bool loading;
+            public float progress;
             public readonly List<Waiter> waiting = new();
         }
 
@@ -72,9 +73,18 @@ namespace Song.Loading
             if (!entry.loading)
             {
                 entry.loading = true;
-                StartCoroutine(loader.Load(song, files => OnLoaded(entry, files), error => OnFailed(entry, error)));
+                entry.progress = 0f;
+                StartCoroutine(loader.Load(song, files => OnLoaded(entry, files), error => OnFailed(entry, error),
+                    p => entry.progress = p));
             }
             return lease;
+        }
+
+        /// <summary>How far a song is loaded, 0..1.</summary>
+        public float Progress(SongData song)
+        {
+            if (song == null || !_entries.TryGetValue(song.id, out var entry)) return 0f;
+            return entry.files != null ? 1f : entry.progress;
         }
 
         public void Release(SongLease lease)
